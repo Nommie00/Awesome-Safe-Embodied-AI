@@ -1,0 +1,253 @@
+"""Build the Markdown guides and the self-contained Pages site. Python 3.10+."""
+from collections import Counter
+from datetime import date
+from html import escape
+import json
+from pathlib import Path
+import re
+import sys
+import unicodedata
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+TITLE = "Awesome Safe Embodied AI"
+SUB = "From Foundation Models to Safe Physical Interaction"
+TOPICS = {
+    "featured": ("Reading notes", "reading"),
+    "hardware": ("Hardware trials", "hardware"),
+    "open-source": ("Open source", "license"),
+    "guarantees": ("Conditional guarantees", "conditions"),
+}
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def norm(value):
+    return ''.join(c for c in unicodedata.normalize('NFKD', value.casefold()) if c.isalnum())
+
+
+def url(value):
+    parsed = urlsplit(value)
+    require(parsed.scheme == 'https' and parsed.hostname and not re.search(r'[\s<>()"]', value),
+            f'Invalid link {value}')
+
+
+def unique(items, field):
+    items = list(items)
+    require(len(items) == len(set(items)), f'Duplicate {field}')
+
+
+def strings(items):
+    return all(isinstance(s, str) and s.strip() for s in items)
+
+
+def validate(data):
+    cats, papers = data['categories'], data['papers']
+    require(strings(data[k] for k in ('version', 'owner', 'handle')), 'Missing credit')
+    reviewed = date.fromisoformat(data['reviewed'])
+    require([c['id'] for c in cats] == list(range(1, 9)), 'Expected eight ordered areas')
+    for c in cats:
+        require(strings([c['name'], c['short'], c['question']]), 'Category details')
+    unique((norm(c['name']) for c in cats), 'area')
+    ids = [p['id'] for p in papers]
+    unique(ids, 'identifier')
+    unique((norm(p['title']) for p in papers), 'title')
+    unique((p['record'].lower() for p in papers if p['record'] and 'api.crossref.org' in p['record']), 'DOI')
+    for p in papers:
+        i = p['id']
+        require(re.fullmatch(r'\d{4}\.\d{4,5}', i) and p['paper'] == 'https://arxiv.org/abs/' + i, i)
+        require(date.fromisoformat(p['posted']) <= date.fromisoformat(p['added']) <= reviewed, i)
+        require(strings([p['title'], p['summary']]), i)
+        for k in ('tags', 'authors'):
+            require(isinstance(p[k], list) and p[k] and strings(p[k]), i)
+        for k in ('venue', 'platform', 'conditions'):
+            require(p[k] is None or strings([p[k]]), i)
+        areas = p['categories']
+        require(areas and all(type(n) is int and 1 <= n <= 8 for n in areas), i)
+        unique(areas, i)
+        require(p['evidence'] in ('Formal','Statistical','Analysis','Empirical','Survey','Infrastructure','Perspective'), i)
+        require(bool(p['conditions']) == (p['evidence'] in ('Formal','Statistical')), i)
+        require(all(p[k] is None or p[k] is True for k in ('simulation','hardware')), i)
+        require(not (p['simulation'] or p['hardware']) or p['platform'], i)
+        require(set(p['assets']) <= {'dataset','model','demo','project','code','full text'}, i)
+        for u in p['assets'].values():
+            url(u)
+        if p['record']:
+            url(p['record'])
+            require(p['venue'], i)
+        require(p['license'] is None or ('code' in p['assets'] and p['license'] in ('MIT','Apache-2.0','BSD-3-Clause')), i)
+        if p['reading'] is not None:
+            require(strings(p['reading'][key] for key in ('question','problem','method','results','limits','locator')), i)
+    require(set(p['categories'][0] for p in papers) == set(range(1,9)), 'Empty area')
+    unique((r['url'] for r in data['resources']), 'resource URL')
+    for r in data['resources']:
+        url(r['url'])
+        require(strings([r['name'],r['kind'],r['summary']]) and (r['paper'] is None or r['paper'] in ids), r)
+
+
+def bib(p):
+    return ('@misc{arxiv' + p['id'].replace('.','') + ',\n'
+            '  title = {{' + p['title'].replace('&',r'\&') + '}},\n'
+            '  author = {' + ' and '.join(p['authors']) + '},\n'
+            '  year = {' + p['posted'][:4] + '},\n'
+            '  eprint = {' + p['id'] + '},\n'
+            '  archivePrefix = {arXiv},\n'
+            '  url = {' + p['paper'] + '}\n}')
+
+
+def website(data, counts, citation):
+    cats, papers = data['categories'], data['papers']
+    def read(name):
+        return (ROOT / 'web' / name).read_text(encoding='utf-8')
+    def options(items):
+        return ''.join(f'<option value="{escape(str(k))}">{escape(v)}</option>' for k,v in items)
+    chart = []
+    for c in cats:
+        i = c['id']
+        width = counts[i] / max(counts.values()) * 100
+        chart.append(f'<a href="#papers" data-area="{i}"><small>{i:02}</small>'
+                     f'{escape(c["name"])}<span class="track"><i style="width:{width:.2f}%"></i></span>'
+                     f'<b>{counts[i]}</b></a>')
+    stats = [(len(papers),'papers'), (len(cats),'areas'), (len(data['resources']),'resources')]
+    payload = dict(data, papers=[dict(p,bib=bib(p)) for p in papers])
+    fields = dict(STYLE=read('style.css'), SCRIPT=read('app.js'), ARM=read('arm.svg'),
+                  VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
+                  DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
+                  COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
+                  CATEGORIES=options((c['id'],c['short']) for c in cats),
+                  YEARS=options((y,y) for y in sorted({p['posted'][:4] for p in papers},reverse=True)),
+                  KINDS=options((k,k) for k in sorted({r['kind'] for r in data['resources']})),
+                  DATA=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
+    return re.sub(r'__([A-Z]+)__', lambda m: fields[m[1]], read('index.html'))
+
+
+def taxonomy(cats, counts):
+    rows = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 430">',
+            '<rect width="1040" height="430" rx="10" fill="#f5fafa"/>',
+            '<g font-family="Arial,sans-serif" fill="#102c49">',
+            '<text x="34" y="44" font-weight="bold" font-size="22">Research areas by primary paper count</text>']
+    for c in cats:
+        i = c['id']
+        x, y = 34 + 504*((i-1)//4), 100 + 87*((i-1)%4)
+        w = 450*counts[i]/max(counts.values())
+        rows.extend([f'<text x="{x}" y="{y}" font-size="18">{i:02}   {escape(c["name"])}</text>',
+                     f'<text x="{x+450}" y="{y}" text-anchor="end" font-weight="bold" font-size="18">{counts[i]}</text>',
+                     f'<rect x="{x}" y="{y+16}" width="450" height="8" fill="#ddeaeb"/>',
+                     f'<rect x="{x}" y="{y+16}" width="{w:.2f}" height="8" fill="#008579"/>'])
+    return '\n'.join(rows+['</g></svg>'])
+
+
+def source(p):
+    return f'[{p["title"]}]({p["paper"]})'
+
+
+def entry(p, cats, detailed=False):
+    venue = p['venue'] or 'Venue unverified'
+    if p['record']:
+        venue = f'[{venue}]({p["record"]})'
+    links = [f'[{k.title()}]({v})' for k,v in p['assets'].items()]
+    info = [p['evidence']]
+    if p['hardware']:
+        info.append('Hardware')
+    if p['simulation']:
+        info.append('Simulation')
+    info.extend(filter(None,[p['platform'],p['license']]))
+    areas = [f'[{cats[i-1]["short"]}]({i:02}.md)' for i in p['categories']]
+    parts = ['### '+source(p), ', '.join(p['authors']),
+             f'arXiv {p["posted"]} · {venue}', p['summary'],
+             ' · '.join(areas+p['tags']), ' · '.join(info+links)]
+    if p['conditions']:
+        parts.append('**Conditions** — '+p['conditions'])
+    if p['reading']:
+        d=p['reading']
+        if detailed:
+            parts.extend(['**'+d['question']+'**',d['problem'],d['method'],d['results'],
+                          '**Evidence limits** — '+d['limits'], 'See '+d['locator']+' in the linked paper.'])
+        else:
+            parts.append(f'[Reading notes](featured.md) — {d["question"]}')
+    return '\n\n'.join(parts)
+
+
+def outputs(data):
+    validate(data)
+    cats=data['categories']
+    papers=sorted(data['papers'],key=lambda p:p['posted'],reverse=True)
+    counts=Counter(p['categories'][0] for p in papers)
+    citation=f'{data["owner"]} ({data["reviewed"][:4]}). {TITLE}. Version {data["version"]}, local research index. Snapshot {data["reviewed"]}.'
+    yield 'docs/index.html', website(data,counts,citation)
+    yield 'docs/.nojekyll',''
+    yield 'guide/map.svg', taxonomy(cats,counts)
+    yield 'guide/papers.bib','\n\n'.join(map(bib,papers))
+    heading = ('[Index](../README.md) · [Resources](resources.md) · [Review policy](../CONTRIBUTING.md) · [BibTeX](papers.bib)\n\n'
+               'Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.')
+    readme = [f'# {TITLE}', f'**{SUB}**',
+              f'Local preview v{data["version"]} · {data["owner"]} (@{data["handle"]}) · Reviewed {data["reviewed"]}',
+              f'Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["resources"])} resources**. '
+              'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
+              '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [BibTeX](guide/papers.bib) · [Contributing](CONTRIBUTING.md)',
+              'Open `docs/index.html` directly in a browser after downloading the project. Search, filters and notes work offline. External papers and projects need a connection.',
+              '## Reading paths']
+    topics=[]
+    for slug,(label,key) in TOPICS.items():
+        rows=[p for p in papers if p[key]]
+        topics.append(f'[{label} ({len(rows)})](guide/{slug}.md)')
+        text=[f'# {label}',heading,f'{len(rows)} unique papers.']
+        if key=='conditions':
+            text.append('Formal statements depend on modeled dynamics, specifications or abstractions. Statistical claims depend on sampling and calibration. Check each scope before comparing methods.')
+        yield f'guide/{slug}.md','\n\n'.join(text+[entry(p,cats,key=='reading') for p in rows])
+    readme.extend([' · '.join(topics),'## Featured questions',
+                   '\n'.join(f'- **{p["reading"]["question"]}** {source(p)}' for p in papers if p['reading']),
+                   '## Research map','![Eight research areas by primary paper count](guide/map.svg)',
+                   'Primary counts sum to the size of the index. Area guides also include related papers filed in other primary areas.'])
+    table=['| Area | Primary | Including related |','| --- | ---: | ---: |']
+    for c in cats:
+        i=c['id']
+        rows=[p for p in papers if i in p['categories']]
+        table.append(f'| [{i:02} · {c["name"]}](guide/{i:02}.md) | {counts[i]} | {len(rows)} |')
+        text=[f'# {i:02} · {c["name"]}',heading,c['question'],
+              f'{counts[i]} primary papers · {len(rows)} including related work. The first area on each record is its primary category.']
+        yield f'guide/{i:02}.md','\n\n'.join(text+[entry(p,cats) for p in rows])
+    latest=sorted(papers,key=lambda p:p['added'],reverse=True)[:5]
+    readme.extend(['\n'.join(table),'## Recent additions','Ordered by inclusion date, then first arXiv posting.',
+                   '\n'.join(f'- {p["added"]} · {source(p)}' for p in latest),
+                   '## Evidence and scope',
+                   'Paper links are primary evidence for titles, authors and claims. Venue records are separate. '
+                   'Hardware indicates reported physical trials. Open source requires identified implementation licensing. '
+                   'Unlisted fields are unverified. Results reflect the authors’ evaluation and do not constitute deployment approval.',
+                   '## Rebuild and check','Python 3.10+ with the standard library suffices.',
+                   '```sh\npython tools/build.py\npython tools/build.py --check\npython tools/check_links.py\npython -m unittest discover -s tests\n```',
+                   'Use `python tools/check_links.py --external` for an optional network audit. Edit [the catalog](data/catalog.json) or `web/` templates and rebuild. The site embeds its assets and supports the `/Awesome-Safe-Embodied-AI/` base path.',
+                   '## Citation',citation,'Cite the original papers for scientific claims. The BibTeX file cites arXiv versions. This preview grants no project license.'])
+    yield 'README.md','\n\n'.join(readme)
+    items=['# Resource index','[Index](../README.md) · [Review policy](../CONTRIBUTING.md)',
+           'Official project links. Check upstream terms and current versions before use.']
+    for kind in sorted({r['kind'] for r in data['resources']}):
+        items.append('## '+kind)
+        for r in data['resources']:
+            if r['kind']==kind:
+                extra=f' [Paper](https://arxiv.org/abs/{r["paper"]})' if r['paper'] else ''
+                items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
+    yield 'guide/resources.md','\n\n'.join(items)
+    intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    yield 'guide/zh.md', '[返回首页](../README.md) · [精选解读](featured.md) · [资源](resources.md)\n\n'+re.sub('<[^>]+>','',intro.replace('<h2 id="modal-title">','# ').replace('<h3>','## ').replace('</h3>','\n\n').replace('</h2>','\n\n').replace('</p>','\n\n'))
+
+
+def main():
+    data=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf8'))
+    check='--check' in sys.argv
+    for path,text in outputs(data):
+        f=ROOT/path
+        content=text.strip()+'\n' if text else ''
+        if check:
+            require(f.is_file() and f.read_text(encoding='utf8')==content, f'Stale {path}')
+        else:
+            f.parent.mkdir(exist_ok=True)
+            f.write_text(content,encoding='utf8',newline='\n')
+    print('Checked' if check else 'Built',len(data['papers']),'papers and',len(data['resources']),'resources')
+
+
+if __name__ == '__main__':
+    main()

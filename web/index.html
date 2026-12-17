@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A curated research index for embodied AI safety, from foundation models to physical human–robot interaction.">
+<title>Awesome Safe Embodied AI</title>
+<link rel="icon" href="data:,">
+<style>__STYLE__</style>
+</head>
+<body id="top">
+<a href="#papers" class="skip">Skip to paper search</a>
+<header><div class="wrap mast">
+<a class="brand" href="#top"><svg width="34" height="36" viewBox="0 0 34 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M17 2L32 10L17 18L2 10Z M2 10V25L17 34V18 M32 10V25L17 34"/><path d="M2 18L17 26L32 18M9 14L24 6" stroke="#009886"/></svg>Embodied Safety</a>
+<nav aria-label="Index"><a href="#map">Research map</a><a href="#papers">Papers</a><a href="#notes">Reading notes</a><a href="#resources">Resources</a><a href="#about">About</a></nav>
+<button class="zh" lang="zh-CN" id="zh">中文导读</button></div></header>
+<main>
+<section class="hero wrap" aria-labelledby="title">
+<div><div class="eyebrow"><i></i> Research index &nbsp; / &nbsp; v__VERSION__</div>
+<h1 id="title">Awesome <em>Safe</em><br>Embodied AI</h1>
+<p class="subtitle">From Foundation Models to Safe Physical Interaction</p>
+<div class="actions"><a class="solid" href="#papers">Browse papers <span>↓</span></a><a class="textlink" href="#notes">Read highlights <span>↘</span></a></div>
+<div class="numbers">__COUNTS__</div></div>
+<div class="art">__ARM__</div>
+</section>
+<section id="map" class="wrap band">
+<div class="heading"><div><div class="label">01 &nbsp; / &nbsp; Taxonomy</div><h2>Research map</h2></div><p>Counts use the primary area. Select an area to include related work across the index.</p></div>
+<div class="chart">__CHART__</div></section>
+<section id="papers" class="wrap band">
+<div class="heading"><div><div class="label">02 &nbsp; / &nbsp; Library</div><h2>Paper explorer</h2></div><p>Years refer to first posting on arXiv. Open a title for full authors, evidence and BibTeX.</p></div>
+<form id="filters" role="search">
+<div class="fields">
+<label class="search"><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14L20 20"/></svg><input type="search" aria-label="Search title, author or method" placeholder="Search title, author or method" id="query"></label>
+<select id="area" aria-label="Research area"><option value="">All research areas</option>__CATEGORIES__</select>
+<select id="year" aria-label="Year first posted"><option value="">All years</option>__YEARS__</select></div>
+<div class="checks"><label><input type="checkbox" id="featured"> Reading notes</label><label><input type="checkbox" id="real"> Hardware</label><label><input type="checkbox" id="open"> Open source</label><label><input type="checkbox" id="guarantee"> Conditional guarantees</label><button type="reset" class="textlink">Clear all</button></div>
+</form>
+<div id="scope"></div>
+<div class="sort"><strong role="status" id="count"></strong><select aria-label="Sort order" id="order"><option value="date">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></div>
+<div id="results"></div>
+<button class="outline" id="more">Show more papers</button>
+<noscript>Enable JavaScript to search this offline copy or read the Markdown guides in the repository.</noscript>
+</section>
+<section class="wrap band" id="notes"><div class="heading"><div><div class="label">03 &nbsp; / &nbsp; Selected papers</div><h2>Reading notes</h2></div><p>Start with a question. Follow the method, the experiment and the limits of the evidence.</p></div><div id="highlights"></div></section>
+<section class="wrap band" id="resources"><div class="heading"><div><div class="label">04 &nbsp; / &nbsp; Research tools</div><h2>Resources</h2></div><select id="kind" aria-label="Resource type"><option value="">All resource types</option>__KINDS__</select></div>
+<p role="status" id="resourceCount"></p><div id="tools"></div></section>
+<section class="wrap band" id="about"><div class="label">05 &nbsp; / &nbsp; Editorial policy</div><h2>About this index</h2>
+<div class="columns"><div><h3>Scope and review</h3><p>A curated local preview by __OWNER__ (@__HANDLE__), reviewed __DATE__. Each record uses the current arXiv byline and the first posting date. Venue labels follow linked records or author comments. Unknown status leaves peer review unresolved.</p><p>Contributions should include a primary source, authors, dates, safety question and evidence for each tag. Check identifiers, overlapping versions, code ownership and license before inclusion.</p></div>
+<div><h3>Interpreting the evidence</h3><p>Hardware means reported physical trials. Open source requires identified implementation licensing. Conditional guarantees include formal and statistical claims with stated premises. Analysis alone does not qualify. Missing attributes remain unverified.</p><p>Results are author-reported. The index does not certify products or reproduce experiments. Cite individual papers for findings.</p></div></div>
+<details><summary>Cite this index</summary><p>__CITE__</p></details></section>
+</main>
+<footer><div class="wrap">__OWNER__ &nbsp; / &nbsp; v__VERSION__ · Local preview<a href="#top">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="modal-title" id="modal"><div class="closebar"><button aria-label="Close dialog" id="close">×</button></div><article id="detail"></article></dialog>
+<template id="intro"><div lang="zh-CN"><h2 id="modal-title">中文导读</h2><p>这份索引从基础模型的语义判断延伸到机器人与环境的实际接触。建议先从研究地图选择方向，再按年份、真机、开源与条件保证筛选。各筛选条件同时生效。</p><h3>从三个问题入手</h3><p>模型是否识别风险？在搜索框输入 SafeVLA 或 Sentinel。控制器依赖哪些假设？查找 CBF、可达性方法 DeepReach 或预测安全过滤器。真机上发生了什么？勾选 Hardware，比较夹碰释放、软体接触与四足机器人实验。</p><h3>如何读证据</h3><p>地图只按主类计数，进入分类后同时列出相关论文。年份为 arXiv 首次提交年份。Formal 指在特定模型与约束下的形式保证，Statistical 指依赖分布或校准假设的统计保证，Analysis 指理论分析，Empirical 指经验结果。未核实不表示不存在。请查看每篇的条件与局限，再判断其能否迁移到新平台。</p><p>本站为本地预览版。正文与搜索可离线使用，访问原论文、代码和资源需要网络。</p></div></template>
+<script id="catalog" type="application/json">__DATA__</script>
+<script>__SCRIPT__</script>
+</body></html>

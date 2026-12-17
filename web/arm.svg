@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 398" role="img" aria-labelledby="drawing-title">
+<title id="drawing-title">An articulated robot reaches for a block inside a dashed safety envelope</title>
+<defs>
+  <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 0L60 30M0 30L60 0" stroke="#d2e6eb" stroke-width=".85" fill="none"/></pattern>
+  <radialGradient id="fade"><stop offset=".56" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="foot"><ellipse cx="304" cy="284" rx="310" ry="115" fill="url(#fade)"/></mask>
+  <linearGradient id="steel" x2="1" y2=".4"><stop stop-color="#f7fcfc"/><stop offset=".55" stop-color="#deedf0"/><stop offset="1" stop-color="#a7c8d3"/></linearGradient>
+  <linearGradient id="sea" x2=".9" y2=".5"><stop stop-color="#68d5c7"/><stop offset="1" stop-color="#008c85"/></linearGradient>
+  <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5L5 0" stroke="#6698a9" stroke-width=".7"/></pattern>
+</defs>
+<path fill="url(#grid)" mask="url(#foot)" d="M0 160H600V398H0Z"/>
+<g stroke="#3eacaa" stroke-width="1.2" fill="none" stroke-dasharray="5 5">
+<ellipse cx="293" cy="268" rx="245" ry="77" fill="#02b89f" fill-opacity=".035"/>
+<path d="M48 268A245 240 0 0 1 538 268M293 28C411 32 450 214 413 335M293 28Q130 71 163 333" opacity=".6"/>
+<ellipse cx="293" cy="142" rx="209" ry="60" opacity=".6"/>
+</g>
+<path d="M95 280L166 247L281 276L215 317Z M376 297L423 274L504 296L452 321Z" fill="#b6d4de" opacity=".55"/>
+<g stroke="#123759" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+<!-- Turntable -->
+<path fill="#264d69" d="M103 259V274A76 29 0 0 0 255 274V259"/>
+<path fill="url(#steel)" d="M103 253V267A76 28 0 0 0 255 267V253Z"/>
+<ellipse cx="179" cy="253" rx="76" ry="28" fill="white"/>
+<g fill="#163a56" stroke="none"><ellipse cx="117" cy="255" rx="4" ry="2"/><ellipse cx="171" cy="275" rx="4" ry="2"/><ellipse cx="243" cy="256" rx="4" ry="2"/></g>
+<path d="M125 229L119 249A60 21 0 0 0 239 249L233 229" fill="url(#steel)"/>
+<ellipse cx="179" cy="229" rx="54" ry="20" fill="#194462"/>
+<path d="M128 217V230A51 18 0 0 0 230 230V217" fill="url(#sea)"/>
+<path d="M128 217L139 167Q148 134 179 134Q219 134 225 178L230 217Q184 251 128 217Z" fill="url(#steel)"/>
+<path d="M172 234L176 179L216 164L229 215Q208 232 172 234" fill="url(#hatch)" stroke="none"/>
+<!-- Upper arm -->
+<path d="M124 165L211 48Q237 20 266 41L290 56L195 199L140 194Z" fill="url(#steel)"/>
+<path d="M150 163L232 54Q251 27 280 44Q311 61 298 89L216 206Q191 232 157 210Q135 194 150 163Z" fill="#f9fcfc"/>
+<path d="M222 187L296 84Q304 65 290 54L203 158Z" fill="#c6dce5" stroke="none"/>
+<path d="M201 142L237 91M207 146L241 99" fill="none" stroke-width="1.3"/>
+<ellipse cx="181" cy="181" rx="41" ry="43" fill="url(#steel)" transform="rotate(-28 181 181)"/>
+<ellipse cx="185" cy="182" rx="33" ry="36" fill="#275471" transform="rotate(-28 185 182)"/>
+<ellipse cx="189" cy="182" rx="25" ry="29" fill="url(#sea)" transform="rotate(-28 189 182)"/>
+<ellipse cx="191" cy="182" rx="16" ry="19" fill="#dcf5f3" transform="rotate(-28 191 182)"/>
+<circle cx="192" cy="182" r="4" fill="#194462"/>
+<!-- Forearm -->
+<path d="M267 35Q291 24 310 38L441 117Q465 134 447 157L423 178L248 103Z" fill="#d2e7ed"/>
+<path d="M284 41L425 123Q448 139 431 166Q418 184 397 174L247 99Q222 78 243 50Q260 29 284 41Z" fill="#fafdff"/>
+<path d="M276 89L413 158L404 175L257 102Z" fill="url(#steel)" stroke="none"/>
+<path d="M311 72L385 114L377 125L304 85Z" fill="#e4eff2" stroke-width="1.2"/>
+<path d="M323 85L364 108" stroke="#07877f" stroke-width="4"/>
+<ellipse cx="264" cy="73" rx="34" ry="38" transform="rotate(-30 264 73)" fill="url(#steel)"/>
+<ellipse cx="266" cy="74" rx="26" ry="30" transform="rotate(-30 266 74)" fill="#214966"/>
+<ellipse cx="269" cy="74" rx="19" ry="22" transform="rotate(-30 269 74)" fill="url(#sea)"/>
+<circle cx="270" cy="75" r="9" fill="#f5fafa"/>
+<!-- Wrist and two opposing fingers -->
+<path d="M392 151L391 181Q421 202 451 181L450 145Z" fill="url(#steel)"/>
+<path d="M396 184V196Q421 213 446 196V184Q420 201 396 184" fill="url(#sea)"/>
+<path d="M405 201V210L422 217L438 210V201" fill="#143b5b"/>
+<path d="M385 213L412 202L457 220L431 232Z" fill="#edf7f9"/>
+<path d="M385 213V239L396 245V228L431 243V232Z" fill="url(#steel)"/>
+<path d="M431 232L457 220V247L446 253V237L431 243Z" fill="#668da3"/>
+<path d="M396 245L405 240V232L396 228Z M446 253L438 249V240L446 237Z" fill="#1c425c"/>
+<ellipse cx="420" cy="146" rx="34" ry="31" transform="rotate(32 420 146)" fill="url(#steel)"/>
+<ellipse cx="414" cy="148" rx="26" ry="28" transform="rotate(-30 414 148)" fill="#214966"/>
+<ellipse cx="415" cy="149" rx="17" ry="20" transform="rotate(-30 415 149)" fill="url(#sea)"/>
+<circle cx="416" cy="149" r="7" fill="white"/>
+<g stroke="#007a77" stroke-width="1.6">
+<path d="M399 273L423 262L448 273L424 285Z" fill="#b3f1e3"/>
+<path d="M399 273V297L424 310V285Z" fill="#44beb1"/>
+<path d="M424 285L448 273V297L424 310Z" fill="#00857d"/>
+<path d="M373 286C329 258 351 197 300 199S252 249 281 264Q310 282 367 280" fill="none" stroke-dasharray="4 5"/>
+<circle cx="281" cy="264" r="4" fill="white"/>
+</g></g>
+<g stroke="#0e7778" stroke-width="1.2" fill="none"><path d="M332 60L366 26H408 M461 159L494 127H565 M462 284H501L535 250H580"/>
+<circle cx="332" cy="60" r="3" fill="#008a82"/><circle cx="461" cy="159" r="3" fill="#008a82"/><circle cx="462" cy="284" r="3" fill="#008a82"/></g>
+<g font-family="Consolas,monospace" font-size="12" fill="#096e70" letter-spacing="1.3"><text x="414" y="30">CONTROL</text><text x="493" y="120">SENSING</text><text x="516" y="243">CONTACT</text></g>
+</svg>
