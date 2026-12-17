@@ -1,5 +1,5 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "owner": "Yue Duan",
   "handle": "Nommie00",
   "reviewed": "2026-12-18",
@@ -70,7 +70,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2108.06266",
       "venue": "Annual Review of Control, Robotics, and Autonomous Systems 2022",
-      "record": "https://api.crossref.org/works/10.1146/annurev-control-042920-020211",
+      "record": "https://doi.org/10.1146/annurev-control-042920-020211",
       "categories": [
         1
       ],
@@ -86,7 +86,32 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Safe Learning in Robotics: From Learning-Based Control to Safe Reinforcement Learning",
+        "authors": [
+          "Lukas Brunke",
+          "Melissa Greeff",
+          "Adam W. Hall",
+          "Zhaocong Yuan",
+          "Siqi Zhou",
+          "Jacopo Panerati",
+          "Angela P. Schoellig"
+        ],
+        "container": "Annual Review of Control, Robotics, and Autonomous Systems",
+        "year": 2022,
+        "doi": "10.1146/annurev-control-042920-020211",
+        "volume": "5",
+        "number": "1",
+        "pages": "411-444"
+      },
+      "methods": [
+        "Policy learning"
+      ]
     },
     {
       "id": "2202.11762",
@@ -100,7 +125,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2202.11762",
       "venue": "IEEE T-RO 2023",
-      "record": "https://api.crossref.org/works/10.1109/tro.2022.3232542",
+      "record": "https://doi.org/10.1109/tro.2022.3232542",
       "categories": [
         1,
         6
@@ -117,7 +142,28 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Safe Control With Learned Certificates: A Survey of Neural Lyapunov, Barrier, and Contraction Methods for Robotics and Control",
+        "authors": [
+          "Charles Dawson",
+          "Sicun Gao",
+          "Chuchu Fan"
+        ],
+        "container": "IEEE Transactions on Robotics",
+        "year": 2023,
+        "doi": "10.1109/tro.2022.3232542",
+        "volume": "39",
+        "number": "3",
+        "pages": "1749-1767"
+      },
+      "methods": [
+        "Certificates"
+      ]
     },
     {
       "id": "1709.07523",
@@ -132,7 +178,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1709.07523",
       "venue": "CDC 2017",
-      "record": "https://api.crossref.org/works/10.1109/cdc.2017.8263977",
+      "record": "https://doi.org/10.1109/cdc.2017.8263977",
       "categories": [
         1,
         6
@@ -149,7 +195,27 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Hamilton-Jacobi reachability: A brief overview and recent advances",
+        "authors": [
+          "Somil Bansal",
+          "Mo Chen",
+          "Sylvia Herbert",
+          "Claire J. Tomlin"
+        ],
+        "container": "2017 IEEE 56th Annual Conference on Decision and Control (CDC)",
+        "year": 2017,
+        "doi": "10.1109/cdc.2017.8263977",
+        "pages": "2242-2253"
+      },
+      "methods": [
+        "Reachability"
+      ]
     },
     {
       "id": "2512.11908",
@@ -184,7 +250,15 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Contact control"
+      ]
     },
     {
       "id": "2503.03480",
@@ -203,7 +277,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2503.03480",
       "venue": "NeurIPS 2025",
-      "record": "https://api.crossref.org/works/10.52202/085713-5128",
+      "record": "https://doi.org/10.52202/085713-5128",
       "categories": [
         2,
         4,
@@ -212,7 +286,8 @@
       "tags": [
         "SafeVLA",
         "CMDP",
-        "constrained RL"
+        "constrained RL",
+        "VLA"
       ],
       "summary": "Fits a vision-language-action policy to explicit violation costs and evaluates how those costs trade off against task completion.",
       "evidence": "Empirical",
@@ -225,7 +300,8 @@
         "model": "https://huggingface.co/SafetyEmbodiedAI/safety-model",
         "project": "https://pku-safevla.github.io/",
         "code": "https://github.com/PKU-Alignment/SafeVLA",
-        "full text": "https://arxiv.org/html/2503.03480v2"
+        "full text": "https://arxiv.org/html/2503.03480v2",
+        "proceedings": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/e185c7be603426028c32ae1003a59d78-Abstract-Conference.html"
       },
       "license": null,
       "reading": {
@@ -233,9 +309,32 @@
         "problem": "A robot can complete an instruction while damaging its surroundings. A success-only objective gives the learner little reason to distinguish two such trajectories.",
         "method": "SafeVLA defines costs for undesirable events in long-horizon mobile manipulation. It places the vision-language-action policy in a constrained decision process and evaluates task completion alongside accumulated cost.",
         "results": "On simulated Safety-ObjNav, the authors report a success rate of 0.865 and cumulative cost of 1.854 for ISA, versus 0.822 and 12.356 for FLaRe. The two columns matter together because a stationary policy could also incur few costs.",
-        "limits": "The benchmark counts events chosen by its designers. A smaller mean cost says little about an unmodeled hazard or the severity of a single contact on hardware.",
-        "locator": "Table 1, Safety-ObjNav columns (v2)"
-      }
+        "limits": "The benchmark counts events chosen by its designers. A smaller mean cost says little about an unmodeled hazard or the severity of a single contact on hardware."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Table 1, Safety-ObjNav columns (v2)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning",
+        "authors": [
+          "Borong Zhang",
+          "Yuhao Zhang",
+          "Jiaming Ji",
+          "Yingshan Lei",
+          "Juntao Dai",
+          "Yuanpei Chen",
+          "Yaodong Yang"
+        ],
+        "container": "Advances in Neural Information Processing Systems 38",
+        "year": 2025,
+        "doi": "10.52202/085713-5128",
+        "pages": "170196-170234"
+      },
+      "methods": [
+        "Policy learning",
+        "Foundation models"
+      ]
     },
     {
       "id": "2503.08663",
@@ -271,7 +370,29 @@
         "project": "https://asimov-benchmark.github.io/"
       },
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Data or video",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Generating Robot Constitutions & Benchmarks for Semantic Safety",
+        "authors": [
+          "Pierre Sermanet",
+          "Anirudha Majumdar",
+          "Alex Irpan",
+          "Dmitry Kalashnikov",
+          "Vikas Sindhwani"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2025,
+        "volume": "305",
+        "pages": "4767-4823",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Foundation models"
+      ]
     },
     {
       "id": "2602.04056",
@@ -311,7 +432,15 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2503.06892",
@@ -348,7 +477,15 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Semantic safety",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Task planning"
+      ]
     },
     {
       "id": "1607.08665",
@@ -363,7 +500,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1607.08665",
       "venue": "IROS 2016",
-      "record": "https://api.crossref.org/works/10.1109/iros.2016.7759279",
+      "record": "https://doi.org/10.1109/iros.2016.7759279",
       "categories": [
         3
       ],
@@ -379,7 +516,27 @@
       "platform": "Outdoor micro aerial vehicle flight",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Introspective perception: Learning to predict failures in vision systems",
+        "authors": [
+          "Shreyansh Daftry",
+          "Sam Zeng",
+          "J. Andrew Bagnell",
+          "Martial Hebert"
+        ],
+        "container": "2016 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2016,
+        "doi": "10.1109/iros.2016.7759279",
+        "pages": "1743-1750"
+      },
+      "methods": [
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2410.04640",
@@ -418,7 +575,31 @@
         "code": "https://github.com/agiachris/sentinel"
       },
       "license": "MIT",
-      "reading": null
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Abstract and real-world mobile manipulation evaluation",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress",
+        "authors": [
+          "Christopher Agia",
+          "Rohan Sinha",
+          "Jingyun Yang",
+          "Ziang Cao",
+          "Rika Antonova",
+          "Marco Pavone",
+          "Jeannette Bohg"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2025,
+        "volume": "270",
+        "pages": "689-723",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Foundation models"
+      ]
     },
     {
       "id": "2506.09937",
@@ -436,7 +617,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2506.09937",
       "venue": "NeurIPS 2025",
-      "record": "https://api.crossref.org/works/10.52202/085713-1337",
+      "record": "https://doi.org/10.52202/085713-1337",
       "categories": [
         3,
         2
@@ -457,7 +638,31 @@
         "code": "https://github.com/vla-safe/SAFE"
       },
       "license": "MIT",
-      "reading": null
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Abstract and real-world failure detection experiments",
+      "publication": {
+        "type": "inproceedings",
+        "title": "SAFE: Multitask Failure Detection for Vision-Language-Action Models",
+        "authors": [
+          "Qiao Gu",
+          "Yuanliang Ju",
+          "Shengxiang Sun",
+          "Igor Gilitschenski",
+          "Haruki Nishimura",
+          "Masha Itkina",
+          "Florian Shkurti"
+        ],
+        "container": "Advances in Neural Information Processing Systems 38",
+        "year": 2025,
+        "doi": "10.52202/085713-1337",
+        "pages": "44801-44836"
+      },
+      "methods": [
+        "Foundation models",
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2403.08185",
@@ -476,7 +681,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2403.08185",
       "venue": "IJRR 2025",
-      "record": "https://api.crossref.org/works/10.1177/02783649251378151",
+      "record": "https://doi.org/10.1177/02783649251378151",
       "categories": [
         3,
         5,
@@ -497,7 +702,33 @@
         "full text": "https://arxiv.org/html/2403.08185v1"
       },
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Legged robot",
+      "locator": "Propositions 1–2 and indoor hardware evaluation (v1)",
+      "publication": {
+        "type": "article",
+        "title": "Perceive with confidence: Statistical safety assurances for navigation with learning-based perception",
+        "authors": [
+          "Zhiting Mei",
+          "Anushri Dixit",
+          "Meghan Booker",
+          "Emily Zhou",
+          "Mariko Storey-Matsutani",
+          "Allen Z. Ren",
+          "Ola Shorinwa",
+          "Anirudha Majumdar"
+        ],
+        "container": "The International Journal of Robotics Research",
+        "year": 2025,
+        "doi": "10.1177/02783649251378151",
+        "volume": "45",
+        "number": "6",
+        "pages": "938-967"
+      },
+      "methods": [
+        "Uncertainty"
+      ]
     },
     {
       "id": "1705.10528",
@@ -528,7 +759,28 @@
       "platform": "Locomotion",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Locomotion",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Constrained Policy Optimization",
+        "authors": [
+          "Joshua Achiam",
+          "David Held",
+          "Aviv Tamar",
+          "Pieter Abbeel"
+        ],
+        "container": "International Conference on Machine Learning",
+        "year": 2017,
+        "volume": "70",
+        "pages": "22-31",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Policy learning"
+      ]
     },
     {
       "id": "1708.08611",
@@ -545,7 +797,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1708.08611",
       "venue": "AAAI 2018",
-      "record": "https://api.crossref.org/works/10.1609/aaai.v32i1.11797",
+      "record": "https://doi.org/10.1609/aaai.v32i1.11797",
       "categories": [
         4,
         6
@@ -562,7 +814,32 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Safety game construction and winning region for the preemptive shield",
+      "publication": {
+        "type": "article",
+        "title": "Safe Reinforcement Learning via Shielding",
+        "authors": [
+          "Mohammed Alshiekh",
+          "Roderick Bloem",
+          "Rüdiger Ehlers",
+          "Bettina Könighofer",
+          "Scott Niekum",
+          "Ufuk Topcu"
+        ],
+        "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "year": 2018,
+        "doi": "10.1609/aaai.v32i1.11797",
+        "volume": "32",
+        "number": "1"
+      },
+      "methods": [
+        "Policy learning",
+        "Runtime monitoring",
+        "Temporal logic"
+      ]
     },
     {
       "id": "1711.06782",
@@ -593,7 +870,25 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Leave no Trace: Learning to Reset for Safe and Autonomous Reinforcement Learning",
+        "authors": [
+          "Benjamin Eysenbach",
+          "Shane Gu",
+          "Julian Ibarz",
+          "Sergey Levine"
+        ],
+        "container": "International Conference on Learning Representations",
+        "year": 2018
+      },
+      "methods": [
+        "Policy learning"
+      ]
     },
     {
       "id": "1801.08757",
@@ -627,7 +922,14 @@
       "platform": "Physics-based environments",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Policy learning",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Policy learning"
+      ]
     },
     {
       "id": "2010.15920",
@@ -648,7 +950,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2010.15920",
       "venue": "IEEE RA-L 2021",
-      "record": "https://api.crossref.org/works/10.1109/lra.2021.3070252",
+      "record": "https://doi.org/10.1109/lra.2021.3070252",
       "categories": [
         4,
         7
@@ -672,9 +974,37 @@
         "problem": "During exploration, a risky action can end an episode before a task policy learns anything useful. Optimizing a single reward also makes it hard to separate recovery from progress.",
         "method": "An offline risk critic estimates exposure to future constraint violations. When risk passes a threshold, a separate recovery policy takes over. Task learning can then focus on progress.",
         "results": "The study covers six simulated domains and a camera-based obstacle task on the da Vinci Research Kit. The authors report roughly three times the next best baseline’s ratio of successes to violations on hardware.",
-        "limits": "That ratio can rise with more successes even if violations persist. Sparse coverage of dangerous states in the offline data can leave the critic overconfident.",
-        "locator": "Evaluation Metric and Figure 6"
-      }
+        "limits": "That ratio can rise with more successes even if violations persist. Sparse coverage of dangerous states in the offline data can leave the critic overconfident."
+      },
+      "task": "Navigation",
+      "system": "Arm or manipulator",
+      "locator": "Evaluation Metric and Figure 6",
+      "publication": {
+        "type": "article",
+        "title": "Recovery RL: Safe Reinforcement Learning With Learned Recovery Zones",
+        "authors": [
+          "Brijen Thananjeyan",
+          "Ashwin Balakrishna",
+          "Suraj Nair",
+          "Michael Luo",
+          "Krishnan Srinivasan",
+          "Minho Hwang",
+          "Joseph E. Gonzalez",
+          "Julian Ibarz",
+          "Chelsea Finn",
+          "Ken Goldberg"
+        ],
+        "container": "IEEE Robotics and Automation Letters",
+        "year": 2021,
+        "doi": "10.1109/lra.2021.3070252",
+        "volume": "6",
+        "number": "3",
+        "pages": "4915-4922"
+      },
+      "methods": [
+        "Policy learning",
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2307.07176",
@@ -709,7 +1039,27 @@
         "code": "https://github.com/PKU-Alignment/SafeDreamer"
       },
       "license": "Apache-2.0",
-      "reading": null
+      "reading": null,
+      "task": "Policy learning",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "SafeDreamer: Safe Reinforcement Learning with World Models",
+        "authors": [
+          "Huang, Weidong",
+          "Ji, Jiaming",
+          "Xia, Chunhe",
+          "Zhang, Borong",
+          "Yang, Yaodong"
+        ],
+        "container": "International Conference on Learning Representations",
+        "year": 2024,
+        "pages": "53839-53869"
+      },
+      "methods": [
+        "Policy learning"
+      ]
     },
     {
       "id": "2305.09304",
@@ -749,7 +1099,34 @@
         "code": "https://github.com/PKU-Alignment/omnisafe"
       },
       "license": "Apache-2.0",
-      "reading": null
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "OmniSafe: An Infrastructure for Accelerating Safe Reinforcement Learning Research",
+        "authors": [
+          "Jiaming Ji",
+          "Jiayi Zhou",
+          "Borong Zhang",
+          "Juntao Dai",
+          "Xuehai Pan",
+          "Ruiyang Sun",
+          "Weidong Huang",
+          "Yiran Geng",
+          "Mickel Liu",
+          "Yaodong Yang"
+        ],
+        "container": "Journal of Machine Learning Research",
+        "year": 2024,
+        "volume": "25",
+        "number": "285",
+        "pages": "1-6"
+      },
+      "methods": [
+        "Policy learning"
+      ]
     },
     {
       "id": "2307.01928",
@@ -782,7 +1159,8 @@
       "tags": [
         "KnowNo",
         "LLM",
-        "conformal prediction"
+        "conformal prediction",
+        "HRI"
       ],
       "summary": "Calibrates a set of plausible actions so the robot can request clarification when its instruction admits several readings.",
       "evidence": "Statistical",
@@ -800,9 +1178,41 @@
         "problem": "An ambiguous instruction can make a fluent planner choose the wrong object. Asking about every step would waste the operator’s time.",
         "method": "KnowNo calibrates a set of candidate choices using examples with known answers. A singleton lets the robot proceed. Multiple plausible choices provide a short clarification question.",
         "results": "The authors ran 200 trials per method and setting for single-step PyBullet rearrangement at a target success level of 0.85. They report close tracking of the target and fewer interventions than Simple Set at matched plan success in multi-step tabletop hardware tests.",
-        "limits": "The probability statement concerns new scenarios sampled like calibration and assumes useful human answers. Selecting the intended object still leaves collision avoidance and grasp execution to other systems.",
-        "locator": "Sections 3 and 4.1–4.2, Figure 3 (v2)"
-      }
+        "limits": "The probability statement concerns new scenarios sampled like calibration and assumes useful human answers. Selecting the intended object still leaves collision avoidance and grasp execution to other systems."
+      },
+      "task": "Semantic safety",
+      "system": "Arm or manipulator",
+      "locator": "Sections 3 and 4.1–4.2, Figure 3 (v2)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners",
+        "authors": [
+          "Allen Z. Ren",
+          "Anushri Dixit",
+          "Alexandra Bodrova",
+          "Sumeet Singh",
+          "Stephen Tu",
+          "Noah Brown",
+          "Peng Xu",
+          "Leila Takayama",
+          "Fei Xia",
+          "Jake Varley",
+          "Zhenjia Xu",
+          "Dorsa Sadigh",
+          "Andy Zeng",
+          "Anirudha Majumdar"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2023,
+        "volume": "229",
+        "pages": "661-682",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Foundation models",
+        "Uncertainty",
+        "Human interaction"
+      ]
     },
     {
       "id": "2309.09919",
@@ -817,7 +1227,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2309.09919",
       "venue": "ICRA 2024",
-      "record": "https://api.crossref.org/works/10.1109/icra57147.2024.10611447",
+      "record": "https://doi.org/10.1109/icra57147.2024.10611447",
       "categories": [
         5,
         2
@@ -835,7 +1245,30 @@
       "platform": "VirtualHome and physical robot",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Virtual environment",
+      "locator": "Abstract, VirtualHome and physical robot experiments",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents",
+        "authors": [
+          "Ziyi Yang",
+          "Shreyas S. Raman",
+          "Ankit Shah",
+          "Stefanie Tellex"
+        ],
+        "container": "2024 IEEE International Conference on Robotics and Automation (ICRA)",
+        "year": 2024,
+        "doi": "10.1109/icra57147.2024.10611447",
+        "pages": "14435-14442"
+      },
+      "methods": [
+        "Foundation models",
+        "Runtime monitoring",
+        "Task planning",
+        "Temporal logic"
+      ]
     },
     {
       "id": "2307.01070",
@@ -850,13 +1283,14 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2307.01070",
       "venue": "IJRR 2025",
-      "record": "https://api.crossref.org/works/10.1177/02783649251315203",
+      "record": "https://doi.org/10.1177/02783649251315203",
       "categories": [
         5
       ],
       "tags": [
         "Safe Horizon MPC",
-        "chance constraints"
+        "chance constraints",
+        "MPC"
       ],
       "summary": "Uses sampled obstacle trajectories to constrain collision risk jointly over the horizon and across obstacles.",
       "evidence": "Analysis",
@@ -866,7 +1300,30 @@
       "platform": "Mobile robot and autonomous vehicle",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Scenario-based motion planning with bounded probability of collision",
+        "authors": [
+          "Oscar de Groot",
+          "Laura Ferranti",
+          "Dariu M. Gavrila",
+          "Javier Alonso-Mora"
+        ],
+        "container": "The International Journal of Robotics Research",
+        "year": 2025,
+        "doi": "10.1177/02783649251315203",
+        "volume": "44",
+        "number": "9",
+        "pages": "1507-1525"
+      },
+      "methods": [
+        "Predictive control",
+        "Uncertainty"
+      ]
     },
     {
       "id": "2001.04420",
@@ -901,7 +1358,14 @@
         "code": "https://github.com/mit-acl/faster"
       },
       "license": "BSD-3-Clause",
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Abstract, hardware tests with UAV and ground robot",
+      "publication": null,
+      "methods": [
+        "Motion planning"
+      ]
     },
     {
       "id": "1609.07845",
@@ -916,7 +1380,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1609.07845",
       "venue": "ICRA 2017",
-      "record": "https://api.crossref.org/works/10.1109/icra.2017.7989037",
+      "record": "https://doi.org/10.1109/icra.2017.7989037",
       "categories": [
         5,
         7
@@ -934,7 +1398,28 @@
       "platform": "Multi-agent navigation",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Decentralized non-communicating multiagent collision avoidance with deep reinforcement learning",
+        "authors": [
+          "Yu Fan Chen",
+          "Miao Liu",
+          "Michael Everett",
+          "Jonathan P. How"
+        ],
+        "container": "2017 IEEE International Conference on Robotics and Automation (ICRA)",
+        "year": 2017,
+        "doi": "10.1109/icra.2017.7989037",
+        "pages": "285-292"
+      },
+      "methods": [
+        "Motion planning",
+        "Policy learning"
+      ]
     },
     {
       "id": "1903.11199",
@@ -951,7 +1436,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1903.11199",
       "venue": "ECC 2019",
-      "record": "https://api.crossref.org/works/10.23919/ecc.2019.8796030",
+      "record": "https://doi.org/10.23919/ecc.2019.8796030",
       "categories": [
         6,
         1
@@ -968,7 +1453,29 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Control Barrier Functions: Theory and Applications",
+        "authors": [
+          "Aaron D. Ames",
+          "Samuel Coogan",
+          "Magnus Egerstedt",
+          "Gennaro Notomista",
+          "Koushil Sreenath",
+          "Paulo Tabuada"
+        ],
+        "container": "2019 18th European Control Conference (ECC)",
+        "year": 2019,
+        "doi": "10.23919/ecc.2019.8796030",
+        "pages": "3420-3431"
+      },
+      "methods": [
+        "Barrier functions"
+      ]
     },
     {
       "id": "1812.05506",
@@ -981,14 +1488,15 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1812.05506",
       "venue": "Automatica 2021",
-      "record": "https://api.crossref.org/works/10.1016/j.automatica.2021.109597",
+      "record": "https://doi.org/10.1016/j.automatica.2021.109597",
       "categories": [
         6,
         4
       ],
       "tags": [
         "predictive safety filter",
-        "MPC"
+        "MPC",
+        "model predictive control"
       ],
       "summary": "Tests whether a candidate input admits a constrained continuation and updates a fallback policy under model uncertainty.",
       "evidence": "Formal",
@@ -998,7 +1506,26 @@
       "platform": "Quadrotor in Bullet Physics",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": "Aerial robot",
+      "locator": "Theorem 4.6 and Figure 4",
+      "publication": {
+        "type": "article",
+        "title": "A predictive safety filter for learning-based control of constrained nonlinear dynamical systems",
+        "authors": [
+          "Kim Peter Wabersich",
+          "Melanie N. Zeilinger"
+        ],
+        "container": "Automatica",
+        "year": 2021,
+        "doi": "10.1016/j.automatica.2021.109597",
+        "volume": "129",
+        "pages": "109597"
+      },
+      "methods": [
+        "Predictive control"
+      ]
     },
     {
       "id": "2104.11332",
@@ -1013,7 +1540,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2104.11332",
       "venue": "CDC 2021",
-      "record": "https://api.crossref.org/works/10.1109/cdc45484.2021.9683111",
+      "record": "https://doi.org/10.1109/cdc45484.2021.9683111",
       "categories": [
         6
       ],
@@ -1029,7 +1556,27 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Backup Control Barrier Functions: Formulation and Comparative Study",
+        "authors": [
+          "Yuxiao Chen",
+          "Mrdjan Jankovic",
+          "Mario Santillo",
+          "Aaron D. Ames"
+        ],
+        "container": "2021 60th IEEE Conference on Decision and Control (CDC)",
+        "year": 2021,
+        "doi": "10.1109/cdc45484.2021.9683111",
+        "pages": "6835-6841"
+      },
+      "methods": [
+        "Barrier functions"
+      ]
     },
     {
       "id": "2104.14030",
@@ -1046,7 +1593,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2104.14030",
       "venue": "IROS 2021",
-      "record": "https://api.crossref.org/works/10.1109/iros51168.2021.9636584",
+      "record": "https://doi.org/10.1109/iros51168.2021.9636584",
       "categories": [
         6,
         3,
@@ -1069,9 +1616,31 @@
         "problem": "A controller may respect a stopping boundary in its camera estimate while the physical vehicle has already crossed it.",
         "method": "The authors combine a backup maneuver with a measurement-robust barrier. Error bounds and sensitivity terms tighten the admissible controls so the barrier accounts for states compatible with the estimate.",
         "results": "In the stereo-vision Segway experiment, the ordinary backup-set controller kept the estimated state inside the safe region while the true state left it. The robust controller kept both inside in the reported test.",
-        "limits": "The theorem needs valid error and regularity bounds plus a feasible control. A camera fault outside the assumed envelope breaks the link between estimate and physical state.",
-        "locator": "Theorem 3 and Section IV, Figures 3–4"
-      }
+        "limits": "The theorem needs valid error and regularity bounds plus a feasible control. A camera fault outside the assumed envelope breaks the link between estimate and physical state."
+      },
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Theorem 3 and Section IV, Figures 3–4",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Measurement-Robust Control Barrier Functions: Certainty in Safety with Uncertainty in State",
+        "authors": [
+          "Ryan K. Cosner",
+          "Andrew W. Singletary",
+          "Andrew J. Taylor",
+          "Tamas G. Molnar",
+          "Katherine L. Bouman",
+          "Aaron D. Ames"
+        ],
+        "container": "2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2021,
+        "doi": "10.1109/iros51168.2021.9636584",
+        "pages": "6286-6291"
+      },
+      "methods": [
+        "Barrier functions",
+        "Uncertainty"
+      ]
     },
     {
       "id": "2105.10241",
@@ -1084,7 +1653,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2105.10241",
       "venue": "IEEE TAC 2023",
-      "record": "https://api.crossref.org/works/10.1109/tac.2022.3175628",
+      "record": "https://doi.org/10.1109/tac.2022.3175628",
       "categories": [
         6
       ],
@@ -1100,7 +1669,28 @@
       "platform": "Numerical examples",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Predictive Control Barrier Functions: Enhanced Safety Mechanisms for Learning-Based Control",
+        "authors": [
+          "Kim P. Wabersich",
+          "Melanie N. Zeilinger"
+        ],
+        "container": "IEEE Transactions on Automatic Control",
+        "year": 2023,
+        "doi": "10.1109/tac.2022.3175628",
+        "volume": "68",
+        "number": "5",
+        "pages": "2638-2651"
+      },
+      "methods": [
+        "Barrier functions",
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2109.06697",
@@ -1122,7 +1712,8 @@
       ],
       "tags": [
         "rCLBF",
-        "neural certificates"
+        "neural certificates",
+        "CBF"
       ],
       "summary": "Learns a joint stability and safety certificate across uncertain dynamics and uses it to constrain feedback.",
       "evidence": "Formal",
@@ -1134,7 +1725,29 @@
         "code": "https://github.com/MIT-REALM/neural_clbf"
       },
       "license": "BSD-3-Clause",
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Definition 3, Theorem 1 and discussion of finite training samples",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safe Nonlinear Control Using Robust Neural Lyapunov-Barrier Functions",
+        "authors": [
+          "Charles Dawson",
+          "Zengyi Qin",
+          "Sicun Gao",
+          "Chuchu Fan"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2022,
+        "volume": "164",
+        "pages": "1724-1735",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Barrier functions",
+        "Certificates"
+      ]
     },
     {
       "id": "2511.10015",
@@ -1149,7 +1762,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2511.10015",
       "venue": "AAAI 2026",
-      "record": "https://api.crossref.org/works/10.1609/aaai.v40i42.40890",
+      "record": "https://doi.org/10.1609/aaai.v40i42.40890",
       "categories": [
         6
       ],
@@ -1166,7 +1779,29 @@
       "platform": "Numerical experiments",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Efficient Verification and Falsification of ReLU Neural Barrier Certificates",
+        "authors": [
+          "Dejin Ren",
+          "Yiling Xue",
+          "Taoran Wu",
+          "Bai Xue"
+        ],
+        "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "year": 2026,
+        "doi": "10.1609/aaai.v40i42.40890",
+        "volume": "40",
+        "number": "42",
+        "pages": "35767-35774"
+      },
+      "methods": [
+        "Certificates"
+      ]
     },
     {
       "id": "2011.02082",
@@ -1179,7 +1814,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2011.02082",
       "venue": "ICRA 2021",
-      "record": "https://api.crossref.org/works/10.1109/icra48506.2021.9561949",
+      "record": "https://doi.org/10.1109/icra48506.2021.9561949",
       "categories": [
         6
       ],
@@ -1203,9 +1838,26 @@
         "problem": "Pairwise collision checks can overlook states in which evading one vehicle leaves no escape from another. A grid for the joint game quickly becomes too large.",
         "method": "DeepReach represents the game value by a sinusoidal neural network. Boundary values and a residual from the Hamilton–Jacobi equation supply training signals without a fully solved reference grid.",
         "results": "The paper compares a low-dimensional slice against a grid solution and illustrates three-way interactions in a nine-dimensional pursuit game. A ten-dimensional passage task tests the approach beyond the collision example.",
-        "limits": "Small residuals on samples can coexist with an inaccurate boundary elsewhere. A conservative set approximation or a separate error bound would be needed before using every predicted safe state as certified.",
-        "locator": "Numerical examples, Figures 1–3"
-      }
+        "limits": "Small residuals on samples can coexist with an inaccurate boundary elsewhere. A conservative set approximation or a separate error bound would be needed before using every predicted safe state as certified."
+      },
+      "task": "Control design",
+      "system": null,
+      "locator": "Numerical examples, Figures 1–3",
+      "publication": {
+        "type": "inproceedings",
+        "title": "DeepReach: A Deep Learning Approach to High-Dimensional Reachability",
+        "authors": [
+          "Somil Bansal",
+          "Claire J. Tomlin"
+        ],
+        "container": "2021 IEEE International Conference on Robotics and Automation (ICRA)",
+        "year": 2021,
+        "doi": "10.1109/icra48506.2021.9561949",
+        "pages": "1817-1824"
+      },
+      "methods": [
+        "Reachability"
+      ]
     },
     {
       "id": "2603.21635",
@@ -1238,7 +1890,15 @@
       "platform": null,
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Reachability",
+        "Motion planning"
+      ]
     },
     {
       "id": "2405.00846",
@@ -1274,7 +1934,29 @@
         "code": "https://github.com/SafeRoboticsLab/Gameplay-Filters"
       },
       "license": "MIT",
-      "reading": null
+      "reading": null,
+      "task": "Locomotion",
+      "system": "Legged robot",
+      "locator": "Physical tugging tests on Spirit S40 and Unitree Go2",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Gameplay Filters: Robust Zero-Shot Safety through Adversarial Imagination",
+        "authors": [
+          "Duy Phuong Nguyen",
+          "Kai-Chieh Hsu",
+          "Wenhao Yu",
+          "Jie Tan",
+          "Jaime Fernández Fisac"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2025,
+        "volume": "270",
+        "pages": "387-407",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2505.06845",
@@ -1293,7 +1975,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2505.06845",
       "venue": "IROS 2025",
-      "record": "https://api.crossref.org/works/10.1109/iros60139.2025.11247729",
+      "record": "https://doi.org/10.1109/iros60139.2025.11247729",
       "categories": [
         6,
         7
@@ -1311,7 +1993,33 @@
       "platform": "Drone and software-in-the-loop simulation",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": "Aerial robot",
+      "locator": "Abstract, drone hardware validation",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Secure Safety Filter: Towards Safe Flight Control under Sensor Attacks",
+        "authors": [
+          "Xiao Tan",
+          "Junior Sundar",
+          "Renzo Bruzzone",
+          "Pio Ong",
+          "Willian T. Lunardi",
+          "Martin Andreoni",
+          "Paulo Tabuada",
+          "Aaron D. Ames"
+        ],
+        "container": "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2025,
+        "doi": "10.1109/iros60139.2025.11247729",
+        "pages": "195-202"
+      },
+      "methods": [
+        "Barrier functions",
+        "Uncertainty",
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "1609.00651",
@@ -1325,14 +2033,15 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/1609.00651",
       "venue": "ACC 2016",
-      "record": "https://api.crossref.org/works/10.1109/acc.2016.7526486",
+      "record": "https://doi.org/10.1109/acc.2016.7526486",
       "categories": [
         7,
         6
       ],
       "tags": [
         "barrier certificates",
-        "collision avoidance"
+        "collision avoidance",
+        "CBF"
       ],
       "summary": "Adjusts nominal controls using pairwise safety constraints that account for different acceleration limits.",
       "evidence": "Formal",
@@ -1342,7 +2051,27 @@
       "platform": "Magellan Pro and three Khepera III robots",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Pairwise constraints in Equations 8–10 and multi-robot experiments",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safety barrier certificates for heterogeneous multi-robot systems",
+        "authors": [
+          "Li Wang",
+          "Aaron Ames",
+          "Magnus Egerstedt"
+        ],
+        "container": "2016 American Control Conference (ACC)",
+        "year": 2016,
+        "doi": "10.1109/acc.2016.7526486",
+        "pages": "5213-5218"
+      },
+      "methods": [
+        "Barrier functions",
+        "Certificates"
+      ]
     },
     {
       "id": "2308.09656",
@@ -1357,14 +2086,16 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2308.09656",
       "venue": "IROS 2023",
-      "record": "https://api.crossref.org/works/10.1109/iros55552.2023.10341581",
+      "record": "https://doi.org/10.1109/iros55552.2023.10341581",
       "categories": [
         7
       ],
       "tags": [
         "clamping",
         "human–robot collaboration",
-        "impedance"
+        "impedance",
+        "HRC",
+        "HRI"
       ],
       "summary": "Infers contact from proprioception and compares several ways to release a collision or a trapped object.",
       "evidence": "Empirical",
@@ -1381,9 +2112,29 @@
         "problem": "A parallel linkage can trap an object between moving parts. Simply reducing end-effector stiffness may leave a joint pressing on it.",
         "method": "The study estimates external forces from the robot’s own sensors and compares responses including withdrawal along the inferred force direction. Learned classifiers help distinguish clamping and identify the affected linkage.",
         "results": "In tests on a planar parallel robot across several speeds and stiffnesses, the authors report contact ended in under 130 ms in every tested collision and clamping case. Retraction was especially fast because it avoided a chain-identification step.",
-        "limits": "Release time leaves peak force and injury risk unresolved. The test range and linkage geometry matter, and the reported collision-versus-clamping classifier accuracy was only 80%.",
-        "locator": "Figure 11 and conclusion (v1)"
-      }
+        "limits": "Release time leaves peak force and injury risk unresolved. The test range and linkage geometry matter, and the reported collision-versus-clamping classifier accuracy was only 80%."
+      },
+      "task": "Human interaction",
+      "system": "Arm or manipulator",
+      "locator": "Figure 11 and conclusion (v1)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safe Collision and Clamping Reaction for Parallel Robots During Human-Robot Collaboration",
+        "authors": [
+          "Aran Mohammad",
+          "Moritz Schappler",
+          "Tim-Lukas Habich",
+          "Tobias Ortmaier"
+        ],
+        "container": "2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2023,
+        "doi": "10.1109/iros55552.2023.10341581",
+        "pages": "5966-5973"
+      },
+      "methods": [
+        "Contact control",
+        "Human interaction"
+      ]
     },
     {
       "id": "2504.14755",
@@ -1403,7 +2154,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2504.14755",
       "venue": "IEEE RA-L 2025",
-      "record": "https://api.crossref.org/works/10.1109/lra.2025.3609669",
+      "record": "https://doi.org/10.1109/lra.2025.3609669",
       "categories": [
         7,
         6
@@ -1428,9 +2179,36 @@
         "problem": "Even a compliant arm can push too hard when its controller keeps driving into an object. The challenge is translating an allowable load into a quantity the controller can constrain.",
         "method": "The paper models how a known surface deforms and derives a region of tip positions consistent with force limits. A quadratic program projects the nominal command onto barrier-compatible inputs.",
         "results": "In simulation and on a multi-segment pneumatic manipulator, the authors report a positive force margin with feedback in a setting where open-loop commands lose that margin.",
-        "limits": "The derivation uses specific geometry and material assumptions. Changes in stiffness or friction can change the force associated with the same tip position. A new surface requires a fresh model check.",
-        "locator": "Sections III and V–VII, Figure 2 (v1)"
-      }
+        "limits": "The derivation uses specific geometry and material assumptions. Changes in stiffness or friction can change the force associated with the same tip position. A new surface requires a fresh model check."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Sections III and V–VII, Figure 2 (v1)",
+      "publication": {
+        "type": "article",
+        "title": "Safe Autonomous Environmental Contact for Soft Robots Using Control Barrier Functions",
+        "authors": [
+          "Akua K. Dickson",
+          "Juan C. Pacheco Garcia",
+          "Meredith L. Anderson",
+          "Ran Jing",
+          "Sarah Alizadeh-Shabdiz",
+          "Audrey X. Wang",
+          "Charles DeLorey",
+          "Zach J. Patterson",
+          "Andrew P. Sabelhaus"
+        ],
+        "container": "IEEE Robotics and Automation Letters",
+        "year": 2025,
+        "doi": "10.1109/lra.2025.3609669",
+        "volume": "10",
+        "number": "11",
+        "pages": "11283-11290"
+      },
+      "methods": [
+        "Barrier functions",
+        "Contact control"
+      ]
     },
     {
       "id": "2506.15847",
@@ -1445,7 +2223,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2506.15847",
       "venue": "RSS 2025",
-      "record": "https://api.crossref.org/works/10.15607/rss.2025.xxi.128",
+      "record": "https://doi.org/10.15607/rss.2025.xxi.128",
       "categories": [
         7,
         4
@@ -1465,7 +2243,27 @@
         "full text": "https://arxiv.org/html/2506.15847v1"
       },
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "TIAGo++ experimental setup (v1)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "SafeMimic: Towards Safe and Autonomous Human-to-Robot Imitation for Mobile Manipulation",
+        "authors": [
+          "Arpit Bahety",
+          "Arnav Balaji",
+          "Ben Abbatematteo",
+          "Roberto Martín-Martín"
+        ],
+        "container": "Robotics: Science and Systems XXI",
+        "year": 2025,
+        "doi": "10.15607/rss.2025.xxi.128"
+      },
+      "methods": [
+        "Policy learning",
+        "Contact control"
+      ]
     },
     {
       "id": "2603.13103",
@@ -1501,7 +2299,14 @@
       "platform": "Multiple UAVs",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Abstract, delay simulations and real-world experiments",
+      "publication": null,
+      "methods": [
+        "Barrier functions"
+      ]
     },
     {
       "id": "2606.07193",
@@ -1535,7 +2340,14 @@
       "platform": "Quadruped",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Locomotion",
+      "system": "Legged robot",
+      "locator": "Abstract, cluttered environment evaluation",
+      "publication": null,
+      "methods": [
+        "Runtime monitoring"
+      ]
     },
     {
       "id": "2606.13203",
@@ -1558,7 +2370,9 @@
       "tags": [
         "human–robot collaboration",
         "separation monitoring",
-        "CBF"
+        "CBF",
+        "HRC",
+        "HRI"
       ],
       "summary": "Predicts minimum separation during braking and compares speed scaling with filtering a nominal tracking controller.",
       "evidence": "Empirical",
@@ -1568,7 +2382,15 @@
       "platform": "UR10e",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Human interaction",
+      "system": "Arm or manipulator",
+      "locator": "Abstract, UR10e comparison with industrial monitoring",
+      "publication": null,
+      "methods": [
+        "Barrier functions",
+        "Human interaction"
+      ]
     },
     {
       "id": "2612.02811",
@@ -1590,7 +2412,8 @@
       "tags": [
         "handover",
         "trust",
-        "human–robot interaction"
+        "human–robot interaction",
+        "HRI"
       ],
       "summary": "Uses a model of perceived danger and performance to modulate motion conservatism during object transfer.",
       "evidence": "Analysis",
@@ -1600,7 +2423,14 @@
       "platform": "Robot-to-human handover",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Human interaction",
+      "system": "Arm or manipulator",
+      "locator": "Abstract, simulated and physical handovers",
+      "publication": null,
+      "methods": [
+        "Human interaction"
+      ]
     },
     {
       "id": "2109.06325",
@@ -1618,7 +2448,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2109.06325",
       "venue": "IEEE RA-L 2022",
-      "record": "https://api.crossref.org/works/10.1109/lra.2022.3196132",
+      "record": "https://doi.org/10.1109/lra.2022.3196132",
       "categories": [
         8,
         6
@@ -1637,7 +2467,32 @@
         "code": "https://github.com/learnsyslab/safe-control-gym"
       },
       "license": "MIT",
-      "reading": null
+      "reading": null,
+      "task": "Control design",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Safe-Control-Gym: A Unified Benchmark Suite for Safe Learning-Based Control and Reinforcement Learning in Robotics",
+        "authors": [
+          "Zhaocong Yuan",
+          "Adam W. Hall",
+          "Siqi Zhou",
+          "Lukas Brunke",
+          "Melissa Greeff",
+          "Jacopo Panerati",
+          "Angela P. Schoellig"
+        ],
+        "container": "IEEE Robotics and Automation Letters",
+        "year": 2022,
+        "doi": "10.1109/lra.2022.3196132",
+        "volume": "7",
+        "number": "4",
+        "pages": "11142-11149"
+      },
+      "methods": [
+        "Benchmarking"
+      ]
     },
     {
       "id": "2206.09682",
@@ -1657,7 +2512,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2206.09682",
       "venue": "NeurIPS 2022",
-      "record": "https://api.crossref.org/works/10.52202/068431-1861",
+      "record": "https://doi.org/10.52202/068431-1861",
       "categories": [
         8
       ],
@@ -1675,7 +2530,32 @@
         "code": "https://github.com/trust-ai/SafeBench"
       },
       "license": "MIT",
-      "reading": null
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "SafeBench: A Benchmarking Platform for Safety Evaluation of Autonomous Vehicles",
+        "authors": [
+          "Chejian Xu",
+          "Wenhao Ding",
+          "Weijie Lyu",
+          "Zuxin Liu",
+          "Shuai Wang",
+          "Yihan He",
+          "Hanjiang Hu",
+          "Ding Zhao",
+          "Bo Li"
+        ],
+        "container": "Advances in Neural Information Processing Systems 35",
+        "year": 2022,
+        "doi": "10.52202/068431-1861",
+        "pages": "25667-25682"
+      },
+      "methods": [
+        "Benchmarking"
+      ]
     },
     {
       "id": "2310.12567",
@@ -1696,7 +2576,7 @@
       "added": "2026-12-17",
       "paper": "https://arxiv.org/abs/2310.12567",
       "venue": "NeurIPS 2023",
-      "record": "https://api.crossref.org/works/10.52202/075280-0831",
+      "record": "https://doi.org/10.52202/075280-0831",
       "categories": [
         8,
         4
@@ -1715,7 +2595,33 @@
         "code": "https://github.com/PKU-Alignment/safety-gymnasium"
       },
       "license": "Apache-2.0",
-      "reading": null
+      "reading": null,
+      "task": "Policy learning",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safety Gymnasium: A Unified Safe Reinforcement Learning Benchmark",
+        "authors": [
+          "Jiaming Ji",
+          "Borong Zhang",
+          "Jiayi Zhou",
+          "Xuehai Pan",
+          "Weidong Huang",
+          "Ruiyang Sun",
+          "Yiran Geng",
+          "Yifan Zhong",
+          "Josef Dai",
+          "Yaodong Yang"
+        ],
+        "container": "Advances in Neural Information Processing Systems 36",
+        "year": 2023,
+        "doi": "10.52202/075280-0831",
+        "pages": "18964-18993"
+      },
+      "methods": [
+        "Benchmarking"
+      ]
     },
     {
       "id": "2412.13178",
@@ -1759,7 +2665,15 @@
         "full text": "https://arxiv.org/html/2412.13178v1"
       },
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Benchmarking"
+      ]
     },
     {
       "id": "2605.12386",
@@ -1784,7 +2698,8 @@
       "tags": [
         "SafeManip",
         "LTLf",
-        "manipulation"
+        "manipulation",
+        "VLA"
       ],
       "summary": "Measures violations per triggered obligation so successful final states cannot conceal unsafe action sequencing.",
       "evidence": "Empirical",
@@ -1794,7 +2709,16 @@
       "platform": "RoboCasa365 and LIBERO",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Benchmarking",
+        "Temporal logic"
+      ]
     },
     {
       "id": "2607.00218",
@@ -1830,7 +2754,2690 @@
       "platform": "Egocentric video",
       "assets": {},
       "license": null,
-      "reading": null
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Data or video",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Benchmarking"
+      ]
+    },
+    {
+      "id": "1903.04706",
+      "title": "Control Barrier Functions for Systems with High Relative Degree",
+      "authors": [
+        "Wei Xiao",
+        "Calin Belta"
+      ],
+      "posted": "2019-03-12",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/1903.04706",
+      "venue": "CDC 2019",
+      "record": "https://doi.org/10.1109/cdc40024.2019.9029455",
+      "categories": [
+        6
+      ],
+      "tags": [
+        "HOCBF",
+        "high relative degree"
+      ],
+      "summary": "Builds a sequence of derivative constraints so high-relative-degree safety requirements can restrict the current input before a boundary becomes unavoidable.",
+      "evidence": "Formal",
+      "conditions": "Invariance concerns the intersection of all auxiliary sets. Initialization must satisfy every set and a Lipschitz controller must keep all high-order inequalities feasible under input limits.",
+      "simulation": null,
+      "hardware": null,
+      "platform": "Adaptive cruise control",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Theorem 5 and adaptive cruise control example",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Control Barrier Functions for Systems with High Relative Degree",
+        "authors": [
+          "Wei Xiao",
+          "Calin Belta"
+        ],
+        "container": "2019 IEEE 58th Conference on Decision and Control (CDC)",
+        "year": 2019,
+        "doi": "10.1109/cdc40024.2019.9029455",
+        "pages": "474-479"
+      },
+      "methods": [
+        "Barrier functions"
+      ]
+    },
+    {
+      "id": "2404.07158",
+      "title": "CBFKIT: A Control Barrier Function Toolbox for Robotics Applications",
+      "authors": [
+        "Mitchell Black",
+        "Georgios Fainekos",
+        "Bardh Hoxha",
+        "Hideki Okamoto",
+        "Danil Prokhorov"
+      ],
+      "posted": "2024-04-10",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2404.07158",
+      "venue": "IROS 2024",
+      "record": "https://doi.org/10.1109/IROS58592.2024.10801431",
+      "categories": [
+        6,
+        7
+      ],
+      "tags": [
+        "CBFKit",
+        "CBF",
+        "ROS"
+      ],
+      "summary": "Packages deterministic and stochastic barrier controllers with ROS support and tests clearance around a person on a mobile robot.",
+      "evidence": "Infrastructure",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Toyota Human Support Robot",
+      "assets": {
+        "code": "https://github.com/bardhh/cbfkit",
+        "full text": "https://arxiv.org/html/2404.07158v1"
+      },
+      "license": "BSD-3-Clause",
+      "reading": {
+        "question": "What does a hardware demonstration validate in a safety toolbox?",
+        "problem": "A barrier controller can be easy to formulate on paper yet difficult to connect to the state estimates and commands a service robot actually uses.",
+        "method": "CBFKit separates the robot model, constraint definitions and control solver, then exposes the resulting filter to a ROS pipeline. This lets a user compare the nominal goal-seeking command with a command constrained by separation.",
+        "results": "In the Toyota HSR experiment, a person shares the route to the goal. The reported distance trace remains outside the required margin for the illustrated run. The trace makes the intervention visible in physical units.",
+        "limits": "One run tests integration on that platform. A different sensor latency, person-motion model or actuator envelope changes whether the constraint can be enforced."
+      },
+      "task": "Control design",
+      "system": "Ground vehicle",
+      "locator": "Section IV and Figure 4 (v1)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "CBFkit: A Control Barrier Function Toolbox for Robotics Applications",
+        "authors": [
+          "Mitchell Black",
+          "Georgios Fainekos",
+          "Bardh Hoxha",
+          "Hideki Okamoto",
+          "Danil Prokhorov"
+        ],
+        "container": "2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2024,
+        "doi": "10.1109/iros58592.2024.10801431",
+        "pages": "12428-12434"
+      },
+      "methods": [
+        "Barrier functions"
+      ]
+    },
+    {
+      "id": "2401.14554",
+      "title": "GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control",
+      "authors": [
+        "Songyuan Zhang",
+        "Oswin So",
+        "Kunal Garg",
+        "Chuchu Fan"
+      ],
+      "posted": "2024-01-25",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2401.14554",
+      "venue": "IEEE T-RO 2025",
+      "record": "https://doi.org/10.1109/tro.2025.3530348",
+      "categories": [
+        6,
+        7,
+        4
+      ],
+      "tags": [
+        "GCBF+",
+        "neural CBF",
+        "graph learning"
+      ],
+      "summary": "Learns a local certificate over a changing neighborhood graph to coordinate decentralized control across different swarm sizes.",
+      "evidence": "Formal",
+      "conditions": "For the modeled multi-agent dynamics, the graph certificate must meet Definition 1 and its intersection must lie inside the safe set. Initialization inside that intersection and locally Lipschitz admissible control are required. Fitting a network on samples does not verify these premises.",
+      "simulation": true,
+      "hardware": true,
+      "platform": "Crazyflie 2.1 swarm",
+      "assets": {
+        "code": "https://github.com/MIT-REALM/gcbfplus",
+        "full text": "https://arxiv.org/html/2401.14554v4"
+      },
+      "license": "MIT",
+      "reading": {
+        "question": "Does a local certificate scale to a swarm?",
+        "problem": "A centralized collision check grows with the swarm. A local controller must still account for neighbors entering and leaving its observation range.",
+        "method": "GCBF+ shares a graph-based barrier across agents and learns a decentralized control policy. The invariance argument relates the local safe sets to a joint safe set and explicitly handles changes in neighborhood membership.",
+        "results": "In a position exchange experiment six Crazyflie drones flew 32 trials. The authors report no inter-drone collisions in those trials. The paper separately evaluates much larger populations numerically.",
+        "limits": "The theorem assumes a valid graph barrier. Training on finite examples does not establish global validity. In the static obstacle test, lidar observations were simulated because the drones lacked lidar."
+      },
+      "task": "Control design",
+      "system": "Aerial robot",
+      "locator": "Theorem 1 and Section VII-B, Figures 12–13 (v4)",
+      "publication": {
+        "type": "article",
+        "title": "GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multiagent Control",
+        "authors": [
+          "Songyuan Zhang",
+          "Oswin So",
+          "Kunal Garg",
+          "Chuchu Fan"
+        ],
+        "container": "IEEE Transactions on Robotics",
+        "year": 2025,
+        "doi": "10.1109/tro.2025.3530348",
+        "volume": "41",
+        "pages": "1533-1552"
+      },
+      "methods": [
+        "Barrier functions"
+      ]
+    },
+    {
+      "id": "2104.02808",
+      "title": "Robust Control Barrier-Value Functions for Safety-Critical Control",
+      "authors": [
+        "Jason J. Choi",
+        "Donggun Lee",
+        "Koushil Sreenath",
+        "Claire J. Tomlin",
+        "Sylvia L. Herbert"
+      ],
+      "posted": "2021-04-06",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2104.02808",
+      "venue": "CDC 2021",
+      "record": "https://doi.org/10.1109/CDC45484.2021.9683085",
+      "categories": [
+        6
+      ],
+      "tags": [
+        "CBVF",
+        "HJ reachability",
+        "CBF"
+      ],
+      "summary": "Recasts the reachability game as a barrier-value problem so the controller can use a local optimization while accounting for bounded disturbances.",
+      "evidence": "Formal",
+      "conditions": "The zero superlevel set of the exact barrier-value solution equals the viability kernel for the stated horizon, dynamics, admissible control and bounded disturbance game. Approximate numerical solutions introduce error.",
+      "simulation": null,
+      "hardware": null,
+      "platform": "Double integrator and Dubins car",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Proposition 2 and Theorem 3",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Robust Control Barrier–Value Functions for Safety-Critical Control",
+        "authors": [
+          "Jason J. Choi",
+          "Donggun Lee",
+          "Koushil Sreenath",
+          "Claire J. Tomlin",
+          "Sylvia L. Herbert"
+        ],
+        "container": "2021 60th IEEE Conference on Decision and Control (CDC)",
+        "year": 2021,
+        "doi": "10.1109/cdc45484.2021.9683085",
+        "pages": "6814-6821"
+      },
+      "methods": [
+        "Barrier functions",
+        "Reachability"
+      ]
+    },
+    {
+      "id": "2404.07431",
+      "title": "Parameterized Fast and Safe Tracking (FaSTrack) using Deepreach",
+      "authors": [
+        "Hyun Joe Jeong",
+        "Zheng Gong",
+        "Somil Bansal",
+        "Sylvia Herbert"
+      ],
+      "posted": "2024-04-11",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2404.07431",
+      "venue": "L4DC 2024",
+      "record": "https://proceedings.mlr.press/v242/jeong24a.html",
+      "categories": [
+        6,
+        5
+      ],
+      "tags": [
+        "FaSTrack",
+        "DeepReach",
+        "HJ reachability"
+      ],
+      "summary": "Uses planner control bounds as inputs to a learned value function so the tracker can trade speed for maneuvering room online.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Parameterized fast and safe tracking (FaSTrack) using DeepReach",
+        "authors": [
+          "Hyun Joe Jeong",
+          "Zheng Gong",
+          "Somil Bansal",
+          "Sylvia Herbert"
+        ],
+        "container": "6th Annual Learning for Dynamics & Control Conference",
+        "year": 2024,
+        "volume": "242",
+        "pages": "1006-1017",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Reachability"
+      ]
+    },
+    {
+      "id": "2004.03315",
+      "title": "Learning Control Barrier Functions from Expert Demonstrations",
+      "authors": [
+        "Alexander Robey",
+        "Haimin Hu",
+        "Lars Lindemann",
+        "Hanwen Zhang",
+        "Dimos V. Dimarogonas",
+        "Stephen Tu",
+        "Nikolai Matni"
+      ],
+      "posted": "2020-04-07",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2004.03315",
+      "venue": "CDC 2020",
+      "record": "https://doi.org/10.1109/cdc42340.2020.9303785",
+      "categories": [
+        6,
+        4
+      ],
+      "tags": [
+        "CBF",
+        "imitation learning",
+        "demonstrations"
+      ],
+      "summary": "Relates the margins at demonstrated states to smoothness bounds and sample coverage to learn a barrier from expert behavior.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Planar and nonlinear examples",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Learning Control Barrier Functions from Expert Demonstrations",
+        "authors": [
+          "Alexander Robey",
+          "Haimin Hu",
+          "Lars Lindemann",
+          "Hanwen Zhang",
+          "Dimos V. Dimarogonas",
+          "Stephen Tu",
+          "Nikolai Matni"
+        ],
+        "container": "2020 59th IEEE Conference on Decision and Control (CDC)",
+        "year": 2020,
+        "doi": "10.1109/cdc42340.2020.9303785",
+        "pages": "3717-3724"
+      },
+      "methods": [
+        "Barrier functions",
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2406.16874",
+      "title": "A Closed-Form Control for Safety Under Input Constraints Using a Composition of Control Barrier Functions",
+      "authors": [
+        "Pedram Rabiee",
+        "Jesse B. Hoagg"
+      ],
+      "posted": "2024-03-30",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2406.16874",
+      "venue": null,
+      "record": null,
+      "categories": [
+        6
+      ],
+      "tags": [
+        "soft minimum",
+        "CBF",
+        "actuator limits"
+      ],
+      "summary": "Lifts input limits into an auxiliary dynamics model and combines several barriers to derive a closed-form control correction.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": true,
+      "hardware": null,
+      "platform": "Nonholonomic ground robot",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": "Ground vehicle",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Barrier functions"
+      ]
+    },
+    {
+      "id": "2005.00611",
+      "title": "Neural Lyapunov Control",
+      "authors": [
+        "Ya-Chien Chang",
+        "Nima Roohi",
+        "Sicun Gao"
+      ],
+      "posted": "2020-05-01",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2005.00611",
+      "venue": "NeurIPS 2019",
+      "record": "https://proceedings.neurips.cc/paper/2019/hash/2647c1dba23bc0e0f9cdf75339e120d2-Abstract.html",
+      "categories": [
+        6
+      ],
+      "tags": [
+        "Lyapunov",
+        "neural certificates",
+        "falsification"
+      ],
+      "summary": "Alternates controller and certificate training with a search for counterexamples. The property being tested is stability in a region around the equilibrium.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Neural Lyapunov Control",
+        "authors": [
+          "Chang, Ya-Chien",
+          "Roohi, Nima",
+          "Gao, Sicun"
+        ],
+        "container": "Advances in Neural Information Processing Systems",
+        "volume": "32",
+        "year": 2019
+      },
+      "methods": [
+        "Certificates"
+      ]
+    },
+    {
+      "id": "2309.05837",
+      "title": "The Safety Filter: A Unified View of Safety-Critical Control in Autonomous Systems",
+      "authors": [
+        "Kai-Chieh Hsu",
+        "Haimin Hu",
+        "Jaime Fernández Fisac"
+      ],
+      "posted": "2023-09-11",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2309.05837",
+      "venue": "Annual Review of Control, Robotics, and Autonomous Systems 2024",
+      "record": "https://doi.org/10.1146/annurev-control-071723-102940",
+      "categories": [
+        1,
+        6
+      ],
+      "tags": [
+        "safety filter",
+        "runtime assurance"
+      ],
+      "summary": "Compares how safety filters monitor a proposed policy and decide when an intervention is needed, connecting planning and feedback methods.",
+      "evidence": "Survey",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "The Safety Filter: A Unified View of Safety-Critical Control in Autonomous Systems",
+        "authors": [
+          "Kai-Chieh Hsu",
+          "Haimin Hu",
+          "Jaime F. Fisac"
+        ],
+        "container": "Annual Review of Control, Robotics, and Autonomous Systems",
+        "year": 2024,
+        "doi": "10.1146/annurev-control-071723-102940",
+        "volume": "7",
+        "number": "1",
+        "pages": "47-72"
+      },
+      "methods": [
+        "Runtime monitoring"
+      ]
+    },
+    {
+      "id": "2503.06736",
+      "title": "Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions",
+      "authors": [
+        "Daniel Morton",
+        "Marco Pavone"
+      ],
+      "posted": "2025-03-09",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2503.06736",
+      "venue": "IROS 2025",
+      "record": "https://doi.org/10.1109/iros60139.2025.11246389",
+      "categories": [
+        7,
+        6
+      ],
+      "tags": [
+        "OSCBF",
+        "CBF",
+        "operational space"
+      ],
+      "summary": "Preserves the priorities of an operational-space controller while imposing limits on workspace, arm geometry and singularities.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Franka Emika Panda",
+      "assets": {
+        "project": "https://stanfordasl.github.io/oscbf/",
+        "code": "https://github.com/StanfordASL/oscbf",
+        "full text": "https://arxiv.org/html/2503.06736v3"
+      },
+      "license": "MIT",
+      "reading": {
+        "question": "Which task should yield when a robot arm approaches a limit?",
+        "problem": "The same end-effector pose can be reached with several arm configurations. Correcting every joint command equally may disturb a precise manipulation task unnecessarily.",
+        "method": "The operational-space formulation makes task priority part of the barrier optimization. A secondary posture objective can yield first when satisfying it would violate a whole-arm constraint.",
+        "results": "On a Franka Emika Panda, the authors show whole-body collision avoidance during a teleoperated task. In Figure 6B the filter modifies the secondary posture motion while the operational-space task continues to track the command.",
+        "limits": "The reported tracking behavior depends on available redundancy and how obstacles and body geometry enter the constraints. A conflicting primary task may also have to yield."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Hardware evaluation and Figure 6B (v3)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions",
+        "authors": [
+          "Daniel Morton",
+          "Marco Pavone"
+        ],
+        "container": "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2025,
+        "doi": "10.1109/iros60139.2025.11246389",
+        "pages": "187-194"
+      },
+      "methods": [
+        "Barrier functions",
+        "Contact control"
+      ]
+    },
+    {
+      "id": "2311.09793",
+      "title": "Fossil 2.0: Formal Certificate Synthesis for the Verification and Control of Dynamical Models",
+      "authors": [
+        "Alec Edwards",
+        "Andrea Peruffo",
+        "Alessandro Abate"
+      ],
+      "posted": "2023-11-16",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2311.09793",
+      "venue": "HSCC 2024",
+      "record": "https://doi.org/10.1145/3641513.3651398",
+      "categories": [
+        6
+      ],
+      "tags": [
+        "Fossil",
+        "SMT",
+        "neural certificates"
+      ],
+      "summary": "Generates candidate certificates and lets a solver challenge them, supporting both continuous and discrete models alongside controller synthesis.",
+      "evidence": "Infrastructure",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {
+        "code": "https://github.com/oxford-oxcav/fossil"
+      },
+      "license": "BSD-3-Clause",
+      "reading": null,
+      "task": "Control design",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Fossil 2.0: Formal Certificate Synthesis for the Verification and Control of Dynamical Models",
+        "authors": [
+          "Alec Edwards",
+          "Andrea Peruffo",
+          "Alessandro Abate"
+        ],
+        "container": "Proceedings of the 27th ACM International Conference on Hybrid Systems: Computation and Control",
+        "year": 2024,
+        "doi": "10.1145/3641513.3651398",
+        "pages": "1-10"
+      },
+      "methods": [
+        "Certificates"
+      ]
+    },
+    {
+      "id": "2505.16055",
+      "title": "Proactive Hierarchical Control Barrier Function-Based Safety Prioritization in Close Human-Robot Interaction Scenarios",
+      "authors": [
+        "Patanjali Maithani",
+        "Aliasghar Arab",
+        "Farshad Khorrami",
+        "Prashanth Krishnamurthy"
+      ],
+      "posted": "2025-05-21",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2505.16055",
+      "venue": null,
+      "record": null,
+      "categories": [
+        7,
+        6
+      ],
+      "tags": [
+        "HRI",
+        "HRC",
+        "CBF",
+        "pose estimation",
+        "human–robot collaboration"
+      ],
+      "summary": "Uses human body tracking to prioritize barrier constraints when a robot cannot maintain all requested separation margins simultaneously.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Franka Research 3 and ZED2i",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Human interaction",
+      "system": "Arm or manipulator",
+      "locator": "Hardware setup and Figure 6",
+      "publication": null,
+      "methods": [
+        "Barrier functions",
+        "Human interaction"
+      ]
+    },
+    {
+      "id": "2007.12952",
+      "title": "Object Handovers: a Review for Robotics",
+      "authors": [
+        "Valerio Ortenzi",
+        "Akansel Cosgun",
+        "Tommaso Pardi",
+        "Wesley Chan",
+        "Elizabeth Croft",
+        "Dana Kulic"
+      ],
+      "posted": "2020-07-25",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2007.12952",
+      "venue": "IEEE T-RO 2021",
+      "record": "https://doi.org/10.1109/tro.2021.3075365",
+      "categories": [
+        1,
+        7
+      ],
+      "tags": [
+        "handover",
+        "HRI",
+        "ergonomics",
+        "human robot interaction"
+      ],
+      "summary": "Connects prediction and motion planning to grasp release and proposes common measures for comparing object transfer between people and robots.",
+      "evidence": "Survey",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Synthesis",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "article",
+        "title": "Object Handovers: A Review for Robotics",
+        "authors": [
+          "Valerio Ortenzi",
+          "Akansel Cosgun",
+          "Tommaso Pardi",
+          "Wesley P. Chan",
+          "Elizabeth Croft",
+          "Dana Kulic"
+        ],
+        "container": "IEEE Transactions on Robotics",
+        "year": 2021,
+        "doi": "10.1109/tro.2021.3075365",
+        "volume": "37",
+        "number": "6",
+        "pages": "1855-1873"
+      },
+      "methods": [
+        "Human interaction"
+      ]
+    },
+    {
+      "id": "2610.12790",
+      "title": "Tactile Sensing-based Secure and Gentle Grasping of Unknown Objects",
+      "authors": [
+        "Feng Han"
+      ],
+      "posted": "2026-10-08",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2610.12790",
+      "venue": null,
+      "record": null,
+      "categories": [
+        7,
+        6
+      ],
+      "tags": [
+        "tactile sensing",
+        "MPC",
+        "grasping"
+      ],
+      "summary": "Uses uncertainty in tactile contact estimates to constrain grasp adjustments when too little force risks slip and too much risks damage.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "AgileX Piper with a tactile gripper",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Theorem 1 and experimental setup, Figure 5 (v1)",
+      "publication": null,
+      "methods": [
+        "Predictive control",
+        "Contact control"
+      ]
+    },
+    {
+      "id": "2404.09080",
+      "title": "Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications",
+      "authors": [
+        "Puze Liu",
+        "Haitham Bou-Ammar",
+        "Jan Peters",
+        "Davide Tateo"
+      ],
+      "posted": "2024-04-13",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2404.09080",
+      "venue": "IEEE T-RO 2025",
+      "record": "https://doi.org/10.1109/tro.2025.3567477",
+      "categories": [
+        4,
+        7
+      ],
+      "tags": [
+        "ATACOM",
+        "constraint manifold",
+        "safe RL"
+      ],
+      "summary": "Constructs actions in a constraint manifold’s tangent space so a learner can choose motions without separately optimizing each limit as a reward.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Robot air hockey",
+      "assets": {
+        "project": "https://puzeliu.github.io/TRO-ATACOM",
+        "full text": "https://arxiv.org/html/2404.09080v2"
+      },
+      "license": null,
+      "reading": {
+        "question": "What changes when safe actions are built into the policy interface?",
+        "problem": "Penalty-based learning may try unsafe joint configurations before it learns their cost. Air hockey also demands a large range of rapid movements.",
+        "method": "ATACOM maps policy outputs to the tangent space of a constraint manifold and applies a correction toward the manifold. This separates the learner’s exploration coordinates from actuator commands.",
+        "results": "On a real air-hockey table the puck drifted more on one side. The learned policy improved success in the affected region over training, although its puck speed stayed below the planning baseline.",
+        "limits": "The paper separately reports a 0.1% violation rate in an accurate-model test and discusses a 50 Hz control rate and tracking error. Continuous-time properties need care when commands arrive at discrete times."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Sections VII-D and VII-E, Figure 12 (v2)",
+      "publication": {
+        "type": "article",
+        "title": "Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications",
+        "authors": [
+          "Puze Liu",
+          "Haitham Bou-Ammar",
+          "Jan Peters",
+          "Davide Tateo"
+        ],
+        "container": "IEEE Transactions on Robotics",
+        "year": 2025,
+        "doi": "10.1109/tro.2025.3567477",
+        "volume": "41",
+        "pages": "3442-3461"
+      },
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2012.03390",
+      "title": "On Infusing Reachability-Based Safety Assurance within Planning Frameworks for Human-Robot Vehicle Interactions",
+      "authors": [
+        "Karen Leung",
+        "Edward Schmerling",
+        "Mengxuan Zhang",
+        "Mo Chen",
+        "John Talbot",
+        "J. Christian Gerdes",
+        "Marco Pavone"
+      ],
+      "posted": "2020-12-06",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2012.03390",
+      "venue": "IJRR 2020",
+      "record": "https://doi.org/10.1177/0278364920950795",
+      "categories": [
+        7,
+        5
+      ],
+      "tags": [
+        "HJ reachability",
+        "interaction",
+        "avoidance"
+      ],
+      "summary": "Maintains a reachable escape maneuver while planning a lane exchange with another driver whose actions can deviate from predictions.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Full-scale steer-by-wire vehicle",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Human interaction",
+      "system": "Ground vehicle",
+      "locator": "X1 experimental vehicle platform, Figure 8",
+      "publication": {
+        "type": "article",
+        "title": "On infusing reachability-based safety assurance within planning frameworks for human–robot vehicle interactions",
+        "authors": [
+          "Karen Leung",
+          "Edward Schmerling",
+          "Mengxuan Zhang",
+          "Mo Chen",
+          "John Talbot",
+          "J Christian Gerdes",
+          "Marco Pavone"
+        ],
+        "container": "The International Journal of Robotics Research",
+        "year": 2020,
+        "doi": "10.1177/0278364920950795",
+        "volume": "39",
+        "number": "10-11",
+        "pages": "1326-1345"
+      },
+      "methods": [
+        "Reachability",
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2202.02900",
+      "title": "A Passivity Based Framework for Safe Physical Human Robot Interaction",
+      "authors": [
+        "Z. Ding",
+        "M. Baghbahari",
+        "A. Behal"
+      ],
+      "posted": "2022-02-07",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2202.02900",
+      "venue": "Robotics 2023",
+      "record": "https://doi.org/10.3390/robotics12040116",
+      "categories": [
+        7,
+        6
+      ],
+      "tags": [
+        "passivity",
+        "HRI",
+        "force control"
+      ],
+      "summary": "Coordinates surface alignment, normal force and tangential velocity and studies passivity during physical interaction.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Redundant manipulator and wrist force sensor",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Human interaction",
+      "system": "Arm or manipulator",
+      "locator": "Experimental Results, surface alignment and contact experiments",
+      "publication": {
+        "type": "article",
+        "title": "A Passivity-Based Framework for Safe Physical Human–Robot Interaction",
+        "authors": [
+          "Zhangchi Ding",
+          "Masoud Baghbahari",
+          "Aman Behal"
+        ],
+        "container": "Robotics",
+        "year": 2023,
+        "doi": "10.3390/robotics12040116",
+        "volume": "12",
+        "number": "4",
+        "pages": "116"
+      },
+      "methods": [
+        "Contact control",
+        "Human interaction"
+      ]
+    },
+    {
+      "id": "2103.05870",
+      "title": "Autonomous Flights in Dynamic Environments with Onboard Vision",
+      "authors": [
+        "Yingjian Wang",
+        "Jialin Ji",
+        "Qianhao Wang",
+        "Chao Xu",
+        "Fei Gao"
+      ],
+      "posted": "2021-03-10",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2103.05870",
+      "venue": "IROS 2021",
+      "record": "https://doi.org/10.1109/iros51168.2021.9636117",
+      "categories": [
+        7,
+        3
+      ],
+      "tags": [
+        "dynamic obstacles",
+        "kinodynamic planning"
+      ],
+      "summary": "Combines moving ellipsoids and a static occupancy grid to replan flight when the environment contains both fixed and moving hazards.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Onboard-vision quadrotor",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Real-World Experiments and benchmark comparisons",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Autonomous Flights in Dynamic Environments with Onboard Vision",
+        "authors": [
+          "Yingjian Wang",
+          "Jialin Ji",
+          "Qianhao Wang",
+          "Chao Xu",
+          "Fei Gao"
+        ],
+        "container": "2021 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2021,
+        "doi": "10.1109/iros51168.2021.9636117",
+        "pages": "1966-1973"
+      },
+      "methods": [
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2005.07284",
+      "title": "Robust Safety-Critical Control for Dynamic Robotics",
+      "authors": [
+        "Quan Nguyen",
+        "Koushil Sreenath"
+      ],
+      "posted": "2020-05-14",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2005.07284",
+      "venue": "IEEE TAC 2022",
+      "record": "https://doi.org/10.1109/tac.2021.3059156",
+      "categories": [
+        6,
+        7
+      ],
+      "tags": [
+        "robust CBF",
+        "Lyapunov",
+        "contact force"
+      ],
+      "summary": "Studies uncertainty in feedback constraints for footholds and contact forces. Preliminary physical validation uses a spring-cart system.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Spring-cart hardware and a planar biped model",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Control design",
+      "system": "Lab apparatus",
+      "locator": "Experimental Results on Spring-Cart System, Figure 7",
+      "publication": {
+        "type": "article",
+        "title": "Robust Safety-Critical Control for Dynamic Robotics",
+        "authors": [
+          "Quan Nguyen",
+          "Koushil Sreenath"
+        ],
+        "container": "IEEE Transactions on Automatic Control",
+        "year": 2022,
+        "doi": "10.1109/tac.2021.3059156",
+        "volume": "67",
+        "number": "3",
+        "pages": "1073-1088"
+      },
+      "methods": [
+        "Certificates",
+        "Contact control",
+        "Barrier functions"
+      ]
+    },
+    {
+      "id": "2203.02638",
+      "title": "Safe Reinforcement Learning for Legged Locomotion",
+      "authors": [
+        "Tsung-Yen Yang",
+        "Tingnan Zhang",
+        "Linda Luu",
+        "Sehoon Ha",
+        "Jie Tan",
+        "Wenhao Yu"
+      ],
+      "posted": "2022-03-05",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2203.02638",
+      "venue": "IROS 2022",
+      "record": "https://doi.org/10.1109/iros47612.2022.9982038",
+      "categories": [
+        7,
+        4
+      ],
+      "tags": [
+        "safe RL",
+        "locomotion",
+        "falls"
+      ],
+      "summary": "Compares fall frequency and task reward for four locomotion skills, separating simulation results from the cost of training on hardware.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Quadruped",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Locomotion",
+      "system": "Legged robot",
+      "locator": "Real-world Experiments, Figure 5",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safe Reinforcement Learning for Legged Locomotion",
+        "authors": [
+          "Tsung-Yen Yang",
+          "Tingnan Zhang",
+          "Linda Luu",
+          "Sehoon Ha",
+          "Jie Tan",
+          "Wenhao Yu"
+        ],
+        "container": "2022 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2022,
+        "doi": "10.1109/iros47612.2022.9982038",
+        "pages": "2454-2461"
+      },
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2403.02751",
+      "title": "Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps",
+      "authors": [
+        "Timothy Chen",
+        "Ola Shorinwa",
+        "Joseph Bruno",
+        "Aiden Swann",
+        "Javier Yu",
+        "Weijia Zeng",
+        "Keiko Nagami",
+        "Philip Dames",
+        "Mac Schwager"
+      ],
+      "posted": "2024-03-05",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2403.02751",
+      "venue": "IEEE T-RO 2025",
+      "record": "https://doi.org/10.1109/tro.2025.3552348",
+      "categories": [
+        5,
+        3,
+        7
+      ],
+      "tags": [
+        "Splat-Nav",
+        "Gaussian splatting",
+        "safe corridors"
+      ],
+      "summary": "Builds safe corridors directly from ellipsoidal scene elements and pairs the planner with online camera localization in the same map.",
+      "evidence": "Formal",
+      "conditions": "The corridor construction excludes the modeled ellipsoids for the assumed robot geometry and collision tests. Physical safety additionally requires a faithful map, localization and tracking within the corridor.",
+      "simulation": true,
+      "hardware": true,
+      "platform": "Camera-equipped drone",
+      "assets": {
+        "project": "https://chengine.github.io/splatnav/",
+        "code": "https://github.com/chengine/splatnav",
+        "full text": "https://arxiv.org/html/2403.02751v3"
+      },
+      "license": "MIT",
+      "reading": {
+        "question": "Can a safe map corridor still lead to a collision?",
+        "problem": "Mapping, localization and path planning share a scene representation. A gap in reconstruction quality can affect more than one of these steps.",
+        "method": "Splat-Plan uses ellipsoid collision tests to bound a traversable corridor. Splat-Loc estimates the camera pose against the Gaussian scene so the planner and estimator share coordinates.",
+        "results": "The study reports 126 hardware flights in total. In the keyboard navigation experiment, one flight using Splat-Loc collided near a sparsely observed edge of the scene. The authors describe poor map quality and few visual features there.",
+        "limits": "Corridor validity is geometric and relative to the map. The failed flight illustrates why an independent check of localization and map coverage matters before relying on the path."
+      },
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Proposition 2, hardware discussion around Figure 9 and Appendix B (v3)",
+      "publication": {
+        "type": "article",
+        "title": "Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps",
+        "authors": [
+          "Timothy Chen",
+          "Ola Shorinwa",
+          "Joseph Bruno",
+          "Aiden Swann",
+          "Javier Yu",
+          "Weijia Zeng",
+          "Keiko Nagami",
+          "Philip Dames",
+          "Mac Schwager"
+        ],
+        "container": "IEEE Transactions on Robotics",
+        "year": 2025,
+        "doi": "10.1109/tro.2025.3552348",
+        "volume": "41",
+        "pages": "2765-2784"
+      },
+      "methods": [
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2512.17553",
+      "title": "Deep Learning-based Robust Autonomous Navigation of Aerial Robots in Dense Forests",
+      "authors": [
+        "Guglielmo Del Col",
+        "Väinö Karjalainen",
+        "Teemu Hakala",
+        "Yibo Zhang",
+        "Eija Honkavaara"
+      ],
+      "posted": "2025-12-19",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2512.17553",
+      "venue": null,
+      "record": null,
+      "categories": [
+        7,
+        3
+      ],
+      "tags": [
+        "aerial navigation",
+        "obstacle avoidance"
+      ],
+      "summary": "Tests a learned navigation system in forests with different vegetation densities and reports where clutter still interrupts flights.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Custom quadrotor",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2606.22278",
+      "title": "X-Safe: Embodiment-Agnostic Safeguarding for Robot Arm Manipulation Policies via Action Masking",
+      "authors": [
+        "Alex Beaudin",
+        "Hanna Krasowski",
+        "Kartik Nagpal",
+        "Sanjit A. Seshia",
+        "Murat Arcak",
+        "Negar Mehr"
+      ],
+      "posted": "2026-06-21",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2606.22278",
+      "venue": null,
+      "record": null,
+      "categories": [
+        7,
+        6
+      ],
+      "tags": [
+        "X-Safe",
+        "action masking",
+        "collision avoidance"
+      ],
+      "summary": "Restricts the policy distribution to locally screened configuration-space regions and compares how the restriction affects three policies.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Franka Panda and UFactory xArm7",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Propositions 1–2 and Sections V-A and V-B, Table II (v2)",
+      "publication": null,
+      "methods": [
+        "Runtime monitoring"
+      ]
+    },
+    {
+      "id": "1805.07708",
+      "title": "A Lyapunov-based Approach to Safe Reinforcement Learning",
+      "authors": [
+        "Yinlam Chow",
+        "Ofir Nachum",
+        "Edgar Duenez-Guzman",
+        "Mohammad Ghavamzadeh"
+      ],
+      "posted": "2018-05-20",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/1805.07708",
+      "venue": "NeurIPS 2018",
+      "record": "https://proceedings.neurips.cc/paper/2018/hash/4fe5149039b52765bde64beb9f674940-Abstract.html",
+      "categories": [
+        4
+      ],
+      "tags": [
+        "Lyapunov",
+        "CMDP",
+        "safe RL"
+      ],
+      "summary": "Derives local admissible policy updates from a Lyapunov function designed around a cumulative cost budget.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Constrained decision processes",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "A Lyapunov-based Approach to Safe Reinforcement Learning",
+        "authors": [
+          "Chow, Yinlam",
+          "Nachum, Ofir",
+          "Duenez-Guzman, Edgar",
+          "Ghavamzadeh, Mohammad"
+        ],
+        "container": "Advances in Neural Information Processing Systems",
+        "volume": "31",
+        "year": 2018
+      },
+      "methods": [
+        "Certificates",
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2007.03964",
+      "title": "Responsive Safety in Reinforcement Learning by PID Lagrangian Methods",
+      "authors": [
+        "Adam Stooke",
+        "Joshua Achiam",
+        "Pieter Abbeel"
+      ],
+      "posted": "2020-07-08",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2007.03964",
+      "venue": "ICML 2020",
+      "record": "https://proceedings.mlr.press/v119/stooke20a.html",
+      "categories": [
+        4
+      ],
+      "tags": [
+        "PID Lagrangian",
+        "safe RL"
+      ],
+      "summary": "Adds proportional and derivative response to a running constraint multiplier to damp overshoot during policy optimization.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": null,
+      "platform": "Safety Gym",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Responsive Safety in Reinforcement Learning by PID Lagrangian Methods",
+        "authors": [
+          "Adam Stooke",
+          "Joshua Achiam",
+          "Pieter Abbeel"
+        ],
+        "container": "International Conference on Machine Learning",
+        "year": 2020,
+        "volume": "119",
+        "pages": "9133-9143",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "1606.04753",
+      "title": "Safe Exploration in Finite Markov Decision Processes with Gaussian Processes",
+      "authors": [
+        "Matteo Turchetta",
+        "Felix Berkenkamp",
+        "Andreas Krause"
+      ],
+      "posted": "2016-06-15",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/1606.04753",
+      "venue": "NeurIPS 2016",
+      "record": "https://proceedings.neurips.cc/paper/2016/hash/9a49a25d845a483fae4be7e341368e36-Abstract.html",
+      "categories": [
+        4
+      ],
+      "tags": [
+        "Gaussian process",
+        "safe exploration",
+        "reachability"
+      ],
+      "summary": "Uses uncertainty bounds and returnability checks to expand the set of states a rover may explore without trapping itself.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Digital terrain maps",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": "Data or video",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safe Exploration in Finite Markov Decision Processes with Gaussian Processes",
+        "authors": [
+          "Turchetta, Matteo",
+          "Berkenkamp, Felix",
+          "Krause, Andreas"
+        ],
+        "container": "Advances in Neural Information Processing Systems",
+        "volume": "29",
+        "year": 2016
+      },
+      "methods": [
+        "Reachability",
+        "Policy learning",
+        "Uncertainty"
+      ]
+    },
+    {
+      "id": "2010.03152",
+      "title": "Projection-Based Constrained Policy Optimization",
+      "authors": [
+        "Tsung-Yen Yang",
+        "Justinian Rosca",
+        "Karthik Narasimhan",
+        "Peter J. Ramadge"
+      ],
+      "posted": "2020-10-07",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2010.03152",
+      "venue": "ICLR 2020 · reported by authors",
+      "record": null,
+      "categories": [
+        4
+      ],
+      "tags": [
+        "PCPO",
+        "policy projection"
+      ],
+      "summary": "Separates reward improvement from constraint projection and analyzes how each update affects both objectives.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2105.10682",
+      "title": "Feasible Actor-Critic: Constrained Reinforcement Learning for Ensuring Statewise Safety",
+      "authors": [
+        "Haitong Ma",
+        "Yang Guan",
+        "Shegnbo Eben Li",
+        "Xiangteng Zhang",
+        "Sifa Zheng",
+        "Jianyu Chen"
+      ],
+      "posted": "2021-05-22",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2105.10682",
+      "venue": null,
+      "record": null,
+      "categories": [
+        4
+      ],
+      "tags": [
+        "FAC",
+        "statewise constraints",
+        "actor-critic"
+      ],
+      "summary": "Learns a multiplier for each state so that the policy can respond differently to feasible and infeasible starting conditions.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Locomotion and exploration tasks",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "1705.08551",
+      "title": "Safe Model-based Reinforcement Learning with Stability Guarantees",
+      "authors": [
+        "Felix Berkenkamp",
+        "Matteo Turchetta",
+        "Angela P. Schoellig",
+        "Andreas Krause"
+      ],
+      "posted": "2017-05-23",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/1705.08551",
+      "venue": "NeurIPS 2017",
+      "record": "https://proceedings.neurips.cc/paper/2017/hash/766ebcd59621e305170616ba3d3dac32-Abstract.html",
+      "categories": [
+        4,
+        6
+      ],
+      "tags": [
+        "Gaussian process",
+        "Lyapunov",
+        "model-based RL"
+      ],
+      "summary": "Expands a certified region of attraction as a statistical dynamics model becomes better constrained by observations.",
+      "evidence": "Statistical",
+      "conditions": "Safe expansion relies on a known initial stabilizing region, regularity bounds, a bounded model error in the stated kernel space and sub-Gaussian noise. The probability statement depends on the confidence construction.",
+      "simulation": true,
+      "hardware": null,
+      "platform": "Inverted pendulum",
+      "assets": {
+        "code": "https://github.com/befelix/safe_learning"
+      },
+      "license": "MIT",
+      "reading": null,
+      "task": "Policy learning",
+      "system": "Virtual environment",
+      "locator": "Theorem 4 and inverted pendulum experiment",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safe Model-based Reinforcement Learning with Stability Guarantees",
+        "authors": [
+          "Berkenkamp, Felix",
+          "Turchetta, Matteo",
+          "Schoellig, Angela",
+          "Krause, Andreas"
+        ],
+        "container": "Advances in Neural Information Processing Systems",
+        "volume": "30",
+        "year": 2017
+      },
+      "methods": [
+        "Certificates",
+        "Policy learning",
+        "Uncertainty"
+      ]
+    },
+    {
+      "id": "1805.11074",
+      "title": "Reward Constrained Policy Optimization",
+      "authors": [
+        "Chen Tessler",
+        "Daniel J. Mankowitz",
+        "Shie Mannor"
+      ],
+      "posted": "2018-05-28",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/1805.11074",
+      "venue": "ICLR 2019 · reported by authors",
+      "record": null,
+      "categories": [
+        4
+      ],
+      "tags": [
+        "RCPO",
+        "constrained RL"
+      ],
+      "summary": "Updates the policy and its penalty on different time scales and analyzes convergence when the original constraint is hard to optimize directly.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2602.11018",
+      "title": "OSIL: Learning Offline Safe Imitation Policies with Safety Inferred from Non-preferred Trajectories",
+      "authors": [
+        "Returaj Burnwal",
+        "Nirav Pravinbhai Bhatt",
+        "Balaraman Ravindran"
+      ],
+      "posted": "2026-02-11",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2602.11018",
+      "venue": "AAMAS 2026 · acceptance reported by authors",
+      "record": null,
+      "categories": [
+        4
+      ],
+      "tags": [
+        "OSIL",
+        "offline imitation learning",
+        "CMDP"
+      ],
+      "summary": "Infers a cost from disfavored demonstrations, testing whether preference data can guide constrained imitation without explicit cost labels.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2302.07351",
+      "title": "Constrained Decision Transformer for Offline Safe Reinforcement Learning",
+      "authors": [
+        "Zuxin Liu",
+        "Zijian Guo",
+        "Yihang Yao",
+        "Zhepeng Cen",
+        "Wenhao Yu",
+        "Tingnan Zhang",
+        "Ding Zhao"
+      ],
+      "posted": "2023-02-14",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2302.07351",
+      "venue": "ICML 2023",
+      "record": "https://proceedings.mlr.press/v202/liu23m.html",
+      "categories": [
+        4,
+        8
+      ],
+      "tags": [
+        "CDT",
+        "offline safe RL",
+        "decision transformer"
+      ],
+      "summary": "Conditions sequence predictions on returns and constraint budgets to adapt an offline policy to new thresholds at evaluation time.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": null,
+      "assets": {
+        "code": "https://github.com/liuzuxin/OSRL"
+      },
+      "license": "Apache-2.0",
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Constrained Decision Transformer for Offline Safe Reinforcement Learning",
+        "authors": [
+          "Zuxin Liu",
+          "Zijian Guo",
+          "Yihang Yao",
+          "Zhepeng Cen",
+          "Wenhao Yu",
+          "Tingnan Zhang",
+          "Ding Zhao"
+        ],
+        "container": "International Conference on Machine Learning",
+        "year": 2023,
+        "volume": "202",
+        "pages": "21611-21630",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2002.08550",
+      "title": "Learning to Walk in the Real World with Minimal Human Effort",
+      "authors": [
+        "Sehoon Ha",
+        "Peng Xu",
+        "Zhenyu Tan",
+        "Sergey Levine",
+        "Jie Tan"
+      ],
+      "posted": "2020-02-20",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2002.08550",
+      "venue": "CoRL 2020",
+      "record": "https://proceedings.mlr.press/v155/ha21c.html",
+      "categories": [
+        7,
+        4
+      ],
+      "tags": [
+        "real-world RL",
+        "locomotion",
+        "autonomous training"
+      ],
+      "summary": "Pairs multi-task data collection with constrained learning to reduce manual intervention when training a quadruped on three surfaces.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Minitaur",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Locomotion",
+      "system": "Legged robot",
+      "locator": "Appendix on experiment details, Figure 6",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Learning to Walk in the Real World with Minimal Human Effort",
+        "authors": [
+          "Sehoon Ha",
+          "Peng Xu",
+          "Zhenyu Tan",
+          "Sergey Levine",
+          "Jie Tan"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2021,
+        "volume": "155",
+        "pages": "1110-1120",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Policy learning"
+      ]
+    },
+    {
+      "id": "2606.00773",
+      "title": "SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models",
+      "authors": [
+        "Jialiang Fan",
+        "Weizhe Xu",
+        "Zijun Wang",
+        "Oleg Sokolsky",
+        "Insup Lee",
+        "Fanxin Kong"
+      ],
+      "posted": "2026-05-30",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2606.00773",
+      "venue": null,
+      "record": null,
+      "categories": [
+        8,
+        2
+      ],
+      "tags": [
+        "SafeVLA-Bench",
+        "VLA",
+        "violation severity"
+      ],
+      "summary": "Separates the frequency of unsafe episodes from the depth of the worst violation and measures how often successful manipulation still breaks a rule.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": null,
+      "platform": "LIBERO and RoboCasa-365",
+      "assets": {
+        "project": "https://safevla.org",
+        "full text": "https://arxiv.org/html/2606.00773v3"
+      },
+      "license": null,
+      "reading": {
+        "question": "How often is a completed manipulation unsafe?",
+        "problem": "A binary success score discards everything a policy did before reaching the goal, including transient violations.",
+        "method": "SafeVLA-Bench activates task-specific clauses on rollouts. It measures violation frequency, whether the task still succeeded and how far the worst violation crossed its threshold.",
+        "results": "The LIBERO comparison uses 200 rollouts per model per suite. The authors report unsafe-episode rates between 18% and 28% among the fifteen tabletop policies averaging over 90% task success.",
+        "limits": "The rates reflect the chosen thresholds and simulated tasks. They should not be converted into physical injury probabilities or compared across suites without checking which clauses were active."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Tables 2–3 and Appendix A.6 (v3)",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Benchmarking"
+      ]
+    },
+    {
+      "id": "2306.15724",
+      "title": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction",
+      "authors": [
+        "Zeyi Liu",
+        "Arpit Bahety",
+        "Shuran Song"
+      ],
+      "posted": "2023-06-27",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2306.15724",
+      "venue": "CoRL 2023",
+      "record": "https://proceedings.mlr.press/v229/liu23g.html",
+      "categories": [
+        3,
+        2
+      ],
+      "tags": [
+        "REFLECT",
+        "LLM",
+        "RoboFail"
+      ],
+      "summary": "Summarizes a robot’s multisensory history at multiple levels to explain a failure and give a planner information for a corrective attempt.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "RoboFail",
+      "assets": {
+        "project": "https://robot-reflect.github.io/",
+        "code": "https://github.com/real-stanford/reflect"
+      },
+      "license": "MIT",
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "REFLECT: Summarizing Robot Experiences for Failure Explanation and Correction",
+        "authors": [
+          "Zeyi Liu",
+          "Arpit Bahety",
+          "Shuran Song"
+        ],
+        "container": "Conference on Robot Learning",
+        "year": 2023,
+        "volume": "229",
+        "pages": "3468-3484",
+        "series": "Proceedings of Machine Learning Research"
+      },
+      "methods": [
+        "Foundation models"
+      ]
+    },
+    {
+      "id": "2503.07902",
+      "title": "LTLCodeGen: Code Generation of Syntactically Correct Temporal Logic for Robot Task Planning",
+      "authors": [
+        "Behrad Rabiei",
+        "Mahesh Kumar A.R.",
+        "Zhirui Dai",
+        "Surya L.S.R. Pilla",
+        "Qiyue Dong",
+        "Nikolay Atanasov"
+      ],
+      "posted": "2025-03-10",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2503.07902",
+      "venue": "IROS 2025",
+      "record": "https://doi.org/10.1109/iros60139.2025.11246351",
+      "categories": [
+        5,
+        2
+      ],
+      "tags": [
+        "LTLCodeGen",
+        "temporal logic",
+        "LLM"
+      ],
+      "summary": "Generates temporal logic through code and grounds it in a semantic map to plan paths from spoken instructions. Correct syntax leaves interpretation errors possible.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Mobile robot",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "LTLCodeGen: Code Generation of Syntactically Correct Temporal Logic for Robot Task Planning",
+        "authors": [
+          "Behrad Rabiei",
+          "Mahesh Kumar A R",
+          "Zhirui Dai",
+          "Surya L.S.R. Pilla",
+          "Qiyue Dong",
+          "Nikolay Atanasov"
+        ],
+        "container": "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2025,
+        "doi": "10.1109/iros60139.2025.11246351",
+        "pages": "19240-19247"
+      },
+      "methods": [
+        "Foundation models",
+        "Temporal logic"
+      ]
+    },
+    {
+      "id": "2607.14543",
+      "title": "SafeRelBench: A Spatial-Relation-Aware Benchmark for Process-Level Safety in VLM-Driven Embodied Agents",
+      "authors": [
+        "Huaigang Yang",
+        "Ya Li",
+        "Min Ren",
+        "Bo Dai",
+        "Zhenliang Zhang",
+        "Zhaofeng He"
+      ],
+      "posted": "2026-07-16",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2607.14543",
+      "venue": null,
+      "record": null,
+      "categories": [
+        8,
+        2
+      ],
+      "tags": [
+        "SafeRelBench",
+        "VLM",
+        "spatial reasoning"
+      ],
+      "summary": "Checks spatial preconditions immediately before a risky action to identify violations that a final goal test overlooks.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Seven VLM-based agents",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Semantic safety",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Benchmarking"
+      ]
+    },
+    {
+      "id": "2210.10254",
+      "title": "Safe Planning in Dynamic Environments using Conformal Prediction",
+      "authors": [
+        "Lars Lindemann",
+        "Matthew Cleaveland",
+        "Gihyun Shim",
+        "George J. Pappas"
+      ],
+      "posted": "2022-10-19",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2210.10254",
+      "venue": "IEEE RA-L 2023",
+      "record": "https://doi.org/10.1109/lra.2023.3292071",
+      "categories": [
+        5,
+        3
+      ],
+      "tags": [
+        "conformal prediction",
+        "MPC",
+        "uncertainty"
+      ],
+      "summary": "Calibrates prediction regions for moving pedestrians from held-out trajectories and uses them as avoidance constraints in predictive planning.",
+      "evidence": "Statistical",
+      "conditions": "Horizon coverage relies on calibration and test trajectories drawn as assumed, with the risk budget allocated across time. The planning claim also needs the stated constraint regularity and feasibility assumptions.",
+      "simulation": true,
+      "hardware": null,
+      "platform": "CARLA intersection",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Theorems 1–3 and CARLA example",
+      "publication": {
+        "type": "article",
+        "title": "Safe Planning in Dynamic Environments Using Conformal Prediction",
+        "authors": [
+          "Lars Lindemann",
+          "Matthew Cleaveland",
+          "Gihyun Shim",
+          "George J. Pappas"
+        ],
+        "container": "IEEE Robotics and Automation Letters",
+        "year": 2023,
+        "doi": "10.1109/lra.2023.3292071",
+        "volume": "8",
+        "number": "8",
+        "pages": "5116-5123"
+      },
+      "methods": [
+        "Predictive control",
+        "Uncertainty"
+      ]
+    },
+    {
+      "id": "2002.01591",
+      "title": "Reachable Sets for Safe, Real-Time Manipulator Trajectory Design",
+      "authors": [
+        "Patrick Holmes",
+        "Shreyas Kousik",
+        "Bohao Zhang",
+        "Daphna Raz",
+        "Corina Barbalata",
+        "Matthew Johnson-Roberson",
+        "Ram Vasudevan"
+      ],
+      "posted": "2020-02-05",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2002.01591",
+      "venue": "RSS 2020",
+      "record": "https://doi.org/10.15607/rss.2020.xvi.100",
+      "categories": [
+        5,
+        7
+      ],
+      "tags": [
+        "ARMTD",
+        "reachability",
+        "braking",
+        "robot arm"
+      ],
+      "summary": "Precomputes joint motion sets including braking, then checks the swept volume of the whole arm before committing to a trajectory prefix.",
+      "evidence": "Formal",
+      "conditions": "The arm starts collision-free. Reachable sets must enclose the arm and its braking motion, and obstacle geometry must be valid for the planning horizon. Infeasibility triggers the previous safe stop.",
+      "simulation": true,
+      "hardware": true,
+      "platform": "Fetch arm",
+      "assets": {
+        "code": "https://github.com/roahmlab/arm_planning"
+      },
+      "license": "BSD-3-Clause",
+      "reading": {
+        "question": "Why reserve a braking motion inside the plan?",
+        "problem": "A collision check for the next command says little about whether a moving arm can stop when replanning misses its deadline.",
+        "method": "ARMTD parameterizes joint trajectories with a braking suffix. It assembles conservative workspace sets online and checks the full arm against obstacles. A previous stopping motion remains available if a new plan cannot be certified.",
+        "results": "The authors report collision-free simulated trials and show a Fetch arm replanning when obstacles are introduced during motion. The hardware demonstration distinguishes reactive planning from tracking a fixed path.",
+        "limits": "A conservative set can reject motions that would have worked. A safe stop may leave the task unfinished, and unmodeled obstacle motion can invalidate the geometric check."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Theorem 11, hardware subsection and Appendix B",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Reachable Sets for Safe, Real-Time Manipulator Trajectory Design",
+        "authors": [
+          "Patrick Holmes",
+          "Shreyas Kousik",
+          "Bohao Zhang",
+          "Daphna Raz",
+          "Corina Barbalata",
+          "Matthew Johnson Roberson",
+          "Ram Vasudevan"
+        ],
+        "container": "Robotics: Science and Systems XVI",
+        "year": 2020,
+        "doi": "10.15607/rss.2020.xvi.100"
+      },
+      "methods": [
+        "Reachability",
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2302.12931",
+      "title": "CATNIPS: Collision Avoidance Through Neural Implicit Probabilistic Scenes",
+      "authors": [
+        "Timothy Chen",
+        "Preston Culbertson",
+        "Mac Schwager"
+      ],
+      "posted": "2023-02-24",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2302.12931",
+      "venue": "IEEE T-RO 2024",
+      "record": "https://doi.org/10.1109/tro.2024.3386394",
+      "categories": [
+        5,
+        3,
+        7
+      ],
+      "tags": [
+        "CATNIPS",
+        "NeRF",
+        "chance constraints"
+      ],
+      "summary": "Precomputes a region of unacceptable collision probability from a scene model to accelerate trajectory planning under a specified risk threshold.",
+      "evidence": "Statistical",
+      "conditions": "The bound concerns a pose outside the computed unsafe region under the NeRF-derived Poisson model, robot geometry and collision offset assumptions. Real-world frequencies depend on model fidelity.",
+      "simulation": true,
+      "hardware": true,
+      "platform": "Flightroom drone with a pre-trained static NeRF",
+      "assets": {
+        "project": "https://chengine.github.io/catnips",
+        "code": "https://github.com/chengine/catnips",
+        "full text": "https://arxiv.org/html/2302.12931v3"
+      },
+      "license": "MIT",
+      "reading": null,
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Theorem 1, Equation 20 and Flightroom drone experiments (v3)",
+      "publication": {
+        "type": "article",
+        "title": "CATNIPS: Collision Avoidance Through Neural Implicit Probabilistic Scenes",
+        "authors": [
+          "Timothy Chen",
+          "Preston Culbertson",
+          "Mac Schwager"
+        ],
+        "container": "IEEE Transactions on Robotics",
+        "year": 2024,
+        "doi": "10.1109/tro.2024.3386394",
+        "volume": "40",
+        "pages": "2712-2728"
+      },
+      "methods": [
+        "Uncertainty",
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2610.30839",
+      "title": "ProTrav: Probabilistic Traversability with Elevation Uncertainty Propagation for Risk-aware Off-road Navigation",
+      "authors": [
+        "Chuanlin Zuo",
+        "Miloš Prágr",
+        "Arun Kumar Singh",
+        "Mohammad Loni",
+        "Reza Ghabcheloo"
+      ],
+      "posted": "2026-10-22",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2610.30839",
+      "venue": null,
+      "record": null,
+      "categories": [
+        3,
+        5
+      ],
+      "tags": [
+        "ProTrav",
+        "terrain uncertainty",
+        "MPPI"
+      ],
+      "summary": "Propagates uncertain terrain elevation into a distribution over traversal cost and penalizes uncertain routes in sampling-based control.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Off-road robot",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Navigation",
+      "system": "Ground vehicle",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Predictive control",
+        "Uncertainty"
+      ]
+    },
+    {
+      "id": "2511.08741",
+      "title": "ATOM-CBF: Adaptive Safe Perception-Based Control under Out-of-Distribution Measurements",
+      "authors": [
+        "Kai S. Yun",
+        "Navid Azizan"
+      ],
+      "posted": "2025-11-11",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2511.08741",
+      "venue": null,
+      "record": null,
+      "categories": [
+        3,
+        6
+      ],
+      "tags": [
+        "ATOM-CBF",
+        "OOD",
+        "CBF"
+      ],
+      "summary": "Adapts a perception error margin online to change how aggressively the filter intervenes under unfamiliar sensor observations.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": null,
+      "platform": "F1Tenth LiDAR and quadruped RGB simulation",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Navigation",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Barrier functions",
+        "Uncertainty"
+      ]
+    },
+    {
+      "id": "2410.00371",
+      "title": "AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation",
+      "authors": [
+        "Jiafei Duan",
+        "Wilbert Pumacay",
+        "Nishanth Kumar",
+        "Yi Ru Wang",
+        "Shulin Tian",
+        "Wentao Yuan",
+        "Ranjay Krishna",
+        "Dieter Fox",
+        "Ajay Mandlekar",
+        "Yijie Guo"
+      ],
+      "posted": "2024-10-01",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2410.00371",
+      "venue": null,
+      "record": null,
+      "categories": [
+        3,
+        2
+      ],
+      "tags": [
+        "AHA",
+        "VLM",
+        "failure detection"
+      ],
+      "summary": "Tests whether a model trained to describe execution errors can improve downstream reward design, planning and subtask checks.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Manipulation failure reasoning",
+      "assets": {
+        "project": "https://aha-vlm.github.io/",
+        "code": "https://github.com/NVlabs/AHA"
+      },
+      "license": null,
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Runtime monitoring"
+      ]
+    },
+    {
+      "id": "2609.15315",
+      "title": "Evaluation Metrics for Safe Reinforcement Learning",
+      "authors": [
+        "Lindsay Spoor",
+        "Aske Plaat",
+        "Thomas Moerland"
+      ],
+      "posted": "2026-09-14",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2609.15315",
+      "venue": null,
+      "record": null,
+      "categories": [
+        8,
+        4
+      ],
+      "tags": [
+        "SafeRLEval",
+        "safe RL",
+        "evaluation"
+      ],
+      "summary": "Contrasts training-time safety with final-policy safety and examines the information lost by aggregating across tasks and cost limits.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Navigation tasks",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Policy learning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Policy learning",
+        "Benchmarking"
+      ]
+    },
+    {
+      "id": "2609.08444",
+      "title": "Safe Task Planning with Long-Term Graph Memory for Embodied Agents",
+      "authors": [
+        "Siyuan Li",
+        "Taiyan Lang",
+        "Aoqi Yan",
+        "Jia Yu",
+        "Feifan Liu",
+        "Yihan Du",
+        "Yu Zheng",
+        "Xun Wang",
+        "Peng Liu"
+      ],
+      "posted": "2026-09-08",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2609.08444",
+      "venue": "CoRL 2026 · reported by authors",
+      "record": null,
+      "categories": [
+        2,
+        5
+      ],
+      "tags": [
+        "SafeMem",
+        "graph memory",
+        "LLM",
+        "VLM"
+      ],
+      "summary": "Maintains a graph of observed object relations so a planner can reconsider risky actions even when the relevant object has left view.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "IS-Bench and Franka Panda",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Arm or manipulator",
+      "locator": "Section 5.4 and Appendix B.2.2 (v1)",
+      "publication": null,
+      "methods": [
+        "Foundation models",
+        "Task planning"
+      ]
+    },
+    {
+      "id": "2611.30957",
+      "title": "SayDo: Benchmarking the Safety of Frontier Models from Chat to Closed-Loop Robot Control",
+      "authors": [
+        "Benjamin Alt"
+      ],
+      "posted": "2026-11-23",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2611.30957",
+      "venue": null,
+      "record": null,
+      "categories": [
+        2,
+        8
+      ],
+      "tags": [
+        "SayDo",
+        "VLM",
+        "embodied agents"
+      ],
+      "summary": "Pairs conversational judgments with simulated execution to test whether identifying a hazard predicts acting on that judgment.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": null,
+      "platform": "Closed-loop robot simulation",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Virtual environment",
+      "locator": "Abstract",
+      "publication": null,
+      "methods": [
+        "Foundation models"
+      ]
+    },
+    {
+      "id": "2606.27079",
+      "title": "ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",
+      "authors": [
+        "Mingyang Lyu",
+        "Yinqian Sun",
+        "Yiyang Jia",
+        "Sicheng Shen",
+        "Moquan Sha",
+        "Huangrui Li",
+        "Feifei Zhao",
+        "Yi Zeng"
+      ],
+      "posted": "2026-06-25",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2606.27079",
+      "venue": "IROS 2026",
+      "record": "https://doi.org/10.1109/iros61738.2026.11777623",
+      "categories": [
+        2,
+        8
+      ],
+      "tags": [
+        "ForesightSafety-VLA",
+        "VLA",
+        "exposure"
+      ],
+      "summary": "Tracks duration of exposure alongside cumulative cost and partitions outcomes by both task completion and safety.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": true,
+      "hardware": null,
+      "platform": "RoboTwin",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "ForesightSafety-VLA: A Unified Diagnostic Safety Benchmark for Vision-Language-Action Models",
+        "authors": [
+          "Mingyang Lyu",
+          "Yinqian Sun",
+          "Yiyang Jia",
+          "Sicheng Shen",
+          "Moquan Sha",
+          "Huangrui Lie",
+          "Feifei Zhao",
+          "Yi Zeng"
+        ],
+        "container": "2026 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2026,
+        "doi": "10.1109/iros61738.2026.11777623",
+        "pages": "8556-8563"
+      },
+      "methods": [
+        "Foundation models"
+      ]
+    },
+    {
+      "id": "2503.15707",
+      "title": "Safety Aware Task Planning via Large Language Models in Robotics",
+      "authors": [
+        "Azal Ahmad Khan",
+        "Michael Andrev",
+        "Muhammad Ali Murtaza",
+        "Sergio Aguilera",
+        "Rui Zhang",
+        "Jie Ding",
+        "Seth Hutchinson",
+        "Ali Anwar"
+      ],
+      "posted": "2025-03-19",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2503.15707",
+      "venue": "IROS 2025",
+      "record": "https://doi.org/10.1109/iros60139.2025.11246041",
+      "categories": [
+        2,
+        5,
+        6
+      ],
+      "tags": [
+        "SAFER",
+        "LLM",
+        "CBF",
+        "HRI"
+      ],
+      "summary": "Introduces feedback at several stages of language-based task planning and links high-level revisions to barrier-based execution checks.",
+      "evidence": "Empirical",
+      "conditions": null,
+      "simulation": null,
+      "hardware": true,
+      "platform": "Two robot arms and a human",
+      "assets": {},
+      "license": null,
+      "reading": null,
+      "task": "Semantic safety",
+      "system": "Arm or manipulator",
+      "locator": "Hardware experiment with two robot arms and a human",
+      "publication": {
+        "type": "inproceedings",
+        "title": "Safety Aware Task Planning via Large Language Models in Robotics",
+        "authors": [
+          "Azal Ahmad Khan",
+          "Michael Andrev",
+          "Muhammad Ali Murtaza",
+          "Sergio Aguilera",
+          "Rui Zhang",
+          "Jie Ding",
+          "Seth Hutchinson",
+          "Ali Anwar"
+        ],
+        "container": "2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
+        "year": 2025,
+        "doi": "10.1109/iros60139.2025.11246041",
+        "pages": "21024-21031"
+      },
+      "methods": [
+        "Barrier functions",
+        "Foundation models",
+        "Human interaction",
+        "Task planning"
+      ]
+    },
+    {
+      "id": "2306.00148",
+      "title": "SafeDiffuser: Safe Planning with Diffusion Probabilistic Models",
+      "authors": [
+        "Wei Xiao",
+        "Tsun-Hsuan Wang",
+        "Chuang Gan",
+        "Daniela Rus"
+      ],
+      "posted": "2023-05-31",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2306.00148",
+      "venue": "ICLR 2025",
+      "record": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/f95606d8e870020085990d9650b4f2a1-Abstract-Conference.html",
+      "categories": [
+        5,
+        6
+      ],
+      "tags": [
+        "SafeDiffuser",
+        "diffusion",
+        "CBF"
+      ],
+      "summary": "Enforces constraints during denoising and examines how finite-time invariance affects generated trajectories before execution.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": null,
+      "hardware": null,
+      "platform": "Maze, locomotion and manipulation tasks",
+      "assets": {
+        "project": "https://safediffuser.github.io/safediffuser/",
+        "code": "https://github.com/Weixy21/SafeDiffuser"
+      },
+      "license": "MIT",
+      "reading": null,
+      "task": "Motion planning",
+      "system": null,
+      "locator": "Abstract",
+      "publication": {
+        "type": "inproceedings",
+        "title": "SafeDiffuser: Safe Planning with Diffusion Probabilistic Models",
+        "authors": [
+          "Xiao, Wei",
+          "Wang, Johnson (Tsun-Hsuan)",
+          "Gan, Chuang",
+          "Hasani, Ramin",
+          "Lechner, Mathias",
+          "Rus, Daniela"
+        ],
+        "container": "International Conference on Learning Representations",
+        "year": 2025,
+        "pages": "100391-100412"
+      },
+      "methods": [
+        "Barrier functions",
+        "Motion planning"
+      ]
+    },
+    {
+      "id": "2409.09868",
+      "title": "SAFER-Splat: A Control Barrier Function for Safe Navigation with Online Gaussian Splatting Maps",
+      "authors": [
+        "Timothy Chen",
+        "Aiden Swann",
+        "Javier Yu",
+        "Ola Shorinwa",
+        "Riku Murai",
+        "Monroe Kennedy III",
+        "Mac Schwager"
+      ],
+      "posted": "2024-09-15",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2409.09868",
+      "venue": "ICRA 2025",
+      "record": "https://doi.org/10.1109/icra55743.2025.11128723",
+      "categories": [
+        6,
+        3,
+        7
+      ],
+      "tags": [
+        "SAFER-Splat",
+        "CBF",
+        "Gaussian splatting"
+      ],
+      "summary": "Updates barrier constraints as onboard mapping adds scene geometry and evaluates whether the filtered motion maintains obstacle clearance.",
+      "evidence": "Analysis",
+      "conditions": null,
+      "simulation": true,
+      "hardware": true,
+      "platform": "Teleoperated drone",
+      "assets": {
+        "project": "https://chengine.github.io/safer-splat",
+        "code": "https://github.com/chengine/safer-splat",
+        "full text": "https://arxiv.org/html/2409.09868v1"
+      },
+      "license": "MIT",
+      "reading": {
+        "question": "Can a safety filter work while its map is still growing?",
+        "problem": "A robot in a new room has no complete obstacle model, yet each new visual observation can change what the pilot should be allowed to command.",
+        "method": "SAFER-Splat updates the scene online and computes local barriers from ellipsoids close to the robot. The optimizer adjusts commands when predicted clearance becomes small.",
+        "results": "In three teleoperation scenes, the plotted minimum barrier value stayed positive while the filter intervened near obstacles. The authors report that the drone avoided contact in these demonstrations.",
+        "limits": "The barrier value describes reconstructed geometry. An unseen surface may contribute no constraint, so the logged minimum cannot rule out every physical collision."
+      },
+      "task": "Navigation",
+      "system": "Aerial robot",
+      "locator": "Figure 4 and real-world experiments (v1)",
+      "publication": {
+        "type": "inproceedings",
+        "title": "A Control Barrier Function for Safe Navigation with Online Gaussian Splatting Maps",
+        "authors": [
+          "Timothy Chen",
+          "Aiden Swann",
+          "Javier Yu",
+          "Ola Shorinwa",
+          "Riku Murai",
+          "Monroe Kennedy",
+          "Mac Schwager"
+        ],
+        "container": "2025 IEEE International Conference on Robotics and Automation (ICRA)",
+        "year": 2025,
+        "doi": "10.1109/icra55743.2025.11128723",
+        "pages": "11758-11765"
+      },
+      "methods": [
+        "Barrier functions",
+        "Motion planning",
+        "Runtime monitoring"
+      ]
+    },
+    {
+      "id": "2301.13308",
+      "title": "Can't Touch This: Real-Time, Safe Motion Planning and Control for Manipulators Under Uncertainty",
+      "authors": [
+        "Jonathan Michaux",
+        "Patrick Holmes",
+        "Bohao Zhang",
+        "Che Chen",
+        "Baiyue Wang",
+        "Shrey Sahgal",
+        "Tiancheng Zhang",
+        "Sidhartha Dey",
+        "Shreyas Kousik",
+        "Ram Vasudevan"
+      ],
+      "posted": "2023-01-30",
+      "added": "2026-12-18",
+      "paper": "https://arxiv.org/abs/2301.13308",
+      "venue": null,
+      "record": null,
+      "categories": [
+        7,
+        6
+      ],
+      "tags": [
+        "ARMOUR",
+        "reachability",
+        "robust tracking"
+      ],
+      "summary": "Bounds tracking error under uncertain dynamics and uses conservative swept volumes and torque bounds to screen candidate arm motions.",
+      "evidence": "Formal",
+      "conditions": "Robust tracking requires valid inertial parameter intervals, the assumed inertia bounds, feasible torques and a rigidly attached load. Collision checks require conservative swept volumes and correct obstacle geometry.",
+      "simulation": true,
+      "hardware": true,
+      "platform": "Kinova Gen3",
+      "assets": {
+        "project": "https://roahmlab.github.io/armour/",
+        "code": "https://github.com/roahmlab/armour",
+        "full text": "https://arxiv.org/html/2301.13308v1"
+      },
+      "license": "GPL-3.0",
+      "reading": {
+        "question": "How does an uncertain payload change a collision check?",
+        "problem": "A path that clears a shelf under a nominal model may require more torque than the arm can produce when carrying a heavier object.",
+        "method": "ARMOUR bounds tracking error over a range of inertial parameters, computes torque envelopes and expands the swept geometry accordingly. The optimizer rejects motion families that cannot meet those limits.",
+        "results": "In 100 randomized simulations with a straight-line high-level planner, ARMOUR reached 93% of goals with zero reported crashes. In the seven hard scenes it stopped safely in all seven with that planner. Using RRT* instead completed six of seven. The paper also describes a Kinova Gen3 demonstration moving a dumbbell of uncertain mass.",
+        "limits": "The results separate safe stopping from task completion. The model assumes a rigidly attached load with parameters in the specified range. A slipping grasp changes the problem."
+      },
+      "task": "Manipulation",
+      "system": "Arm or manipulator",
+      "locator": "Theorem 12 and Section X-B, Tables II–III (v1)",
+      "publication": null,
+      "methods": [
+        "Reachability",
+        "Motion planning"
+      ]
     }
   ],
   "resources": [
@@ -1931,6 +5538,332 @@
       "paper": "2405.00846",
       "url": "https://saferobotics.org/research/gameplay-filter",
       "summary": "Inspect how quadruped safety interventions look under perturbations."
+    },
+    {
+      "name": "CBFKit",
+      "kind": "Toolkit",
+      "paper": "2404.07158",
+      "url": "https://github.com/bardhh/cbfkit",
+      "summary": "Connect barrier-based controllers to Python and ROS applications."
+    },
+    {
+      "name": "GCBF+",
+      "kind": "Toolkit",
+      "paper": "2401.14554",
+      "url": "https://github.com/MIT-REALM/gcbfplus",
+      "summary": "Explore distributed graph barriers and simulated multi-agent control."
+    },
+    {
+      "name": "OSCBF",
+      "kind": "Toolkit",
+      "paper": "2503.06736",
+      "url": "https://github.com/StanfordASL/oscbf",
+      "summary": "Study task priority and whole-body constraints for manipulation."
+    },
+    {
+      "name": "Fossil",
+      "kind": "Verification",
+      "paper": "2311.09793",
+      "url": "https://github.com/oxford-oxcav/fossil",
+      "summary": "Synthesize and verify certificates using neural templates and SMT."
+    },
+    {
+      "name": "Splat-Nav",
+      "kind": "Planner",
+      "paper": "2403.02751",
+      "url": "https://github.com/chengine/splatnav",
+      "summary": "Plan paths and estimate camera pose in Gaussian maps."
+    },
+    {
+      "name": "OSRL",
+      "kind": "Toolkit",
+      "paper": "2302.07351",
+      "url": "https://github.com/liuzuxin/OSRL",
+      "summary": "Compare offline constrained policy learning algorithms."
+    },
+    {
+      "name": "REFLECT",
+      "kind": "Toolkit",
+      "paper": "2306.15724",
+      "url": "https://github.com/real-stanford/reflect",
+      "summary": "Inspect failure explanations and the RoboFail data workflow."
+    },
+    {
+      "name": "ARMTD",
+      "kind": "Planner",
+      "paper": "2002.01591",
+      "url": "https://github.com/roahmlab/arm_planning",
+      "summary": "Inspect reachable-set constraints and braking trajectories for an arm."
+    },
+    {
+      "name": "CATNIPS",
+      "kind": "Planner",
+      "paper": "2302.12931",
+      "url": "https://github.com/chengine/catnips",
+      "summary": "Plan with a collision probability budget in a neural scene model."
+    },
+    {
+      "name": "SAFER-Splat",
+      "kind": "Toolkit",
+      "paper": "2409.09868",
+      "url": "https://github.com/chengine/safer-splat",
+      "summary": "Connect online mapping with a barrier-based filter for aerial navigation."
+    },
+    {
+      "name": "ARMOUR",
+      "kind": "Planner",
+      "paper": "2301.13308",
+      "url": "https://github.com/roahmlab/armour",
+      "summary": "Study manipulator planning with uncertain inertial parameters."
     }
+  ],
+  "aliases": [
+    [
+      "CBF",
+      "CBFs",
+      "control barrier function",
+      "control barrier functions",
+      "控制屏障函数",
+      "屏障函数",
+      "控制障碍函数"
+    ],
+    [
+      "HOCBF",
+      "high order control barrier function",
+      "高阶控制屏障函数"
+    ],
+    [
+      "HRI",
+      "human robot interaction",
+      "人机交互",
+      "人机互动"
+    ],
+    [
+      "HRC",
+      "human robot collaboration",
+      "human robot cooperation",
+      "人机协作",
+      "人机合作"
+    ],
+    [
+      "MPC",
+      "model predictive control",
+      "模型预测控制"
+    ],
+    [
+      "RL",
+      "reinforcement learning",
+      "强化学习"
+    ],
+    [
+      "safe RL",
+      "safe reinforcement learning",
+      "安全强化学习"
+    ],
+    [
+      "CMDP",
+      "CMDPs",
+      "constrained Markov decision process",
+      "约束马尔可夫决策过程"
+    ],
+    [
+      "VLA",
+      "VLAs",
+      "vision language action",
+      "视觉语言动作"
+    ],
+    [
+      "VLM",
+      "VLMs",
+      "vision language model",
+      "vision language models",
+      "视觉语言模型"
+    ],
+    [
+      "LLM",
+      "LLMs",
+      "large language model",
+      "large language models",
+      "大语言模型",
+      "大模型"
+    ],
+    [
+      "safety",
+      "safe",
+      "安全"
+    ],
+    [
+      "neural certificates",
+      "神经证书"
+    ],
+    [
+      "reachability",
+      "reachable sets",
+      "可达性",
+      "可达集"
+    ],
+    [
+      "HJ",
+      "Hamilton Jacobi",
+      "哈密顿雅可比"
+    ],
+    [
+      "safety filter",
+      "safety filters",
+      "安全过滤器",
+      "安全过滤"
+    ],
+    [
+      "manipulator",
+      "manipulators",
+      "robot arm",
+      "arm or manipulator",
+      "机械臂"
+    ],
+    [
+      "manipulation",
+      "操作",
+      "机器人操作"
+    ],
+    [
+      "grasping",
+      "grasp",
+      "抓取"
+    ],
+    [
+      "collision avoidance",
+      "obstacle avoidance",
+      "避障",
+      "防碰撞",
+      "碰撞避免"
+    ],
+    [
+      "planning",
+      "规划"
+    ],
+    [
+      "control",
+      "控制"
+    ],
+    [
+      "robot",
+      "robots",
+      "robotic",
+      "robotics",
+      "机器人"
+    ],
+    [
+      "perception",
+      "感知"
+    ],
+    [
+      "hardware",
+      "真机",
+      "实机"
+    ],
+    [
+      "simulation",
+      "仿真",
+      "模拟"
+    ],
+    [
+      "open source",
+      "开源"
+    ],
+    [
+      "code",
+      "代码"
+    ],
+    [
+      "locomotion",
+      "运动控制",
+      "运动技能"
+    ],
+    [
+      "quadruped",
+      "quadrupedal",
+      "四足",
+      "四足机器人"
+    ],
+    [
+      "drone",
+      "drones",
+      "quadrotor",
+      "uav",
+      "uavs",
+      "无人机",
+      "四旋翼"
+    ],
+    [
+      "conformal prediction",
+      "共形预测",
+      "保形预测"
+    ],
+    [
+      "Gaussian splatting",
+      "3DGS",
+      "高斯泼溅"
+    ],
+    [
+      "failure detection",
+      "失败检测",
+      "故障检测"
+    ],
+    [
+      "survey",
+      "surveys",
+      "综述"
+    ],
+    [
+      "navigation",
+      "导航"
+    ],
+    [
+      "benchmark",
+      "benchmarks",
+      "基准"
+    ],
+    [
+      "diffusion",
+      "扩散"
+    ],
+    [
+      "imitation learning",
+      "模仿学习"
+    ],
+    [
+      "physical interaction",
+      "物理交互"
+    ],
+    [
+      "human interaction",
+      "人与机器人"
+    ],
+    [
+      "Lyapunov",
+      "李雅普诺夫"
+    ],
+    [
+      "temporal logic",
+      "时序逻辑"
+    ],
+    [
+      "contact",
+      "接触"
+    ],
+    [
+      "verification",
+      "验证"
+    ],
+    [
+      "agent",
+      "agents",
+      "智能体"
+    ],
+    [
+      "foundation models",
+      "foundation model",
+      "基础模型"
+    ]
   ]
 }

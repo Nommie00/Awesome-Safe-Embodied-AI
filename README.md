@@ -2,27 +2,26 @@
 
 **From Foundation Models to Safe Physical Interaction**
 
-Local preview v0.1 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
+Local preview v0.2 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
 
-Explore **49 unique papers** across **8 areas** and **14 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
+Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
-[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [BibTeX](guide/papers.bib) · [Contributing](CONTRIBUTING.md)
+[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
 
 Open `docs/index.html` directly in a browser after downloading the project. Search, filters and notes work offline. External papers and projects need a connection.
 
 ## Reading paths
 
-[Reading notes (7)](guide/featured.md) · [Hardware trials (18)](guide/hardware.md) · [Open source (11)](guide/open-source.md) · [Conditional guarantees (8)](guide/guarantees.md)
+[Reading notes (16)](guide/featured.md) · [Hardware trials (41)](guide/hardware.md) · [Open source (24)](guide/open-source.md) · [Conditional guarantees (17)](guide/guarantees.md) · [Hardware + open source + guarantees (5)](guide/intersection.md)
 
 ## Featured questions
 
-- **Can a position constraint bound contact force?** [Safe Autonomous Environmental Contact for Soft Robots using Control Barrier Functions](https://arxiv.org/abs/2504.14755)
 - **Why count violations separately from success?** [SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning](https://arxiv.org/abs/2503.03480)
-- **How quickly does a robot release contact?** [Safe Collision and Clamping Reaction for Parallel Robots During Human-Robot Collaboration](https://arxiv.org/abs/2308.09656)
-- **When is a question worth asking?** [Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners](https://arxiv.org/abs/2307.01928)
+- **Can a safe map corridor still lead to a collision?** [Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps](https://arxiv.org/abs/2403.02751)
+- **Can a safety filter work while its map is still growing?** [SAFER-Splat: A Control Barrier Function for Safe Navigation with Online Gaussian Splatting Maps](https://arxiv.org/abs/2409.09868)
 - **Which state stays behind the boundary?** [Measurement-Robust Control Barrier Functions: Certainty in Safety with Uncertainty in State](https://arxiv.org/abs/2104.14030)
-- **What can a learned reachable tube miss?** [DeepReach: A Deep Learning Approach to High-Dimensional Reachability](https://arxiv.org/abs/2011.02082)
-- **When should a learner give up control?** [Recovery RL: Safe Reinforcement Learning with Learned Recovery Zones](https://arxiv.org/abs/2010.15920)
+- **Which task should yield when a robot arm approaches a limit?** [Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions](https://arxiv.org/abs/2503.06736)
+- **How often is a completed manipulation unsafe?** [SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models](https://arxiv.org/abs/2606.00773)
 
 ## Research map
 
@@ -32,24 +31,24 @@ Primary counts sum to the size of the index. Area guides also include related pa
 
 | Area | Primary | Including related |
 | --- | ---: | ---: |
-| [01 · Foundations & Surveys](guide/01.md) | 4 | 5 |
-| [02 · Foundation Model Safety](guide/02.md) | 4 | 10 |
-| [03 · Safe Perception & Understanding](guide/03.md) | 4 | 6 |
-| [04 · Safe Robot Learning](guide/04.md) | 7 | 12 |
-| [05 · Safe Planning & Decision Making](guide/05.md) | 5 | 9 |
-| [06 · Safety-Critical Control & Verification](guide/06.md) | 11 | 21 |
-| [07 · Safe Physical Interaction & Deployment](guide/07.md) | 8 | 19 |
-| [08 · Safety Evaluation & Benchmarks](guide/08.md) | 6 | 9 |
+| [01 · Foundations & Surveys](guide/01.md) | 6 | 7 |
+| [02 · Foundation Model Safety](guide/02.md) | 8 | 19 |
+| [03 · Safe Perception & Understanding](guide/03.md) | 8 | 16 |
+| [04 · Safe Robot Learning](guide/04.md) | 17 | 27 |
+| [05 · Safe Planning & Decision Making](guide/05.md) | 11 | 20 |
+| [06 · Safety-Critical Control & Verification](guide/06.md) | 22 | 43 |
+| [07 · Safe Physical Interaction & Deployment](guide/07.md) | 19 | 39 |
+| [08 · Safety Evaluation & Benchmarks](guide/08.md) | 9 | 15 |
 
 ## Recent additions
 
 Ordered by inclusion date, then first arXiv posting.
 
-- 2026-12-17 · [Trust-Aware Safe Manipulator Control in Robot-To-Human Handovers](https://arxiv.org/abs/2612.02811)
-- 2026-12-17 · [EgoSafetyBench: A Diagnostic Egocentric Video Benchmark for Evaluating Embodied VLMs as Runtime Safety Guards](https://arxiv.org/abs/2607.00218)
-- 2026-12-17 · [Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration](https://arxiv.org/abs/2606.13203)
-- 2026-12-17 · [Shield-Loco: Shielding Locomotion Policies with Predictive Safety Filtering](https://arxiv.org/abs/2606.07193)
-- 2026-12-17 · [SafeManip: A Property-Driven Benchmark for Temporal Safety Evaluation in Robotic Manipulation](https://arxiv.org/abs/2605.12386)
+- 2026-12-18 · [SayDo: Benchmarking the Safety of Frontier Models from Chat to Closed-Loop Robot Control](https://arxiv.org/abs/2611.30957)
+- 2026-12-18 · [ProTrav: Probabilistic Traversability with Elevation Uncertainty Propagation for Risk-aware Off-road Navigation](https://arxiv.org/abs/2610.30839)
+- 2026-12-18 · [Tactile Sensing-based Secure and Gentle Grasping of Unknown Objects](https://arxiv.org/abs/2610.12790)
+- 2026-12-18 · [Evaluation Metrics for Safe Reinforcement Learning](https://arxiv.org/abs/2609.15315)
+- 2026-12-18 · [Safe Task Planning with Long-Term Graph Memory for Embodied Agents](https://arxiv.org/abs/2609.08444)
 
 ## Evidence and scope
 
@@ -70,6 +69,6 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 ## Citation
 
-Yue Duan (2026). Awesome Safe Embodied AI. Version 0.1, local research index. Snapshot 2026-12-18.
+Yue Duan (2026). Awesome Safe Embodied AI. Version 0.2, local research index. Snapshot 2026-12-18.
 
-Cite the original papers for scientific claims. The BibTeX file cites arXiv versions. This preview grants no project license.
+Cite the version you consulted. The published bibliography has 69 verified records. Its dates and bylines may differ from the 100 arXiv entries. This preview grants no project license.

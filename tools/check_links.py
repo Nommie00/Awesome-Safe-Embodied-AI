@@ -32,7 +32,7 @@ def external(url, papers):
     for delay in (0, 4):
         time.sleep(delay)
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; research-index-link-check/0.1)'})
+            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; research-index-link-check/0.2)'})
             with urllib.request.urlopen(req, timeout=18) as response:
                 body = response.read(700000).decode('utf-8', 'ignore')
                 if response.status != 200 or not body:
@@ -40,15 +40,24 @@ def external(url, papers):
                 if url in papers:
                     check_arxiv(body, papers[url])
                 if 'api.crossref.org' in url:
-                    title = json.loads(body)['message']['title'][0]
+                    record = json.loads(body)['message']
+                    if record['DOI'].casefold() != url.split('/works/')[1].casefold():
+                        raise ValueError('Crossref DOI mismatch')
+                    title = ' '.join(record['title'][0].split())
                 else:
                     match = re.search(r'<title[^>]*>(.*?)</title>', body, re.I | re.S)
                     title = ' '.join(match[1].split()) if match else ''
-                    if not title or re.search(r'verifying your browser|just a moment|access denied|not found', title, re.I):
+                    if not title or re.search(r'verifying your browser|just a moment|access denied|not found|'
+                                              r'redirecting|robot check|not a bot|discover world-class research', title, re.I):
                         raise ValueError('Unexpected page title ' + title)
                 return url, 'OK', title[:160]
         except Exception as exc:
             reason = str(exc)
+    if url.startswith('https://doi.org/'):
+        _, status, note = external(url.replace('doi.org/', 'api.crossref.org/works/'), {})
+        if status == 'OK':
+            return url, 'METADATA', reason + ' | ' + note
+        reason += ' | Crossref: ' + note
     return url, 'UNVERIFIED', reason
 
 
@@ -75,6 +84,8 @@ def check():
             results = list(pool.map(lambda u: external(u, papers), sorted(urls)))
         for row in results:
             print(*row, sep='\t')
+        for label in ('OK','METADATA','UNVERIFIED'):
+            print(label, sum(status == label for _, status, _ in results))
         raise SystemExit(int(any(status != 'OK' for _, status, _ in results)))
 
 

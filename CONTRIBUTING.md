@@ -21,12 +21,14 @@ Include public research that connects a hazard, failure or safety requirement to
 
 Edit [data/catalog.json](data/catalog.json). Generated Markdown and the standalone HTML are outputs. The current schema covers papers with an arXiv record. Extend the parser, citation renderer and tests before adding DOI-only sources.
 
-- `id` and `paper` identify a canonical arXiv record. `title` and `authors` follow its reviewed byline. `posted` is the first posting, `added` is local inclusion and `reviewed` dates the snapshot. Use ISO dates. `venue` describes a separately identified publication, conference edition or attributed acceptance. `record` links supporting metadata, including Crossref JSON. With no separate record, consult the paper's comments. A null venue means publication status remains unverified.
+- `id` and `paper` identify a canonical arXiv record. `title` and `authors` follow its reviewed byline. `posted` is the first posting, `added` is local inclusion and `reviewed` dates the snapshot. Use ISO dates. `venue` describes a publication, conference edition or attributed acceptance. `record` links the DOI resolver, proceedings or another human-readable source. With no separate record, consult the paper's comments. A null venue means publication status remains unverified.
+- `publication` is null until a publication record is verified. Transcribe its title, ordered authors, container, year, type and available issue, pages, series and bare DOI separately. The edition year can differ from the proceedings publication year. Keep the authors of each version with that version. The Published filter includes only these records.
+- `methods` may include multiple approaches. `task` and `system` describe the primary task and platform family, with a null family when unresolved. Preserve other platforms under `platform`. Check bilingual `aliases` against search results. Test both abbreviations and full phrases and avoid matches inside names.
 - `categories` lists distinct numbers from 1 through 8, primary first. `tags` supplies searchable methods. `summary` explains the contribution. `evidence` identifies the emphasis of this entry, so it need not describe every result.
 - `Formal` covers a theorem for a specified model or abstraction. `Statistical` covers an explicit probabilistic claim. Both require `conditions`. `Analysis` highlights theory or numerical analysis without indexing a deployment guarantee. `Empirical` highlights measured behavior. `Survey`, `Perspective` and `Infrastructure` identify reviews, arguments and supporting platforms.
 - `simulation` and `hardware` accept true or null. Record `platform` for positive flags. Training in a simulator counts as simulation. Null and absent assets mean unverified, never a claim of absence.
-- `assets` maps verified link types to HTTPS URLs. `license` records an identified SPDX code license checked against the linked repository metadata. The current open-source filter recognizes MIT, Apache-2.0 and BSD-3-Clause. Review and extend this set as needed.
-- `reading` holds an optional question, problem, method, results, limits and source locator. `resources` contains independent official links with optional paper IDs. Keep source and asset labels aligned with the version described.
+- `assets` maps verified link types to HTTPS URLs. `license` records an identified code license checked against the linked repository metadata. The current open-source filter recognizes MIT, Apache-2.0, BSD-3-Clause and GPL-3.0. Check upstream details before reuse.
+- `locator` identifies the evidence in the linked paper. Use precise sections, figures or named experiments wherever possible. `reading` holds an optional question, problem, method, results and limits. `resources` contains independent official links with optional paper IDs. Keep source and asset labels aligned with the version described.
 
 ## Checks
 
@@ -39,5 +41,11 @@ python tools/check_links.py --external
 ```
 
 The last command needs internet access. Check that the arXiv metadata comparison passes and inspect the returned titles. Browser checks should cover direct file opening, a nested HTTP path, keyboard navigation, combined filters, empty results, reset, paper details, citation fallback and resource links.
+
+The audit returns a nonzero exit status for any URL without a direct page check. METADATA means the DOI was confirmed through Crossref while the landing page could not be confirmed. Investigate UNVERIFIED entries manually. Check for generic homepages or browser challenges even among successful responses.
+
+For navigation tests, open a paper from a filtered list, reload, then use Back and Forward. The share action on a local file copies only a fragment such as `#papers?paper=2403.02751`. On HTTP it copies a complete URL under the current base path. A shared paper link omits the search query.
+
+Run [the browser checks](tests/browser.js) in the developer console of a fresh local preview. They exercise the map, filters, search, pagination, each detail dialog, resource types and citation text. Repeat at desktop and mobile widths. Test clipboard permissions and browser history separately.
 
 The index does not redistribute articles or grant a project license. Keep all third-party credits and conditions with their sources.

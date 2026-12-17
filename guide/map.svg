@@ -3,35 +3,35 @@
 <g font-family="Arial,sans-serif" fill="#102c49">
 <text x="34" y="44" font-weight="bold" font-size="22">Research areas by primary paper count</text>
 <text x="34" y="100" font-size="18">01   Foundations &amp; Surveys</text>
-<text x="484" y="100" text-anchor="end" font-weight="bold" font-size="18">4</text>
+<text x="484" y="100" text-anchor="end" font-weight="bold" font-size="18">6</text>
 <rect x="34" y="116" width="450" height="8" fill="#ddeaeb"/>
-<rect x="34" y="116" width="163.64" height="8" fill="#008579"/>
+<rect x="34" y="116" width="122.73" height="8" fill="#008579"/>
 <text x="34" y="187" font-size="18">02   Foundation Model Safety</text>
-<text x="484" y="187" text-anchor="end" font-weight="bold" font-size="18">4</text>
+<text x="484" y="187" text-anchor="end" font-weight="bold" font-size="18">8</text>
 <rect x="34" y="203" width="450" height="8" fill="#ddeaeb"/>
 <rect x="34" y="203" width="163.64" height="8" fill="#008579"/>
 <text x="34" y="274" font-size="18">03   Safe Perception &amp; Understanding</text>
-<text x="484" y="274" text-anchor="end" font-weight="bold" font-size="18">4</text>
+<text x="484" y="274" text-anchor="end" font-weight="bold" font-size="18">8</text>
 <rect x="34" y="290" width="450" height="8" fill="#ddeaeb"/>
 <rect x="34" y="290" width="163.64" height="8" fill="#008579"/>
 <text x="34" y="361" font-size="18">04   Safe Robot Learning</text>
-<text x="484" y="361" text-anchor="end" font-weight="bold" font-size="18">7</text>
+<text x="484" y="361" text-anchor="end" font-weight="bold" font-size="18">17</text>
 <rect x="34" y="377" width="450" height="8" fill="#ddeaeb"/>
-<rect x="34" y="377" width="286.36" height="8" fill="#008579"/>
+<rect x="34" y="377" width="347.73" height="8" fill="#008579"/>
 <text x="538" y="100" font-size="18">05   Safe Planning &amp; Decision Making</text>
-<text x="988" y="100" text-anchor="end" font-weight="bold" font-size="18">5</text>
+<text x="988" y="100" text-anchor="end" font-weight="bold" font-size="18">11</text>
 <rect x="538" y="116" width="450" height="8" fill="#ddeaeb"/>
-<rect x="538" y="116" width="204.55" height="8" fill="#008579"/>
+<rect x="538" y="116" width="225.00" height="8" fill="#008579"/>
 <text x="538" y="187" font-size="18">06   Safety-Critical Control &amp; Verification</text>
-<text x="988" y="187" text-anchor="end" font-weight="bold" font-size="18">11</text>
+<text x="988" y="187" text-anchor="end" font-weight="bold" font-size="18">22</text>
 <rect x="538" y="203" width="450" height="8" fill="#ddeaeb"/>
 <rect x="538" y="203" width="450.00" height="8" fill="#008579"/>
 <text x="538" y="274" font-size="18">07   Safe Physical Interaction &amp; Deployment</text>
-<text x="988" y="274" text-anchor="end" font-weight="bold" font-size="18">8</text>
+<text x="988" y="274" text-anchor="end" font-weight="bold" font-size="18">19</text>
 <rect x="538" y="290" width="450" height="8" fill="#ddeaeb"/>
-<rect x="538" y="290" width="327.27" height="8" fill="#008579"/>
+<rect x="538" y="290" width="388.64" height="8" fill="#008579"/>
 <text x="538" y="361" font-size="18">08   Safety Evaluation &amp; Benchmarks</text>
-<text x="988" y="361" text-anchor="end" font-weight="bold" font-size="18">6</text>
+<text x="988" y="361" text-anchor="end" font-weight="bold" font-size="18">9</text>
 <rect x="538" y="377" width="450" height="8" fill="#ddeaeb"/>
-<rect x="538" y="377" width="245.45" height="8" fill="#008579"/>
+<rect x="538" y="377" width="184.09" height="8" fill="#008579"/>
 </g></svg>

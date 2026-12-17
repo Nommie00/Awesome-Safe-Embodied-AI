@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import sys
 import unicodedata
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = "Awesome Safe Embodied AI"
@@ -44,6 +44,23 @@ def strings(items):
     return all(isinstance(s, str) and s.strip() for s in items)
 
 
+def canonical_doi(value):
+    if not value:
+        return None
+    s = value.strip().casefold()
+    if s.startswith('https://'):
+        parts = urlsplit(s)
+        if parts.hostname in ('doi.org', 'dx.doi.org'):
+            s = parts.path[1:]
+        elif parts.hostname == 'api.crossref.org' and parts.path.startswith('/works/'):
+            s = parts.path[len('/works/'):]
+        else:
+            return None
+    s = unquote(s)
+    require(re.fullmatch(r'10\.\d{4,9}/[^\s]+', s), 'Invalid DOI')
+    return s
+
+
 def validate(data):
     cats, papers = data['categories'], data['papers']
     require(strings(data[k] for k in ('version', 'owner', 'handle')), 'Missing credit')
@@ -55,15 +72,21 @@ def validate(data):
     ids = [p['id'] for p in papers]
     unique(ids, 'identifier')
     unique((norm(p['title']) for p in papers), 'title')
-    unique((p['record'].lower() for p in papers if p['record'] and 'api.crossref.org' in p['record']), 'DOI')
+    unique(filter(None,(canonical_doi(p['record']) for p in papers)), 'DOI')
+    unique(filter(None,(canonical_doi((p['publication'] or {}).get('doi')) for p in papers)), 'publication DOI')
+    for group in data['aliases']:
+        require(isinstance(group, list) and len(group)>1 and strings(group), 'Invalid alias group')
+    unique((s.casefold() for group in data['aliases'] for s in group), 'alias')
     for p in papers:
         i = p['id']
         require(re.fullmatch(r'\d{4}\.\d{4,5}', i) and p['paper'] == 'https://arxiv.org/abs/' + i, i)
         require(date.fromisoformat(p['posted']) <= date.fromisoformat(p['added']) <= reviewed, i)
-        require(strings([p['title'], p['summary']]), i)
-        for k in ('tags', 'authors'):
+        require(strings([p['title'], p['summary'], p['locator'], p['task']]), i)
+        for k in ('tags', 'authors', 'methods'):
             require(isinstance(p[k], list) and p[k] and strings(p[k]), i)
-        for k in ('venue', 'platform', 'conditions'):
+        for k in ('tags','methods'):
+            unique(map(str.casefold,p[k]), i)
+        for k in ('venue', 'platform', 'conditions', 'system'):
             require(p[k] is None or strings([p[k]]), i)
         areas = p['categories']
         require(areas and all(type(n) is int and 1 <= n <= 8 for n in areas), i)
@@ -72,15 +95,22 @@ def validate(data):
         require(bool(p['conditions']) == (p['evidence'] in ('Formal','Statistical')), i)
         require(all(p[k] is None or p[k] is True for k in ('simulation','hardware')), i)
         require(not (p['simulation'] or p['hardware']) or p['platform'], i)
-        require(set(p['assets']) <= {'dataset','model','demo','project','code','full text'}, i)
+        require(set(p['assets']) <= {'dataset','model','demo','project','code','full text','proceedings'}, i)
         for u in p['assets'].values():
             url(u)
         if p['record']:
             url(p['record'])
             require(p['venue'], i)
-        require(p['license'] is None or ('code' in p['assets'] and p['license'] in ('MIT','Apache-2.0','BSD-3-Clause')), i)
+        pub = p['publication']
+        if pub is not None:
+            require(p['record'] and pub['type'] in ('article','inproceedings'), i)
+            require(strings([pub['title'], pub['container']]) and isinstance(pub['authors'], list)
+                    and pub['authors'] and strings(pub['authors']), i)
+            require(type(pub['year']) is int and 1900 <= pub['year'] <= reviewed.year, i)
+            require(canonical_doi(pub.get('doi')) == canonical_doi(p['record']), 'Inconsistent DOI ' + i)
+        require(p['license'] is None or ('code' in p['assets'] and p['license'] in ('MIT','Apache-2.0','BSD-3-Clause','GPL-3.0')), i)
         if p['reading'] is not None:
-            require(strings(p['reading'][key] for key in ('question','problem','method','results','limits','locator')), i)
+            require(strings(p['reading'][key] for key in ('question','problem','method','results','limits')), i)
     require(set(p['categories'][0] for p in papers) == set(range(1,9)), 'Empty area')
     unique((r['url'] for r in data['resources']), 'resource URL')
     for r in data['resources']:
@@ -98,6 +128,24 @@ def bib(p):
             '  url = {' + p['paper'] + '}\n}')
 
 
+def published_bib(p):
+    pub = p['publication']
+    if not pub:
+        return None
+    outlet = 'journal' if pub['type'] == 'article' else 'booktitle'
+    fields = {'title':'{' + pub['title'] + '}', 'author':' and '.join(pub['authors']),
+              outlet:pub['container'], 'year':str(pub['year'])}
+    for key in ('series','volume','number','pages','doi'):
+        if pub.get(key):
+            value = str(pub[key])
+            fields[key] = re.sub(r'(?<=\d)[–-](?=\d)', '--', value) if key == 'pages' else value
+    fields['url'] = p['record']
+    def tex(k, v):
+        return v if k in ('doi','url') else re.sub(r'([&%_#])', r'\\\1', v)
+    entries = ',\n'.join('  ' + k + ' = {' + tex(k,v) + '}' for k,v in fields.items())
+    return '@' + pub['type'] + '{pub' + p['id'].replace('.','') + ',\n' + entries + '\n}'
+
+
 def website(data, counts, citation):
     cats, papers = data['categories'], data['papers']
     def read(name):
@@ -112,12 +160,16 @@ def website(data, counts, citation):
                      f'{escape(c["name"])}<span class="track"><i style="width:{width:.2f}%"></i></span>'
                      f'<b>{counts[i]}</b></a>')
     stats = [(len(papers),'papers'), (len(cats),'areas'), (len(data['resources']),'resources')]
-    payload = dict(data, papers=[dict(p,bib=bib(p)) for p in papers])
+    payload = dict(data, papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
+    def facets(key):
+        values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
+        return options((v,v) for v in sorted(values))
     fields = dict(STYLE=read('style.css'), SCRIPT=read('app.js'), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
                   CATEGORIES=options((c['id'],c['short']) for c in cats),
+                  METHODS=facets('methods'), TASKS=facets('task'), SYSTEMS=facets('system'), EVIDENCE=facets('evidence'),
                   YEARS=options((y,y) for y in sorted({p['posted'][:4] for p in papers},reverse=True)),
                   KINDS=options((k,k) for k in sorted({r['kind'] for r in data['resources']})),
                   DATA=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c'))
@@ -158,14 +210,17 @@ def entry(p, cats, detailed=False):
     areas = [f'[{cats[i-1]["short"]}]({i:02}.md)' for i in p['categories']]
     parts = ['### '+source(p), ', '.join(p['authors']),
              f'arXiv {p["posted"]} · {venue}', p['summary'],
-             ' · '.join(areas+p['tags']), ' · '.join(info+links)]
+             ' · '.join(areas+p['tags']), ' · '.join([p['task']]+p['methods']+info+links),
+             '**Evidence** — '+p['locator']]
+    if pub := p['publication']:
+        parts.append(f'Published {pub["year"]} · [{pub["container"]}]({p["record"]})')
     if p['conditions']:
         parts.append('**Conditions** — '+p['conditions'])
     if p['reading']:
         d=p['reading']
         if detailed:
             parts.extend(['**'+d['question']+'**',d['problem'],d['method'],d['results'],
-                          '**Evidence limits** — '+d['limits'], 'See '+d['locator']+' in the linked paper.'])
+                          '**Evidence limits** — '+d['limits']])
         else:
             parts.append(f'[Reading notes](featured.md) — {d["question"]}')
     return '\n\n'.join(parts)
@@ -181,13 +236,15 @@ def outputs(data):
     yield 'docs/.nojekyll',''
     yield 'guide/map.svg', taxonomy(cats,counts)
     yield 'guide/papers.bib','\n\n'.join(map(bib,papers))
-    heading = ('[Index](../README.md) · [Resources](resources.md) · [Review policy](../CONTRIBUTING.md) · [BibTeX](papers.bib)\n\n'
+    published=[p for p in papers if p['publication']]
+    yield 'guide/published.bib','\n\n'.join(map(published_bib,published))
+    heading = ('[Index](../README.md) · [Resources](resources.md) · [Review policy](../CONTRIBUTING.md) · [arXiv BibTeX](papers.bib) · [Published BibTeX](published.bib)\n\n'
                'Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.')
     readme = [f'# {TITLE}', f'**{SUB}**',
               f'Local preview v{data["version"]} · {data["owner"]} (@{data["handle"]}) · Reviewed {data["reviewed"]}',
               f'Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["resources"])} resources**. '
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
-              '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [BibTeX](guide/papers.bib) · [Contributing](CONTRIBUTING.md)',
+              '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
               'Open `docs/index.html` directly in a browser after downloading the project. Search, filters and notes work offline. External papers and projects need a connection.',
               '## Reading paths']
     topics=[]
@@ -198,8 +255,13 @@ def outputs(data):
         if key=='conditions':
             text.append('Formal statements depend on modeled dynamics, specifications or abstractions. Statistical claims depend on sampling and calibration. Check each scope before comparing methods.')
         yield f'guide/{slug}.md','\n\n'.join(text+[entry(p,cats,key=='reading') for p in rows])
+    both=[p for p in papers if p['hardware'] and p['conditions'] and p['license']]
+    topics.append(f'[Hardware + open source + guarantees ({len(both)})](guide/intersection.md)')
+    yield 'guide/intersection.md','\n\n'.join(['# Hardware, open source and conditional guarantees',heading,
+        'Read the claim separately from the physical experiment. A theorem may cover only a modeled subsystem.']+[entry(p,cats) for p in both])
+    selected = sorted((p for p in papers if p['reading']), key=lambda p:p['categories'][0])
     readme.extend([' · '.join(topics),'## Featured questions',
-                   '\n'.join(f'- **{p["reading"]["question"]}** {source(p)}' for p in papers if p['reading']),
+                   '\n'.join(f'- **{p["reading"]["question"]}** {source(p)}' for p in selected[::max(1,len(selected)//5)][:6]),
                    '## Research map','![Eight research areas by primary paper count](guide/map.svg)',
                    'Primary counts sum to the size of the index. Area guides also include related papers filed in other primary areas.'])
     table=['| Area | Primary | Including related |','| --- | ---: | ---: |']
@@ -220,7 +282,7 @@ def outputs(data):
                    '## Rebuild and check','Python 3.10+ with the standard library suffices.',
                    '```sh\npython tools/build.py\npython tools/build.py --check\npython tools/check_links.py\npython -m unittest discover -s tests\n```',
                    'Use `python tools/check_links.py --external` for an optional network audit. Edit [the catalog](data/catalog.json) or `web/` templates and rebuild. The site embeds its assets and supports the `/Awesome-Safe-Embodied-AI/` base path.',
-                   '## Citation',citation,'Cite the original papers for scientific claims. The BibTeX file cites arXiv versions. This preview grants no project license.'])
+                   '## Citation',citation,f'Cite the version you consulted. The published bibliography has {len(published)} verified records. Its dates and bylines may differ from the {len(papers)} arXiv entries. This preview grants no project license.'])
     yield 'README.md','\n\n'.join(readme)
     items=['# Resource index','[Index](../README.md) · [Review policy](../CONTRIBUTING.md)',
            'Official project links. Check upstream terms and current versions before use.']

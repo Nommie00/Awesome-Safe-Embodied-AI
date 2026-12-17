@@ -30,6 +30,14 @@ Official project links. Check upstream terms and current versions before use.
 
 - [FASTER](https://github.com/mit-acl/faster) — Explore trajectory optimization with a known-free backup path. [Paper](https://arxiv.org/abs/2001.04420)
 
+- [Splat-Nav](https://github.com/chengine/splatnav) — Plan paths and estimate camera pose in Gaussian maps. [Paper](https://arxiv.org/abs/2403.02751)
+
+- [ARMTD](https://github.com/roahmlab/arm_planning) — Inspect reachable-set constraints and braking trajectories for an arm. [Paper](https://arxiv.org/abs/2002.01591)
+
+- [CATNIPS](https://github.com/chengine/catnips) — Plan with a collision probability budget in a neural scene model. [Paper](https://arxiv.org/abs/2302.12931)
+
+- [ARMOUR](https://github.com/roahmlab/armour) — Study manipulator planning with uncertain inertial parameters. [Paper](https://arxiv.org/abs/2301.13308)
+
 ## Simulator
 
 - [Safe-Control-Gym](https://github.com/learnsyslab/safe-control-gym) — Inject repeatable disturbances into cart-pole and quadrotor control tasks. [Paper](https://arxiv.org/abs/2109.06325)
@@ -45,3 +53,19 @@ Official project links. Check upstream terms and current versions before use.
 - [neural_clbf](https://github.com/MIT-REALM/neural_clbf) — Study neural certificates and feedback synthesis for nonlinear models. [Paper](https://arxiv.org/abs/2109.06697)
 
 - [DeepReach](https://github.com/smlbansal/deepreach) — Explore neural solvers for Hamilton–Jacobi reachability. [Paper](https://arxiv.org/abs/2011.02082)
+
+- [CBFKit](https://github.com/bardhh/cbfkit) — Connect barrier-based controllers to Python and ROS applications. [Paper](https://arxiv.org/abs/2404.07158)
+
+- [GCBF+](https://github.com/MIT-REALM/gcbfplus) — Explore distributed graph barriers and simulated multi-agent control. [Paper](https://arxiv.org/abs/2401.14554)
+
+- [OSCBF](https://github.com/StanfordASL/oscbf) — Study task priority and whole-body constraints for manipulation. [Paper](https://arxiv.org/abs/2503.06736)
+
+- [OSRL](https://github.com/liuzuxin/OSRL) — Compare offline constrained policy learning algorithms. [Paper](https://arxiv.org/abs/2302.07351)
+
+- [REFLECT](https://github.com/real-stanford/reflect) — Inspect failure explanations and the RoboFail data workflow. [Paper](https://arxiv.org/abs/2306.15724)
+
+- [SAFER-Splat](https://github.com/chengine/safer-splat) — Connect online mapping with a barrier-based filter for aerial navigation. [Paper](https://arxiv.org/abs/2409.09868)
+
+## Verification
+
+- [Fossil](https://github.com/oxford-oxcav/fossil) — Synthesize and verify certificates using neural templates and SMT. [Paper](https://arxiv.org/abs/2311.09793)

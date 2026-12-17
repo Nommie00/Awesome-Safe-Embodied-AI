@@ -24,16 +24,23 @@
 <div class="art">__ARM__</div>
 </section>
 <section id="map" class="wrap band">
-<div class="heading"><div><div class="label">01 &nbsp; / &nbsp; Taxonomy</div><h2>Research map</h2></div><p>Counts use the primary area. Select an area to include related work across the index.</p></div>
+<div class="heading"><div><div class="label">01 &nbsp; / &nbsp; Taxonomy</div><h2>Research map</h2></div><p>Each paper counts once in its primary area. Choose a view and select a row to explore that group.</p></div>
+<div class="metrics" role="group" aria-label="Map view"><button data-view="" aria-pressed="true">All papers</button><button data-view="real" aria-pressed="false">Hardware</button><button data-view="open" aria-pressed="false">Open source</button><button data-view="guarantee" aria-pressed="false">Conditional guarantees</button><span id="map-total" role="status"></span></div>
 <div class="chart">__CHART__</div></section>
 <section id="papers" class="wrap band">
-<div class="heading"><div><div class="label">02 &nbsp; / &nbsp; Library</div><h2>Paper explorer</h2></div><p>Years refer to first posting on arXiv. Open a title for full authors, evidence and BibTeX.</p></div>
+<div class="heading"><div><div class="label">02 &nbsp; / &nbsp; Library</div><h2>Paper explorer</h2></div><p>Try HRI, 控制屏障函数 or a DOI. Filter by first posting or verified publication year. Open a title for evidence and citations.</p></div>
 <form id="filters" role="search">
 <div class="fields">
-<label class="search"><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14L20 20"/></svg><input type="search" aria-label="Search title, author or method" placeholder="Search title, author or method" id="query"></label>
+<label class="search"><svg width="21" height="21" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="M14 14L20 20"/></svg><input type="search" aria-label="Search title, author, method or DOI" placeholder="Title, author, method" id="query"></label>
 <select id="area" aria-label="Research area"><option value="">All research areas</option>__CATEGORIES__</select>
-<select id="year" aria-label="Year first posted"><option value="">All years</option>__YEARS__</select></div>
-<div class="checks"><label><input type="checkbox" id="featured"> Reading notes</label><label><input type="checkbox" id="real"> Hardware</label><label><input type="checkbox" id="open"> Open source</label><label><input type="checkbox" id="guarantee"> Conditional guarantees</label><button type="reset" class="textlink">Clear all</button></div>
+<select id="basis" aria-label="Date basis"><option value="posted">First posted</option><option value="published">Published</option></select>
+<select id="year" aria-label="Year"><option value="">All years</option>__YEARS__</select></div>
+<div class="facets">
+<select id="method" aria-label="Method"><option value="">All methods</option>__METHODS__</select>
+<select id="task" aria-label="Task"><option value="">All tasks</option>__TASKS__</select>
+<select id="system" aria-label="Platform"><option value="">All platforms</option>__SYSTEMS__</select>
+<select id="evidence" aria-label="Evidence"><option value="">All evidence</option>__EVIDENCE__</select></div>
+<div class="checks"><label><input type="checkbox" id="featured"> Reading notes</label><label><input type="checkbox" id="real"> Hardware</label><label><input type="checkbox" id="open"> Open source</label><label><input type="checkbox" id="guarantee"> Conditional guarantees</label><label><input type="checkbox" id="primary"> Primary area only</label><button type="reset" class="textlink">Clear all</button></div>
 </form>
 <div id="scope"></div>
 <div class="sort"><strong role="status" id="count"></strong><select aria-label="Sort order" id="order"><option value="date">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></div>
@@ -51,7 +58,7 @@
 </main>
 <footer><div class="wrap">__OWNER__ &nbsp; / &nbsp; v__VERSION__ · Local preview<a href="#top">Back to top ↑</a></div></footer>
 <dialog aria-labelledby="modal-title" id="modal"><div class="closebar"><button aria-label="Close dialog" id="close">×</button></div><article id="detail"></article></dialog>
-<template id="intro"><div lang="zh-CN"><h2 id="modal-title">中文导读</h2><p>这份索引从基础模型的语义判断延伸到机器人与环境的实际接触。建议先从研究地图选择方向，再按年份、真机、开源与条件保证筛选。各筛选条件同时生效。</p><h3>从三个问题入手</h3><p>模型是否识别风险？在搜索框输入 SafeVLA 或 Sentinel。控制器依赖哪些假设？查找 CBF、可达性方法 DeepReach 或预测安全过滤器。真机上发生了什么？勾选 Hardware，比较夹碰释放、软体接触与四足机器人实验。</p><h3>如何读证据</h3><p>地图只按主类计数，进入分类后同时列出相关论文。年份为 arXiv 首次提交年份。Formal 指在特定模型与约束下的形式保证，Statistical 指依赖分布或校准假设的统计保证，Analysis 指理论分析，Empirical 指经验结果。未核实不表示不存在。请查看每篇的条件与局限，再判断其能否迁移到新平台。</p><p>本站为本地预览版。正文与搜索可离线使用，访问原论文、代码和资源需要网络。</p></div></template>
+<template id="intro"><div lang="zh-CN"><h2 id="modal-title">中文导读</h2><p>从研究地图选择方向，可按真机、开源或条件保证查看各主类分布。点击一行进入对应论文集，取消 Primary area only 即可包含其他方向的相关论文。</p><h3>从三个问题入手</h3><p>模型能否识别风险？搜 SafeVLA 或 Sentinel。控制器依赖哪些假设？搜 CBF、控制屏障函数或可达性。真机上发生了什么？组合 Hardware、Open source 与 Conditional guarantees，对照证明覆盖的系统和实际测试的平台。还可以按方法、任务、平台和证据类型继续缩小范围。</p><h3>如何读证据</h3><p>Formal 指在特定模型与约束下的形式保证，Statistical 指依赖分布或校准假设的统计保证，Analysis 指理论分析，Empirical 指经验结果。未核实不表示不存在。请查看原文定位、成立条件与实验局限。</p><h3>年份与引用</h3><p>First posted 按 arXiv 首次提交时间筛选。Published 只包含已核实出版书目的论文，按所引版本的出版年份筛选，可能与会议届次不同。两个版本分别提供 BibTeX，题名和署名以对应版本为准。</p><p>正文、搜索和详情可离线使用。离线复制的论文锚点可附在另一份本站文件的网址末尾，不包含本机路径。访问原文和项目需要联网。</p></div></template>
 <script id="catalog" type="application/json">__DATA__</script>
 <script>__SCRIPT__</script>
 </body></html>

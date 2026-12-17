@@ -4,7 +4,7 @@ import re
 import unittest
 from xml.etree import ElementTree
 
-from tools.build import ROOT, outputs, validate
+from tools.build import ROOT, canonical_doi, outputs, validate
 
 
 class CatalogTest(unittest.TestCase):
@@ -27,8 +27,33 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'DOI'):
             validate(self.data)
 
+    def test_doi_across_hosts(self):
+        doi = self.rows[0]['publication']['doi']
+        crossref = 'https://api.crossref.org/works/' + doi.upper().replace('/', '%2F')
+        self.assertEqual(canonical_doi(crossref), canonical_doi('https://doi.org/'+doi+'?ref=test'))
+        self.rows[1]['record'] = crossref
+        with self.assertRaisesRegex(ValueError, 'Duplicate DOI'):
+            validate(self.data)
+
+    def test_publication(self):
+        pub = self.rows[0]['publication']
+        for key, value in [('year', 3026), ('authors',[]), ('type','preprint'),
+                           ('container',''), ('doi','10.5555/other')]:
+            with self.subTest(key=key):
+                old = pub[key]
+                pub[key] = value
+                with self.assertRaises(ValueError):
+                    validate(self.data)
+                pub[key] = old
+
+    def test_aliases(self):
+        self.data['aliases'].append(['hri','another term'])
+        with self.assertRaisesRegex(ValueError, 'alias'):
+            validate(self.data)
+
     def test_reject_bad_fields(self):
         for key, value in [('categories', [9]), ('authors', []), ('paper', 'x'),
+                           ('methods', []), ('task',''), ('locator',' '), ('system',True),
                            ('simulation', 'yes'), ('assets', {'code':'javascript:void(0)'}),
                            ('posted','2050-01-01'), ('license','MIT'), ('evidence','Formal')]:
             with self.subTest(key=key):
@@ -42,6 +67,9 @@ class CatalogTest(unittest.TestCase):
         files = dict(outputs(self.data))
         self.assertEqual(files, dict(outputs(self.data)))
         self.assertEqual(files['guide/papers.bib'].count('@misc{'),len(self.rows))
+        self.assertEqual(files['guide/intersection.md'].count('### ['),
+                         sum(bool(p['conditions'] and p['license'] and p['hardware']) for p in self.rows))
+        self.assertEqual(files['guide/published.bib'].count('@'),sum(bool(p['publication']) for p in self.rows))
         ElementTree.fromstring(files['guide/map.svg'])
         for c in self.data['categories']:
             guide = files[f'guide/{c["id"]:02}.md']
@@ -63,6 +91,13 @@ class CatalogTest(unittest.TestCase):
         for p in embedded['papers']:
             self.assertIn(p['id'],p['bib'])
             self.assertTrue(all(name in p['bib'] for name in p['authors']))
+            pub = p['publication']
+            if pub:
+                self.assertIn('year = {'+str(pub['year'])+'}',p['publishedBib'])
+                self.assertIn('author = {'+' and '.join(pub['authors'])+'}',p['publishedBib'])
+                self.assertIn(p['record'],p['publishedBib'])
+            else:
+                self.assertIsNone(p['publishedBib'])
 
     def test_html_escaping(self):
         self.rows[0]['summary'] = '</script><script>alert(123)</script>'
