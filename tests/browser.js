@@ -22,7 +22,8 @@
         for(const k of ['area','method','task','system','evidence']) {
             for (const {value} of [...el(k).options].slice(1)) {
                 set(k,value);
-                count(p=>k==='area'?p.categories.includes(+value):k==='method'?p.methods.includes(value):p[k]===value,k+value);
+                count(p=>k==='area'?p.categories.includes(+value):k==='evidence' && value==='Context'?
+                    ['Survey','Perspective','Infrastructure'].includes(p.evidence):k==='method'?p.methods.includes(value):p[k]===value,k+value);
             }
             set(k,'');
         }

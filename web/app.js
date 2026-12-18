@@ -1,6 +1,11 @@
 'use strict';
 const el = id => document.getElementById(id);
-const {papers, categories, resources, aliases, paths} = JSON.parse(el('catalog').textContent);
+const {papers, categories, resources, aliases, paths, synthesis, matrix} = JSON.parse(el('catalog').textContent);
+const focusKey = new Map();
+for (const group of synthesis.groups) {
+    el('focus').add(new Option(group.name[0],group.key));
+    for (const stage of group.stages) focusKey.set(stage,group.key);
+}
 const byId = new Map(papers.map(p=>[p.id,p]));
 const offline = !/^https?:$/.test(location.protocol);
 const share = hash => offline ? hash : new URL(hash,location.href).href;
@@ -16,7 +21,7 @@ const meta = p => `<div class="meta">arXiv ${p.posted.slice(0,4)}${p.publication
     <span>${[p.evidence,p.hardware && 'Hardware',p.simulation && 'Simulation',p.license ? 'Open source' : p.assets.code && 'Code'].filter(Boolean).join(' · ')}</span></div>`;
 
 const flags = {featured:'reading',real:'hardware',open:'license',guarantee:'conditions'};
-const controls = ['query','area','basis','year','method','task','system','evidence',...Object.keys(flags),'code','action','primary','order','kind'];
+const controls = ['query','area','basis','year','focus','method','task','system','evidence',...Object.keys(flags),'code','action','primary','order','kind'];
 const defaults = Object.fromEntries(controls.map(k=>[k,el(k).value]));
 const isCheck = k => el(k).type==='checkbox';
 const published = () => el('basis').value==='published';
@@ -67,7 +72,10 @@ function showPapers() {
         (!area || (el('primary').checked ? p.categories[0]===area : p.categories.includes(area))) &&
         dateKey(p) && dateKey(p).startsWith(el('year').value) &&
         (!el('method').value || p.methods.includes(el('method').value)) &&
-        ['task','system','evidence'].every(k=>!el(k).value || p[k]===el(k).value) &&
+        (!el('focus').value || focusKey.get(p.stage)===el('focus').value) &&
+        (el('evidence').value==='Context' ? ['Survey','Perspective','Infrastructure'].includes(p.evidence) :
+            !el('evidence').value || p.evidence===el('evidence').value) &&
+        ['task','system'].every(k=>!el(k).value || p[k]===el(k).value) &&
         Object.entries(flags).every(([id,key])=>!el(id).checked || p[key]) &&
         (!el('code').checked || p.assets.code) &&
         (!el('action').checked || ['Action filtering','Controller takeover'].includes(p.stage)) &&
@@ -151,6 +159,7 @@ function showDetail(p) {
         ${p.versionCheck?`<p class="condition"><strong>Preprint ${p.revision.version} · checked ${p.versionCheck.checked}</strong><br>${esc(p.versionCheck.note)} ${p.versionCheck.forum?link(p.versionCheck.forum,'OpenReview'):''}</p>`:''}
         ${d ? `<section><h3>${esc(d.question)}</h3>${[['Problem',d.problem],['Method',d.method],['Findings',d.results],['Limits',d.limits]].map(([key,value])=>`<p><strong>${key}.</strong> ${esc(value)}</p>`).join('')}</section>` : ''}
         ${p.conditions ? `<p class="condition"><strong>${p.evidence} guarantee.</strong> ${esc(p.conditions)}</p>` : ''}
+        ${p.audit ? `<p><strong>Question for the hardware trial</strong><br>${esc(p.audit[0])}<br><span lang="zh-CN">${esc(p.audit[1])}</span></p>` : ''}
         <section><h3>Evidence record</h3>
         <p>${link(p.assets['full text']||p.paper,'Source')} · ${esc(p.locator)}</p>
         <p>${esc(p.categories.map(i=>cat(i).name).join(' / '))}</p>
@@ -195,6 +204,7 @@ function syncPicks() {
         b.textContent=on?'✓ Selected':b.disabled?'3 selected':'+ Compare';
     });
     if (el('pair')) el('pair').hidden=!!n;
+    document.querySelectorAll('#essay [data-pair]').forEach(b=>b.disabled=!!n);
 }
 function comparison(ids) {
     const list=ids.map(id=>byId.get(id));
@@ -242,6 +252,10 @@ function remember() {
 function save(section, paper='', push=false, compare=false) {
     if (push) remember();
     const params=filterParams();
+    if (section==='research') {
+        params.set('topic',topic);
+        if (language) params.set('lang','zh');
+    }
     if (el('kind').value) params.set('kind',el('kind').value);
     if (limit>8) params.set('limit',limit);
     if (picks.length) params.set(compare?'compare':'pick',picks.join(','));
@@ -254,6 +268,11 @@ function restore(initial=false, keepSelection=false) {
     const [section,query]=parts();
     const params=new URLSearchParams(query);
     const p=byId.get(params.get('paper'));
+    if (section==='research') {
+        const key=params.get('topic') || synthesis.cases[0].key;
+        const lang=Number(params.get('lang')==='zh');
+        if (topic!==key || language!==lang) showResearch(key,lang);
+    }
     const wasOpen=el('modal').open;
     if (wasOpen) el('modal').close();
     const comparing=params.has('compare');
@@ -346,6 +365,15 @@ el('modal').oncancel=e=>{e.preventDefault();closeDialog()};
 el('close').onclick=closeDialog;
 el('zh').onclick=()=>{
     openDialog(el('intro').innerHTML);
+    el('open-research').onclick=()=>{
+        el('modal').close();
+        remember();
+        showResearch(topic,1);
+        save('research','',true);
+        el('language').focus({preventScroll:true});
+        el('research').scrollIntoView();
+        remember();
+    };
     el('zh-paths').innerHTML=paths.map(d=>`<p><a class="textlink" data-path href="#papers?${esc(d.filters)}">${esc(d.zh)} ↘</a></p>`).join('');
 };
 
@@ -400,7 +428,7 @@ document.addEventListener('click',event=>{
     if (a && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
         const section=a.hash.slice(1).split('?')[0];
-        if (a.hasAttribute('data-area') || a.hasAttribute('data-path')) {
+        if (a.hasAttribute('data-area') || a.hasAttribute('data-path') || a.hasAttribute('data-cell')) {
             startSearch(a.hash);
             if (a.hasAttribute('data-area') && el('area').offsetWidth) el('area').focus({preventScroll:true});
         } else {
@@ -415,4 +443,3 @@ history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>restore());
 window.addEventListener('pagehide',remember);
 showMap('');
-restore(true);

@@ -2,13 +2,33 @@
 
 **From Foundation Models to Safe Physical Interaction**
 
-Local preview v0.2 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
+Local preview v0.3 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
 
 Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
 [Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
 
 Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.
+
+## From a safety claim to a physical test
+
+[Read the synthesis](guide/synthesis.md) · [中文研究导读](guide/synthesis-zh.md)
+
+A robot can choose the right object, follow a feasible path and still release its load too early. At each step, ask what one component supplies and what the next component needs. The three readings below pair a missing measurement with a way to test it.
+
+**Can the robot still stop when the alarm sounds?**
+
+A detector can rank failures correctly and still raise its alarm too late. Compare the alarm time with the last instant at which the same fallback can prevent contact.
+
+**Does a positive barrier imply physical clearance?**
+
+An error bound on a tracked object and a missing obstacle pose different problems. A positive barrier computed on mapped geometry alone cannot settle whether an unseen obstacle was cleared.
+
+**Did the policy improve or just encounter fewer hazards?**
+
+Avoiding a hazard can be useful. To isolate the response once exposed, measure both how often each rule fires and what happens at comparable triggers.
+
+Of the 18 papers indexed with conditional guarantees, 11 also report hardware trials. The guide pairs each of these trials with a question about an assumption behind the claim.
 
 ## Start with a research question
 
@@ -80,6 +100,6 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 ## Citation
 
-Yue Duan (2026). Awesome Safe Embodied AI. Version 0.2, local research index. Snapshot 2026-12-18.
+Yue Duan (2026). Awesome Safe Embodied AI. Version 0.3, local research index. Snapshot 2026-12-18.
 
 Cite the version you consulted. The published bibliography has 69 verified records. Its dates and bylines may differ from the 100 arXiv entries. This preview grants no project license.

@@ -9,6 +9,11 @@ import sys
 import unicodedata
 from urllib.parse import urlsplit, unquote
 
+if __package__:
+    from .synthesis import guide, matrix, validate_synthesis
+else:
+    from synthesis import guide, matrix, validate_synthesis
+
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = "Awesome Safe Embodied AI"
 SUB = "From Foundation Models to Safe Physical Interaction"
@@ -119,6 +124,7 @@ def validate(data):
         require(p['license'] is None or ('code' in p['assets'] and p['license'] in ('MIT','Apache-2.0','BSD-3-Clause','GPL-3.0')), i)
         if p['reading'] is not None:
             require(strings(p['reading'][key] for key in ('question','problem','method','results','limits')), i)
+    validate_synthesis(data)
     for path in data['paths']:
         require(strings(path[k] for k in ('question','filters','hint','label','zh')), 'Reading path')
         require(2 <= len(path['examples']) <= 3 and set(path['examples']) <= set(ids), 'Reading pair')
@@ -177,11 +183,11 @@ def website(data, counts, citation):
                      f'{escape(c["name"])}<span class="track"><i style="width:{width:.2f}%"></i></span>'
                      f'<b>{counts[i]}</b></a>')
     stats = [(len(papers),'papers'), (len(cats),'areas'), (len(data['resources']),'resources')]
-    payload = dict(data, papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
+    payload = dict(data, matrix=matrix(data), papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css'), SCRIPT=read('app.js'), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css'), SCRIPT=read('app.js') + '\n' + read('synthesis.js'), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -256,6 +262,8 @@ def outputs(data):
     citation=f'{data["owner"]} ({data["reviewed"][:4]}). {TITLE}. Version {data["version"]}, local research index. Snapshot {data["reviewed"]}.'
     yield 'docs/index.html', website(data,counts,citation)
     yield 'docs/.nojekyll',''
+    yield 'guide/synthesis.md', guide(data, 0)
+    yield 'guide/synthesis-zh.md', guide(data, 1)
     yield 'guide/map.svg', taxonomy(cats,counts)
     yield 'guide/papers.bib','\n\n'.join(map(bib,papers))
     published=[p for p in papers if p['publication']]
@@ -268,7 +276,16 @@ def outputs(data):
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
               '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
               'Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
-              '## Start with a research question']
+              '## From a safety claim to a physical test',
+              '[Read the synthesis](guide/synthesis.md) · [中文研究导读](guide/synthesis-zh.md)',
+              data['synthesis']['intro'][0]]
+    for case in data['synthesis']['cases']:
+        readme.append('**' + case['title'][0] + '**\n\n' + case['gap'][0])
+    n = sum(bool(p['conditions']) for p in papers)
+    m = sum('audit' in p for p in papers)
+    readme.extend([f'Of the {n} papers indexed with conditional guarantees, {m} also report hardware trials. '
+                   'The guide pairs each of these trials with a question about an assumption behind the claim.',
+                   '## Start with a research question'])
     by_id = {p['id']:p for p in papers}
     paths = ['| Focus | Read together | What to check |','| --- | --- | --- |']
     chinese = []
@@ -339,6 +356,7 @@ def outputs(data):
                 items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
     yield 'guide/resources.md','\n\n'.join(items)
     intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')
     intro=intro.replace('<div id="zh-paths"></div>','\n'.join(chinese)+'\n\n[发表状态核验](versions.md)\n\n')
     yield 'guide/zh.md', '[返回首页](../README.md) · [精选解读](featured.md) · [资源](resources.md)\n\n'+re.sub('<[^>]+>','',intro.replace('<h2 id="modal-title">','# ').replace('<h3>','## ').replace('</h3>','\n\n').replace('</h2>','\n\n').replace('</p>','\n\n'))
 

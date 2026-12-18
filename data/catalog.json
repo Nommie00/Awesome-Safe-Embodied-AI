@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "owner": "Yue Duan",
   "handle": "Nommie00",
   "reviewed": "2026-12-18",
@@ -766,7 +766,11 @@
       "methods": [
         "Uncertainty"
       ],
-      "stage": "Perception before planning"
+      "stage": "Perception before planning",
+      "audit": [
+        "How often do new rooms fall outside the calibrated perception envelope, especially after furniture moves?",
+        "新房间有多大比例超出校准的感知范围，移动家具后又如何？"
+      ]
     },
     {
       "id": "1705.10528",
@@ -1275,7 +1279,11 @@
         "Uncertainty",
         "Human interaction"
       ],
-      "stage": "Rules and task planning"
+      "stage": "Rules and task planning",
+      "audit": [
+        "If a human gives an incorrect clarification, how do plan selection and physical completion change separately?",
+        "人给出错误澄清时，计划选择正确率和实际完成率分别如何变化？"
+      ]
     },
     {
       "id": "2309.09919",
@@ -1714,7 +1722,11 @@
         "Barrier functions",
         "Uncertainty"
       ],
-      "stage": "Action filtering"
+      "stage": "Action filtering",
+      "audit": [
+        "Does an independent pose measurement stay inside the assumed error bound throughout each run?",
+        "每次运行中，独立测得的位姿是否始终落在假设的误差界内？"
+      ]
     },
     {
       "id": "2105.10241",
@@ -2157,7 +2169,11 @@
         "Certificates"
       ],
       "stage": "Action filtering",
-      "limit": "Pairwise conditions must be satisfied together. A robot with weaker brakes than modeled can exhaust the assumed margin."
+      "limit": "Pairwise conditions must be satisfied together. A robot with weaker brakes than modeled can exhaust the assumed margin.",
+      "audit": [
+        "When several pairs approach at once, can every robot satisfy all pairwise constraints within its measured acceleration limits?",
+        "多对机器人同时接近时，每台机器人能否在实测加速度限制下同时满足所有成对约束？"
+      ]
     },
     {
       "id": "2308.09656",
@@ -2296,7 +2312,11 @@
         "Barrier functions",
         "Contact control"
       ],
-      "stage": "Action filtering"
+      "stage": "Action filtering",
+      "audit": [
+        "At the same tip displacement, does a change of material push the measured contact force above the modeled limit?",
+        "末端位移相同时，换用另一种材料是否会使实测接触力超过模型上限？"
+      ]
     },
     {
       "id": "2506.15847",
@@ -2583,7 +2603,11 @@
       "versionCheck": {
         "checked": "2026-12-18",
         "note": "The December manuscript gives length and figure counts in the comments. No venue or acceptance statement confirmed."
-      }
+      },
+      "audit": [
+        "Do abrupt changes in the teleoperated arm’s speed preserve both solver feasibility and the tracking bound?",
+        "遥操作机械臂突然变速时，求解器能否保持可行，跟踪误差是否仍在界内？"
+      ]
     },
     {
       "id": "2109.06325",
@@ -3142,7 +3166,11 @@
       "methods": [
         "Barrier functions"
       ],
-      "stage": "Feedback control"
+      "stage": "Feedback control",
+      "audit": [
+        "Near a change in graph neighbors, do independent state logs satisfy the barrier inequalities between control updates?",
+        "邻接关系切换前后，独立记录的状态在两次控制更新之间是否仍满足屏障不等式？"
+      ]
     },
     {
       "id": "2104.02808",
@@ -4139,7 +4167,11 @@
       "methods": [
         "Motion planning"
       ],
-      "stage": "Motion planning"
+      "stage": "Motion planning",
+      "audit": [
+        "After accounting for localization and tracking errors, does the physical drone stay inside the planned corridor?",
+        "计入定位和跟踪误差后，无人机实体是否仍在规划走廊内？"
+      ]
     },
     {
       "id": "2512.17553",
@@ -5056,7 +5088,11 @@
         "Reachability",
         "Motion planning"
       ],
-      "stage": "Motion planning"
+      "stage": "Motion planning",
+      "audit": [
+        "When replanning misses a deadline, does the measured swept volume during braking fit inside the checked reachable set?",
+        "重规划超时时，实测制动扫掠体是否仍包含在已检查的可达集内？"
+      ]
     },
     {
       "id": "2302.12931",
@@ -5116,7 +5152,11 @@
         "Motion planning"
       ],
       "stage": "Motion planning",
-      "limit": "A collision bound from the static scene model does not account for obstacles that appear after reconstruction."
+      "limit": "A collision bound from the static scene model does not account for obstacles that appear after reconstruction.",
+      "audit": [
+        "How does predicted collision probability compare with observed contact frequency for held-out poses in independently measured geometry?",
+        "对留出的位姿，预测碰撞概率与独立测量几何下的接触频率相差多少？"
+      ]
     },
     {
       "id": "2610.30839",
@@ -5696,7 +5736,11 @@
         "Reachability",
         "Motion planning"
       ],
-      "stage": "Motion planning"
+      "stage": "Motion planning",
+      "audit": [
+        "Do measured joint torques and payload motion remain consistent with the assumed bounds and rigid attachment during braking?",
+        "制动时，实测关节力矩是否在假设范围内，负载是否仍与末端刚性连接？"
+      ]
     }
   ],
   "resources": [
@@ -6170,5 +6214,266 @@
       "hint": "Compare cost per episode with violations per triggered obligation. Check how often the policy faced each hazard.",
       "zh": "VLA｜任务成功是否仍有违规？比较每回合累计代价与每次规则触发后的违规率，同时检查任务覆盖率。"
     }
-  ]
+  ],
+  "synthesis": {
+    "groups": [
+      {
+        "key": "intent",
+        "name": [
+          "Task choice",
+          "任务选择"
+        ],
+        "stages": [
+          "Rules and task planning"
+        ]
+      },
+      {
+        "key": "training",
+        "name": [
+          "Policy training",
+          "策略训练"
+        ],
+        "stages": [
+          "Policy training"
+        ]
+      },
+      {
+        "key": "state",
+        "name": [
+          "State and safe sets",
+          "状态与安全集"
+        ],
+        "stages": [
+          "Perception before planning",
+          "Certificate or set construction"
+        ]
+      },
+      {
+        "key": "motion",
+        "name": [
+          "Motion planning",
+          "运动规划"
+        ],
+        "stages": [
+          "Motion planning"
+        ]
+      },
+      {
+        "key": "control",
+        "name": [
+          "Control and takeover",
+          "控制与接管"
+        ],
+        "stages": [
+          "Action filtering",
+          "Controller takeover",
+          "Feedback control"
+        ]
+      },
+      {
+        "key": "response",
+        "name": [
+          "Detection and response",
+          "检测与响应"
+        ],
+        "stages": [
+          "Failure detection",
+          "Contact response",
+          "Failure explanation and replanning"
+        ]
+      },
+      {
+        "key": "study",
+        "name": [
+          "Evaluation and resources",
+          "评测与研究资源"
+        ],
+        "stages": [
+          "Evaluation",
+          "Research toolkit",
+          "Review or perspective"
+        ]
+      }
+    ],
+    "intro": [
+      "A robot can choose the right object, follow a feasible path and still release its load too early. At each step, ask what one component supplies and what the next component needs. The three readings below pair a missing measurement with a way to test it.",
+      "机器人可以选对物体、沿可行路径运动，却在交接时过早松手。读论文时，先问上一个环节提供了什么，再问下一个环节还需要什么。下面三组论文各引出一个需要补测的量。"
+    ],
+    "scope": [
+      "These papers are ordered by first arXiv posting. The comparisons suggest tests, without implying direct influence or ranking performance. Open questions here reflect the selected papers. Establishing novelty requires a broader search.",
+      "按 arXiv 首发时间排列，不推断直接继承关系或性能排名。实验均为待验证的设想。问题来自这组论文，判断研究新颖性仍需扩大检索范围。"
+    ],
+    "cases": [
+      {
+        "key": "time",
+        "label": [
+          "Warning time",
+          "预警时间"
+        ],
+        "title": [
+          "Can the robot still stop when the alarm sounds?",
+          "警报响起时，机器人还来得及停下吗？"
+        ],
+        "steps": [
+          [
+            "2002.01591",
+            "ARMTD reserves a braking motion in each candidate trajectory. The planner can finish a previously checked stop if replanning fails.",
+            "ARMTD 为候选轨迹预留制动段。若新规划未通过检查，机械臂仍可执行上一条轨迹中已检查的停车动作。"
+          ],
+          [
+            "2010.15920",
+            "Recovery RL learns when to switch policies. The risk estimate decides when recovery starts, while a separate controller determines the motion.",
+            "Recovery RL 用风险估计决定何时切换策略，再由恢复策略决定具体动作。"
+          ],
+          [
+            "2506.09937",
+            "SAFE reads VLA features to raise a failure alarm. Its detection results leave the time required for a particular robot to stop unresolved.",
+            "SAFE 从 VLA 内部特征中识别失败。检测结果仍需与具体机器人的制动耗时对照。"
+          ]
+        ],
+        "gap": [
+          "A detector can rank failures correctly and still raise its alarm too late. Compare the alarm time with the last instant at which the same fallback can prevent contact.",
+          "检测器即使能准确区分失败轨迹，也可能报警过晚。关键是同一制动策略最迟何时启动才能避免接触。"
+        ],
+        "test": [
+          "In simulation, replay each baseline collision from saved states. Sweep the trigger time for one fixed brake including command latency. Compare two detectors at matched false alarms per safe episode. Log missed alarms and trials where even the earliest brake fails separately.",
+          "在仿真中保存原本会碰撞的轨迹状态，逐时刻回放同一制动策略，计入指令延迟。在安全回合误报率相同的条件下比较两个检测器。分别记录漏报和最早制动也无法避碰的回合。"
+        ],
+        "metric": [
+          "Report the fraction of all baseline collisions prevented and the distribution of latest safe trigger time minus alarm time. Check the actual replay at the alarm, since earlier braking need not always help. If earlier warnings fail to prevent more collisions, timing alone cannot explain recovery.",
+          "报告原碰撞回合中成功避碰的比例，以及最迟可行触发时刻减报警时刻的分布。提前制动未必总有利，需在实际报警时刻回放验证。若预警提前却未增加避碰次数，仅靠时机无法解释恢复效果。"
+        ],
+        "example": [
+          "Illustration only · Last feasible trigger at 1.80 s, alarm at 1.94 s. The margin is −140 ms even though the alarm preceded contact.",
+          "假设示例 · 最迟可行触发时刻为 1.80 秒，报警时刻为 1.94 秒。即使报警早于接触，时间余量仍为 −140 毫秒。"
+        ]
+      },
+      {
+        "key": "geometry",
+        "label": [
+          "Map coverage",
+          "地图覆盖"
+        ],
+        "title": [
+          "Does a positive barrier imply physical clearance?",
+          "屏障函数值为正，实物之间就有间隙吗？"
+        ],
+        "steps": [
+          [
+            "2104.14030",
+            "MR-CBF tightens allowable controls using bounds on state estimation error. The bounds must cover the true state.",
+            "MR-CBF 根据状态估计误差界收紧可用控制集合。误差界必须覆盖真实状态。"
+          ],
+          [
+            "2403.08185",
+            "PwC calibrates a perception envelope across environments. Its statistical claim depends on how new scenes relate to calibration scenes.",
+            "PwC 在多个环境中校准感知范围。统计保证依赖新场景与校准场景的分布关系。"
+          ],
+          [
+            "2409.09868",
+            "SAFER-Splat filters commands using nearby reconstructed ellipsoids. A surface absent from the map may never enter the constraint.",
+            "SAFER-Splat 利用邻近的重建椭球过滤动作。未被重建的表面可能根本没有进入约束。"
+          ]
+        ],
+        "gap": [
+          "An error bound on a tracked object and a missing obstacle pose different problems. A positive barrier computed on mapped geometry alone cannot settle whether an unseen obstacle was cleared.",
+          "已跟踪物体的位置有误和整件障碍物漏检是两种问题。仅凭已建图部分的屏障函数值，无法判断机器人是否避开了漏检物体。"
+        ],
+        "test": [
+          "In a simulator, hold routes, dynamics and filter fixed. Pair an intact map with a shifted surface and a removed surface in the same scene. Use independent ground-truth geometry to measure signed clearance along the executed trajectory.",
+          "在仿真中固定路线、动力学和过滤器。对同一场景分别保留完整地图、平移一个表面、移除该表面。用独立的真值几何计算执行轨迹上的有符号间距。"
+        ],
+        "metric": [
+          "Count runs with a positive logged barrier and negative true clearance at the same instant. Divide by runs with complete logs in each condition. Report missing logs and completion separately. Similar rates under deletion and displacement would weaken the case for a distinct omission effect.",
+          "按条件统计同一时刻屏障值为正而真实间距为负的回合数，除以该条件日志完整的回合数。另报日志缺失率和任务完成率。若删除与平移的结果相近，漏检具有独立影响的假设就会减弱。"
+        ],
+        "example": [
+          "Illustration only · Moving a modeled wall by 5 cm changes a distance. Omitting the wall can remove the very term that would constrain the robot.",
+          "假设示例 · 墙面偏移 5 厘米会改变测得的距离。整面墙漏检时，相关约束项可能直接消失。"
+        ]
+      },
+      {
+        "key": "exposure",
+        "label": [
+          "Hazard exposure",
+          "风险暴露"
+        ],
+        "title": [
+          "Did the policy improve or just encounter fewer hazards?",
+          "违规变少，是应对更好还是触发更少？"
+        ],
+        "steps": [
+          [
+            "2307.01928",
+            "KnowNo asks for help when several choices remain plausible. A resolved choice can still lead to an unsafe motion.",
+            "KnowNo 在多个选择都合理时请求澄清。即使选对目标，后续动作仍可能违规。"
+          ],
+          [
+            "2503.03480",
+            "SafeVLA evaluates task success alongside cumulative safety cost. Episode totals combine how often hazards arise with what the policy does next.",
+            "SafeVLA 同时评估任务成功率和累计安全代价。回合总量同时受危险出现频次和后续动作影响。"
+          ],
+          [
+            "2605.12386",
+            "SafeManip checks temporal obligations when their triggering conditions occur. A rule that never fires gives no observations of compliance after a trigger.",
+            "SafeManip 在条件触发后检查时序义务。某条规则从未触发时，就没有数据判断触发后的遵守情况。"
+          ]
+        ],
+        "gap": [
+          "Avoiding a hazard can be useful. To isolate the response once exposed, measure both how often each rule fires and what happens at comparable triggers.",
+          "主动避开风险本身有价值。若要单独判断暴露后的响应，就需同时测量规则触发频次，以及相似触发条件下的后续行为。"
+        ],
+        "test": [
+          "Pair simulated tasks across policies. To isolate response, replay both policies from identical states just after the same rule fires with the same response window. Count refusals separately and report by rule and scene.",
+          "用相同的仿真任务配对测试两种策略。为单独检查触发后的响应，在同一规则刚触发时保存状态，从相同状态分别运行两种策略，固定响应时长。单列拒绝执行的次数，按规则和场景报告结果。"
+        ],
+        "metric": [
+          "Report completion, triggers per episode and violations per trigger. Leave a zero denominator undefined. If a reduction in episode violations disappears under matched exposure, the data do not support a better post-trigger response.",
+          "同时报告完成率、每回合触发次数和每次触发的违规率。分母为零时标为未定义。若配平暴露后违规优势消失，数据就不支持触发后响应更好的解释。"
+        ],
+        "example": [
+          "Illustration only · Across equal episode counts, A violates 2 of 10 obligations and B violates 3 of 30. A has fewer violations overall but a higher conditional rate (20% vs 10%).",
+          "假设示例 · 回合数相同，A 触发 10 次、违规 2 次，B 触发 30 次、违规 3 次。A 的违规总数更少，触发后违规率却更高（20% 对 10%）。"
+        ]
+      }
+    ],
+    "rule": [
+      "Rows group primary interventions. Columns separate observed behavior, analysis, formal guarantees, statistical guarantees and context (reviews, perspectives and tools). Each paper counts once by its main evidence here. Hardware overlaps these columns. Zeros apply only to this selected sample.",
+      "按主要干预环节分行，按本库记录的主要证据分为实证、分析、形式保证、统计保证和背景资料（综述、观点与工具），每篇仅计一次。真机列与证据列重叠。零只表示本样本没有相应条目。"
+    ],
+    "columns": [
+      [
+        "Empirical",
+        "实证"
+      ],
+      [
+        "Analysis",
+        "分析"
+      ],
+      [
+        "Formal",
+        "形式"
+      ],
+      [
+        "Statistical",
+        "统计"
+      ],
+      [
+        "Context",
+        "背景"
+      ],
+      [
+        "Hardware",
+        "真机"
+      ],
+      [
+        "Total",
+        "合计"
+      ]
+    ],
+    "auditNote": [
+      "A hardware trial can show that a controller ran. To assess a guarantee, check whether the trial measured its premises. These questions are editorial prompts. The source locators point to the underlying claims and experiments.",
+      "真机运行可以展示控制器的表现。判断保证能否用于该场景，还要检查实验是否测量了相关前提。以下问题由编者提出，原文定位指向相应论证和实验。"
+    ]
+  }
 }

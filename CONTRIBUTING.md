@@ -33,6 +33,14 @@ Edit [data/catalog.json](data/catalog.json). Generated Markdown and the standalo
 - In `paths`, specify a filter query and two or three distinct example IDs that actually match it. The website and both reading guides use these examples. Check the example pair in the browser after changing tags.
 - For a version check, pin the full text and record `revision.version`, `revision.date`, `versionCheck.checked`, a source-specific note and any OpenReview forum. Keep the date of the first arXiv submission and use the reviewed byline. A submission, public article or rejection record cannot supply an accepted venue.
 
+## Research synthesis
+
+Edit the bilingual material under `synthesis` in the catalog. Keep the eight subject areas independent of intervention groups. Each stage maps to exactly one group. The evidence matrix counts each paper once, with hardware as an overlapping flag. A zero describes this collection only.
+
+For each case, select three distinct papers with reading notes in first-posting order. Check each statement against its locator. Explain what the studies leave unresolved, propose a comparison with controls and denominators, and state an outcome that would weaken the interpretation. Label any invented numerical example explicitly. Do not infer influence, priority or a field-wide research gap from chronology.
+
+Add an English and Chinese `audit` question to every record with both a conditional guarantee and hardware evidence. Ask how to test a premise without implying the original paper did or did not measure it. Run [synthesis checks](tests/synthesis.js) in a fresh preview after the existing browser suites.
+
 ## Checks
 
 ```sh
