@@ -21,6 +21,10 @@ nav{gap:30px;font-size:15px;font-weight:500}
 .zh:hover,.outline:hover{border-color:var(--teal);background:var(--mist);text-decoration:none}
 .hero{display:grid;grid-template-columns:1.02fr 1fr;align-items:center;padding:63px 0 62px}
 .eyebrow,.label,.meta,.tag{font:600 13px/1.5 var(--mono);text-transform:uppercase;letter-spacing:1.35px;color:var(--teal)}
+.byline{font-size:15px;color:var(--muted);margin-top:14px}
+.byline a,.reading-guides a{color:var(--teal);font-weight:600}
+.reading-guides{border-top:1px solid var(--line);padding:25px 0;display:flex;flex-wrap:wrap;gap:10px 30px;font-size:15px}
+.hero .subtitle{max-width:43ch}
 .eyebrow{display:flex;align-items:center;gap:11px}
 .eyebrow i{width:26px;height:2px;background:currentColor}
 h1,h2,h3,p{margin:0}

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot safety guarantees on hardware | Awesome Safe Embodied AI</title>
+<link rel="canonical" href="https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-evidence/">
+<meta name="description" content="What must hold for a safety guarantee to apply on a real robot? Inspect three examples spanning perception, navigation and motion planning.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Awesome Safe Embodied AI">
+<meta property="og:url" content="https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-evidence/">
+<meta property="og:title" content="Robot safety guarantees on hardware | Awesome Safe Embodied AI">
+<meta property="og:description" content="What must hold for a safety guarantee to apply on a real robot? Inspect three examples spanning perception, navigation and motion planning.">
+<meta property="og:image" content="https://nommie00.github.io/Awesome-Safe-Embodied-AI/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robot safety guarantees on hardware | Awesome Safe Embodied AI">
+<meta name="twitter:description" content="What must hold for a safety guarantee to apply on a real robot? Inspect three examples spanning perception, navigation and motion planning.">
+<meta name="twitter:image" content="https://nommie00.github.io/Awesome-Safe-Embodied-AI/social-preview.png">
+<meta property="og:image:alt" content="Awesome Safe Embodied AI by Yue Duan. A robot arm reaches for an object inside a safety boundary.">
+<meta name="twitter:image:alt" content="Awesome Safe Embodied AI by Yue Duan. A robot arm reaches for an object inside a safety boundary.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-evidence/", "name": "Robot safety guarantees on hardware | Awesome Safe Embodied AI", "description": "What must hold for a safety guarantee to apply on a real robot? Inspect three examples spanning perception, navigation and motion planning.", "inLanguage": "en", "author": {"@type": "Person", "name": "Yue Duan", "url": "https://github.com/Nommie00"}, "image": "https://nommie00.github.io/Awesome-Safe-Embodied-AI/social-preview.png", "headline": "Robot safety guarantees on hardware | Awesome Safe Embodied AI", "isPartOf": {"@type": "WebSite", "name": "Awesome Safe Embodied AI", "url": "https://nommie00.github.io/Awesome-Safe-Embodied-AI/"}}</script>
+<style>
+body{max-width:760px;padding:32px 6% 60px;margin:auto;color:#203b54;font:17px/1.65 'Segoe UI',Arial,sans-serif}
+a{color:#006f67;text-underline-offset:4px}header,footer{font-size:15px;color:#526a7b}
+h1,h2{font:500 clamp(36px,5vw,56px)/1.12 Georgia,serif;color:#102c49;letter-spacing:-.025em}
+h2{font-size:29px;margin:36px 0 12px}h2 a{color:#102c49}p{margin:10px 0}
+header{border-bottom:1px solid #d8e4e8;padding-bottom:20px}header a{font-weight:600}
+aside{margin:28px 0;background:#f4f9f9;padding:20px;border-left:3px solid #00786e}
+footer{margin-top:35px;padding-top:20px;border-top:1px solid #d8e4e8}
+nav a{display:inline-block;padding:12px 18px;background:#102c49;color:white;text-decoration:none;margin:22px 10px 0 0;border-radius:6px}
+</style></head><body>
+<header><a href="../">Awesome Safe Embodied AI</a> &nbsp; / &nbsp; Yue Duan · HUST</header>
+<main><h1>Robot safety guarantees on hardware</h1><p>What must hold for a safety guarantee to apply on a real robot? Inspect three examples spanning perception, navigation and motion planning.</p><h2><a href="https://arxiv.org/abs/2104.14030">MR-CBF</a></h2><p>Forward invariance requires a certified initial state, valid estimation error and Lipschitz bounds, modeled dynamics and feasible robust barrier enforcement.</p><p><strong>Hardware check</strong> · Does an independent pose measurement stay inside the assumed error bound throughout each run?</p><small>Theorem 3 and Section IV, Figures 3–4</small><h2><a href="https://arxiv.org/abs/2403.08185">PwC</a></h2><p>Statistical obstacle avoidance assumes exchangeable environments, the calibrated perception envelope and a planner safe for that envelope. The study treats static scenes.</p><p><strong>Hardware check</strong> · How often do new rooms fall outside the calibrated perception envelope, especially after furniture moves?</p><small>Propositions 1–2, Section IX and Figure 7 (v1)</small><h2><a href="https://arxiv.org/abs/2002.01591">ARMTD</a></h2><p>The arm starts collision-free. Reachable sets must enclose the arm and its braking motion, and obstacle geometry must be valid for the planning horizon. Infeasibility triggers the previous safe stop.</p><p><strong>Hardware check</strong> · When replanning misses a deadline, does the measured swept volume during braking fit inside the checked reachable set?</p><small>Theorem 11, hardware subsection and Appendix B</small><aside>Hardware trials and a mathematical guarantee can refer to different operating conditions. Check the original paper before transferring its claims.</aside>
+<nav><a href="../#research?topic=matrix">Explore the evidence matrix →</a><a href="../#research?topic=matrix&amp;lang=zh">中文交互版</a></nav></main>
+<footer><a href="../vla-safety/">VLA safety metrics</a> · <a href="../robot-safety-benchmarks/">Robot safety benchmarks</a><p>Curated by <a href="https://github.com/Nommie00">Yue Duan</a> · <a href="../#citation">Cite this index</a></p></footer>
+</body></html>

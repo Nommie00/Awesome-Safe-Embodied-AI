@@ -1,16 +1,26 @@
 # Awesome Safe Embodied AI
 
-**From Foundation Models to Safe Physical Interaction**
+**[Explore the website](https://nommie00.github.io/Awesome-Safe-Embodied-AI/)** · [中文导读](guide/zh.md) · [Daily papers](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily) · [Cite this project](#citation) · [Watch demo](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/releases/download/v1.0/evidence-demo.webm) · [Release](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/releases/latest)
 
-**[Explore the website](https://nommie00.github.io/Awesome-Safe-Embodied-AI/)** · [Benchmarks](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#benchmarks) · [Research planner](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)
+Which robot safety claims have been tested on hardware? Explore **100 unique papers** across **8 areas** and **12 benchmarks**. Compare the assumptions behind each claim with the experiments the authors report.
 
-v0.11 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
+[![Safety evidence matrix showing evidence types, hardware experiments and conditional guarantees](docs/evidence-matrix.png)](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix)
 
-Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
+**Try it** · [Trace a guarantee to a robot experiment](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix&require=guarantee%2Creal) · [Compare SafeVLA and SafeManip](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#papers?compare=2503.03480,2605.12386) · [Check a research idea](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#novelty?idea=warning)
 
-[Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
+Curated by [Yue Duan](https://github.com/Nommie00) · HUST · v1.0 · Literature reviewed 2026-12-18
 
-Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.
+## Three ways to explore the evidence
+
+| Research question | Reading guide | Interactive example |
+| --- | --- | --- |
+| Do fewer violations mean a safer policy? | [VLA safety metrics](https://nommie00.github.io/Awesome-Safe-Embodied-AI/vla-safety/) | [Compare measurement units](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=exposure) |
+| Which benchmark measures harm? | [Robot safety benchmarks](https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-benchmarks/) | [Inspect RoboRisk](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#benchmarks?bench=roborisk) |
+| Do the assumptions hold on a real robot? | [Hardware evidence](https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-evidence/) | [Check the assumptions](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=trials) |
+
+[Offline HTML](docs/index.html) · [25 resources](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
+
+For offline use, download the HTML file and open it in your browser. Select **+ Compare** on two or three papers to inspect assumptions and experiments side by side. External sources require a connection.
 
 ## Daily arXiv discovery
 
@@ -162,7 +172,7 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.
 
-Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.11). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.11
+Duan, Yue (2026). Awesome Safe Embodied AI (Version 1.0). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v1.0
 
 [Citation metadata](CITATION.cff) · [Download BibTeX](https://nommie00.github.io/Awesome-Safe-Embodied-AI/citation.bib)
 
@@ -171,9 +181,9 @@ Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.11). GitHub. https://githu
   author = {Duan, Yue},
   title = {Awesome Safe Embodied {AI}},
   year = {2026},
-  version = {0.11},
+  version = {1.0},
   howpublished = {GitHub research index},
-  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.11}
+  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v1.0}
 }
 ```
 

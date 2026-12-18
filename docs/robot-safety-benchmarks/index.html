@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot safety benchmarks | Awesome Safe Embodied AI</title>
+<link rel="canonical" href="https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-benchmarks/">
+<meta name="description" content="Choosing between RoboTwin, RoboRisk and SafeVLA-Bench? Check what counts as a success, what counts as harm and how incomplete tasks affect each metric.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Awesome Safe Embodied AI">
+<meta property="og:url" content="https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-benchmarks/">
+<meta property="og:title" content="Robot safety benchmarks | Awesome Safe Embodied AI">
+<meta property="og:description" content="Choosing between RoboTwin, RoboRisk and SafeVLA-Bench? Check what counts as a success, what counts as harm and how incomplete tasks affect each metric.">
+<meta property="og:image" content="https://nommie00.github.io/Awesome-Safe-Embodied-AI/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robot safety benchmarks | Awesome Safe Embodied AI">
+<meta name="twitter:description" content="Choosing between RoboTwin, RoboRisk and SafeVLA-Bench? Check what counts as a success, what counts as harm and how incomplete tasks affect each metric.">
+<meta name="twitter:image" content="https://nommie00.github.io/Awesome-Safe-Embodied-AI/social-preview.png">
+<meta property="og:image:alt" content="Awesome Safe Embodied AI by Yue Duan. A robot arm reaches for an object inside a safety boundary.">
+<meta name="twitter:image:alt" content="Awesome Safe Embodied AI by Yue Duan. A robot arm reaches for an object inside a safety boundary.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "url": "https://nommie00.github.io/Awesome-Safe-Embodied-AI/robot-safety-benchmarks/", "name": "Robot safety benchmarks | Awesome Safe Embodied AI", "description": "Choosing between RoboTwin, RoboRisk and SafeVLA-Bench? Check what counts as a success, what counts as harm and how incomplete tasks affect each metric.", "inLanguage": "en", "author": {"@type": "Person", "name": "Yue Duan", "url": "https://github.com/Nommie00"}, "image": "https://nommie00.github.io/Awesome-Safe-Embodied-AI/social-preview.png", "headline": "Robot safety benchmarks | Awesome Safe Embodied AI", "isPartOf": {"@type": "WebSite", "name": "Awesome Safe Embodied AI", "url": "https://nommie00.github.io/Awesome-Safe-Embodied-AI/"}}</script>
+<style>
+body{max-width:760px;padding:32px 6% 60px;margin:auto;color:#203b54;font:17px/1.65 'Segoe UI',Arial,sans-serif}
+a{color:#006f67;text-underline-offset:4px}header,footer{font-size:15px;color:#526a7b}
+h1,h2{font:500 clamp(36px,5vw,56px)/1.12 Georgia,serif;color:#102c49;letter-spacing:-.025em}
+h2{font-size:29px;margin:36px 0 12px}h2 a{color:#102c49}p{margin:10px 0}
+header{border-bottom:1px solid #d8e4e8;padding-bottom:20px}header a{font-weight:600}
+aside{margin:28px 0;background:#f4f9f9;padding:20px;border-left:3px solid #00786e}
+footer{margin-top:35px;padding-top:20px;border-top:1px solid #d8e4e8}
+nav a{display:inline-block;padding:12px 18px;background:#102c49;color:white;text-decoration:none;margin:22px 10px 0 0;border-radius:6px}
+</style></head><body>
+<header><a href="../">Awesome Safe Embodied AI</a> &nbsp; / &nbsp; Yue Duan · HUST</header>
+<main><h1>Robot safety benchmarks</h1><p>Choosing between RoboTwin, RoboRisk and SafeVLA-Bench? Check what counts as a success, what counts as harm and how incomplete tasks affect each metric.</p><h2><a href="https://robotwin-platform.github.io/leaderboard">RoboTwin 2.0</a></h2><p>Compare clean and randomized success rates separately, then their mean. Higher is better.</p><p>Check training track, depth and goal-image inputs. Success under randomization measures robustness, not physical safety.</p><a href="../#benchmarks?bench=robotwin">Inspect the protocol →</a><h2><a href="https://zhuqinfeng1999.github.io/LEASH/#results">RoboRisk · LEASH</a></h2><p>Lower harm rate (HR) and higher safe success rate (SSR). A safe but unfinished run can count toward neither.</p><p>Compare each planner with its own baseline. Robot APIs used an adapted subset and are excluded here. Zero observed harm in 13 runs is limited evidence.</p><a href="../#benchmarks?bench=roborisk">Inspect the protocol →</a><h2><a href="https://safevla.org/leaderboard.html">SafeVLA-Bench</a></h2><p>Safety counts episodes meeting all applicable rules. SR measures task completion. SBU tracks successful but unsafe episodes.</p><p>Check which constraints actually apply. A safe episode may fail the task, and a completed task may violate a rule.</p><a href="../#benchmarks?bench=safevla">Inspect the protocol →</a>
+<nav><a href="../#benchmarks?bench=roborisk">Browse benchmark protocols →</a><a href="../#benchmarks?bench=roborisk&amp;lang=zh">中文交互版</a></nav></main>
+<footer><a href="../vla-safety/">VLA safety metrics</a> · <a href="../robot-safety-evidence/">Robot safety guarantees on hardware</a><p>Curated by <a href="https://github.com/Nommie00">Yue Duan</a> · <a href="../#citation">Cite this index</a></p></footer>
+</body></html>

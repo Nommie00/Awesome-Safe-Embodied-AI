@@ -102,6 +102,29 @@ class CatalogTest(unittest.TestCase):
         self.assertIn('id="citation"',page)
         self.assertIn('data-copy="index-bib"',page)
 
+    def test_discovery_pages(self):
+        files = dict(outputs(self.data))
+        base = 'https://nommie00.github.io/Awesome-Safe-Embodied-AI/'
+        urls = ElementTree.fromstring(files['docs/sitemap.xml']).findall('.//{*}loc')
+        self.assertEqual(len({u.text for u in urls}), 4)
+        for url in urls:
+            self.assertTrue(url.text.startswith(base))
+            name = url.text[len(base):]
+            page = files['docs/'+name+'index.html']
+            self.assertIn(f'<link rel="canonical" href="{url.text}">',page)
+            self.assertIn(f'property="og:image" content="{base}social-preview.png"',page)
+            self.assertIn('name="twitter:card" content="summary_large_image"',page)
+            schema = json.loads(page.split('type="application/ld+json">')[1].split('</script>')[0])
+            self.assertEqual(schema['url'],url.text)
+            self.assertEqual(schema['author']['name'],self.data['owner'])
+            if name:
+                self.assertIn(url.text,files['docs/index.html'])
+                self.assertIn(url.text,files['README.md'])
+                self.assertIn('&amp;lang=zh',page)
+        cover = (ROOT/'docs/social-preview.png').read_bytes()
+        self.assertLess(len(cover),1000000)
+        self.assertEqual(cover[16:24],(1280).to_bytes(4,'big')+(640).to_bytes(4,'big'))
+
     def test_standalone(self):
         page = dict(outputs(self.data))['docs/index.html']
         embedded = json.loads(page.split('type="application/json">')[1].split('</script>')[0])

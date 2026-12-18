@@ -10,11 +10,11 @@ import unicodedata
 from urllib.parse import urlsplit, unquote
 
 if __package__:
-    from . import discovery
+    from . import discovery, topics as topic_pages
     from .benchmarks import validate_benchmarks, directory as benchmark_directory, summary as board_summary
     from .synthesis import guide, matrix, validate_synthesis
 else:
-    import discovery
+    import discovery, topics as topic_pages
     from benchmarks import validate_benchmarks, directory as benchmark_directory, summary as board_summary
     from synthesis import guide, matrix, validate_synthesis
 
@@ -258,7 +258,8 @@ def website(data, counts, citation, index_bib, feed):
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css') + '\n' + read('gaps.css') + '\n' + read('novelty.css'),
+    fields = dict(SEO=topic_pages.metadata(data,SITE,TITLE+' | Robot Safety Papers and Benchmarks',topic_pages.DESCRIPTION),
+                  STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css') + '\n' + read('gaps.css') + '\n' + read('novelty.css'),
                   SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','evidence.js','gaps.js','novelty.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), INDEXBIB=escape(index_bib), REPO=REPO, SITE=SITE, RELEASE=data['released'], CHART=''.join(chart),
@@ -340,6 +341,7 @@ def outputs(data):
     latest=feed['days'][0]
     yield 'docs/index.html', website(data,counts,citation,index_bib,feed)
     yield 'docs/.nojekyll',''
+    yield from topic_pages.guides(data,SITE)
     yield 'guide/benchmarks.md', benchmark_directory(data)
     yield 'guide/benchmarks-zh.md', benchmark_directory(data, True)
     yield 'guide/synthesis.md', guide(data, 0)
@@ -350,13 +352,19 @@ def outputs(data):
     yield 'guide/published.bib','\n\n'.join(map(published_bib,published))
     heading = ('[Index](../README.md) · [Resources](resources.md) · [Review policy](../CONTRIBUTING.md) · [arXiv BibTeX](papers.bib) · [Published BibTeX](published.bib)\n\n'
                'Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.')
-    readme = [f'# {TITLE}', f'**{SUB}**',
-              f'**[Explore the website]({SITE})** · [Benchmarks]({SITE}#benchmarks) · [Research planner]({SITE}#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)',
-              f'v{data["version"]} · [{data["owner"]}](https://github.com/{data["handle"]}) · Literature reviewed {data["reviewed"]}',
-              f'Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["resources"])} resources**. '
-              'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
-              '[Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
-              'Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
+    readme = [f'# {TITLE}',
+              f'**[Explore the website]({SITE})** · [中文导读](guide/zh.md) · [Daily papers]({SITE}#daily) · [Cite this project](#citation) · [Watch demo]({REPO}/releases/download/v1.0/evidence-demo.webm) · [Release]({REPO}/releases/latest)',
+              f'Which robot safety claims have been tested on hardware? Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["benchmarks"])} benchmarks**. Compare the assumptions behind each claim with the experiments the authors report.',
+              f'[![Safety evidence matrix showing evidence types, hardware experiments and conditional guarantees](docs/evidence-matrix.png)]({SITE}#research?topic=matrix)',
+              f'**Try it** · [Trace a guarantee to a robot experiment]({SITE}#research?topic=matrix&require=guarantee%2Creal) · [Compare SafeVLA and SafeManip]({SITE}#papers?compare=2503.03480,2605.12386) · [Check a research idea]({SITE}#novelty?idea=warning)',
+              f'Curated by [Yue Duan](https://github.com/{data["handle"]}) · HUST · v{data["version"]} · Literature reviewed {data["reviewed"]}',
+              '## Three ways to explore the evidence',
+              f'| Research question | Reading guide | Interactive example |\n| --- | --- | --- |\n'
+              f'| Do fewer violations mean a safer policy? | [VLA safety metrics]({SITE}vla-safety/) | [Compare measurement units]({SITE}#research?topic=exposure) |\n'
+              f'| Which benchmark measures harm? | [Robot safety benchmarks]({SITE}robot-safety-benchmarks/) | [Inspect RoboRisk]({SITE}#benchmarks?bench=roborisk) |\n'
+              f'| Do the assumptions hold on a real robot? | [Hardware evidence]({SITE}robot-safety-evidence/) | [Check the assumptions]({SITE}#research?topic=trials) |',
+              f'[Offline HTML](docs/index.html) · [{len(data["resources"])} resources](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
+              'For offline use, download the HTML file and open it in your browser. Select **+ Compare** on two or three papers to inspect assumptions and experiments side by side. External sources require a connection.',
               '## Daily arXiv discovery',
               f'**[Search recent papers]({SITE}#daily)** · [每日论文]({SITE}#daily?lang=zh) · [How it works](guide/discovery.md)',
               f'Latest announcement **{latest["date"]}** · {latest["scanned"]:,} items · {latest["eligible"]:,} new or cross-listed first versions · **{len(latest["papers"])} matching papers**. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.',
