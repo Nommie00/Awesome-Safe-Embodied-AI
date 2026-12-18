@@ -4,7 +4,7 @@
 
 **[Explore the website](https://nommie00.github.io/Awesome-Safe-Embodied-AI/)** · [Benchmarks](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#benchmarks) · [Research planner](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)
 
-v0.8 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
+v0.9 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
 
 Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
@@ -39,6 +39,14 @@ Each row shows the first entry for one protocol. See the linked boards for ties 
 | [RoboDojo](https://robodojo-benchmark.com/LeaderBoard) | Real · mirror | OpenWAM-α | Score 37.60 | 2026-10-09 |
 
 [Update policy · 榜单更新说明](guide/updates.md) · [Sync workflow](.github/workflows/sync-leaderboards.yml). GitHub Actions checks the snapshots daily when enabled. The browser can also check for newer results.
+
+## Safety evidence matrix and cross-paper analysis
+
+[Open matrix](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix) · [安全证据矩阵](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix&lang=zh) · [SafeVLA × SafeManip](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#papers?compare=2503.03480,2605.12386) · [跨论文分析示例](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#papers?compare=2104.14030,2403.08185&lang=zh)
+
+Group the curated papers by intervention, primary area or task. Filter by system, hardware, guarantee or code availability. Each count links to its papers. Download the counts and source records as CSV.
+
+Select two or three papers with **+ Compare**. Check assumptions, trial settings and missing evidence, then export a Markdown report with source locations. Comparisons use catalog fields and authored notes. Daily arXiv results stay separate.
 
 ## Design your own research path
 
@@ -138,7 +146,7 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.
 
-Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.8). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.8
+Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.9). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.9
 
 [Citation metadata](CITATION.cff) · [Download BibTeX](https://nommie00.github.io/Awesome-Safe-Embodied-AI/citation.bib)
 
@@ -147,9 +155,9 @@ Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.8). GitHub. https://github
   author = {Duan, Yue},
   title = {Awesome Safe Embodied {AI}},
   year = {2026},
-  version = {0.8},
+  version = {0.9},
   howpublished = {GitHub research index},
-  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.8}
+  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.9}
 }
 ```
 

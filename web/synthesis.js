@@ -4,27 +4,6 @@ const tr = (en,zh) => language ? zh : en;
 const local = pair => esc(pair[language]);
 const audited = papers.filter(p=>p.audit).sort((a,b)=>a.posted.localeCompare(b.posted));
 
-function evidenceMatrix() {
-    const headings = synthesis.columns.map(c=>`<th scope="col">${local(c)}</th>`).join('');
-    const body = matrix.map(row=>{
-        const cells = row.cells.map((n,j)=>{
-            const col = synthesis.columns[j], params = new URLSearchParams();
-            if (row.key) params.set('focus',row.key);
-            if (col[0]==='Hardware') params.set('real','1');
-            else if (col[0]!=='Total') params.set('evidence',col[0]);
-            const label = local(row.name)+' · '+local(col);
-            const cell = n ? `<a data-cell href="#papers?${esc(params.toString())}" aria-label="${label} · ${n}">${n}</a>` : '0';
-            return `<td><small>${local(col)}</small>${cell}</td>`;
-        }).join('');
-        return `<tr><th scope="row">${local(row.name)}</th>${cells}</tr>`;
-    }).join('');
-    return `<p>${local(synthesis.rule)} ${tr('Select a count to inspect the papers.','点击数字查看对应论文。')}</p>
-        <table aria-label="${tr('Intervention by evidence','干预环节与证据')}"><thead><tr><th scope="col">${tr('Focus','环节')}</th>${headings}</tr></thead>
-        <tbody>${body}</tbody></table>
-        <details><summary>${tr('How the stages are grouped','查看各组包含的干预环节')}</summary>
-        ${synthesis.groups.map(g=>`<p><b>${local(g.name)}</b> · ${esc(g.stages.join(', '))}</p>`).join('')}</details>`;
-}
-
 function auditList() {
     return `<p>${local(synthesis.auditNote)}</p>
         <a class="textlink" data-cell href="#papers?real=1&amp;guarantee=1">${tr('Explore all matching trials','筛选这些真机论文')} (${audited.length}) ↘</a>
@@ -52,17 +31,21 @@ function showResearch(key,lang) {
         key = synthesis.cases[0].key;
     topic = key;
     language = lang;
+    comparisonLang = lang;
     el('research').lang=tr('en','zh-CN');
     el('language').lang=tr('zh-CN','en');
     el('language').textContent=tr('中文研究导读','English');
     el('research-label').textContent=tr('Research synthesis','研究导读');
     el('research-title').textContent=tr('From a safety claim to a physical test','从安全主张到真机验证');
-    el('research-intro').textContent=synthesis.intro[lang];
-    const topics = [...synthesis.cases, {key:'matrix',label:['Evidence matrix','证据矩阵']},
+    if (key==='matrix') el('research-title').textContent=tr('Safety evidence matrix','安全证据矩阵');
+    el('research-intro').textContent=key==='matrix'?tr(
+        'Which guarantees reach hardware trials? Trace a count to the original papers and compare what each study tested.',
+        '哪些带有条件保证的研究做了真机实验？从统计数字进入原文，核对每项研究实际验证了什么。'):synthesis.intro[lang];
+    const topics = [...synthesis.cases, {key:'matrix',label:['Evidence matrix','安全证据矩阵']},
         {key:'trials',label:['Hardware checks','真机核查']}];
     el('topics').innerHTML=topics.map(t=>
         `<button aria-controls="essay" data-topic="${t.key}" aria-pressed="${key===t.key}">${local(t.label)}</button>`).join('');
-    el('essay').innerHTML=key==='matrix'?evidenceMatrix():key==='trials'?auditList():
+    el('essay').innerHTML=key==='matrix'?evidenceView.render():key==='trials'?auditList():
         essay(synthesis.cases.find(c=>c.key===key));
 }
 el('topics').onclick=e=>{

@@ -228,8 +228,8 @@ def website(data, counts, citation, index_bib, feed):
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css'),
-                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','evidence.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), INDEXBIB=escape(index_bib), REPO=REPO, SITE=SITE, RELEASE=data['released'], CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -338,6 +338,10 @@ def outputs(data):
               'Each row shows the first entry for one protocol. See the linked boards for ties and submission conditions. The RoboDojo rows use the [RoboTwin mirror](https://robotwin-platform.github.io/leaderboard#robodojo).',
               board_summary(data),
               '[Update policy · 榜单更新说明](guide/updates.md) · [Sync workflow](.github/workflows/sync-leaderboards.yml). GitHub Actions checks the snapshots daily when enabled. The browser can also check for newer results.',
+              '## Safety evidence matrix and cross-paper analysis',
+              f'[Open matrix]({SITE}#research?topic=matrix) · [安全证据矩阵]({SITE}#research?topic=matrix&lang=zh) · [SafeVLA × SafeManip]({SITE}#papers?compare=2503.03480,2605.12386) · [跨论文分析示例]({SITE}#papers?compare=2104.14030,2403.08185&lang=zh)',
+              'Group the curated papers by intervention, primary area or task. Filter by system, hardware, guarantee or code availability. Each count links to its papers. Download the counts and source records as CSV.',
+              'Select two or three papers with **+ Compare**. Check assumptions, trial settings and missing evidence, then export a Markdown report with source locations. Comparisons use catalog fields and authored notes. Daily arXiv results stay separate.',
               '## Design your own research path',
               'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
               'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '
@@ -430,6 +434,7 @@ def outputs(data):
     intro=intro.replace('<button class="textlink" id="open-citation">引用本项目</button>', '[引用本项目](../README.md#citation)')
     intro=intro.replace('<button class="textlink" id="open-boards">评测基准与榜单</button>', '[评测基准与榜单](benchmarks-zh.md)')
     intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')
+    intro=intro.replace('<button class="textlink" id="open-matrix">安全证据矩阵</button>', f'[安全证据矩阵]({SITE}#research?topic=matrix&lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')
     intro=intro.replace('<div id="zh-paths"></div>','\n'.join(chinese)+'\n\n[发表状态核验](versions.md)\n\n')
     yield 'guide/zh.md', '[返回首页](../README.md) · [精选解读](featured.md) · [资源](resources.md)\n\n'+re.sub('<[^>]+>','',intro.replace('<h2 id="modal-title">','# ').replace('<h3>','## ').replace('</h3>','\n\n').replace('</h2>','\n\n').replace('</p>','\n\n'))

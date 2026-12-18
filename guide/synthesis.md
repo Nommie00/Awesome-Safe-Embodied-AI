@@ -2,7 +2,7 @@
 
 [Index](../README.md) · [中文](synthesis-zh.md)
 
-Yue Duan · v0.8 · 2026-12-18
+Yue Duan · v0.9 · 2026-12-18
 
 A robot can choose the right object, follow a feasible path and still release its load too early. At each step, ask what one component supplies and what the next component needs. The three readings below pair a missing measurement with a way to test it.
 

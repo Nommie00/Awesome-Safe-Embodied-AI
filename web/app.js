@@ -73,8 +73,7 @@ function showPapers() {
         dateKey(p) && dateKey(p).startsWith(el('year').value) &&
         (!el('method').value || p.methods.includes(el('method').value)) &&
         (!el('focus').value || focusKey.get(p.stage)===el('focus').value) &&
-        (el('evidence').value==='Context' ? ['Survey','Perspective','Infrastructure'].includes(p.evidence) :
-            !el('evidence').value || p.evidence===el('evidence').value) &&
+        (!el('evidence').value || inEvidence(p,el('evidence').value)) &&
         ['task','system'].every(k=>!el(k).value || p[k]===el(k).value) &&
         Object.entries(flags).every(([id,key])=>!el(id).checked || p[key]) &&
         (!el('code').checked || p.assets.code) &&
@@ -208,33 +207,42 @@ function syncPicks() {
 }
 function comparison(ids) {
     const list=ids.map(id=>byId.get(id));
-    const unknown='Unverified';
+    const t=(en,zh)=>comparisonLang?zh:en;
+    const unknown=t('Unverified','未核实');
     const rows=[
-        ['Task',p=>esc(p.task)],
-        ['Intervention / focus',p=>esc(p.stage)],
-        ['Platform',p=>esc(p.platform||unknown)],
-        ['Simulation',p=>p.simulation?'Reported':unknown],
-        ['Hardware',p=>p.hardware?'Reported':unknown],
-        ['Safety evidence',p=>`<b>${p.evidence}</b> · ${esc(p.summary)}`],
-        ['Guarantee & assumptions',p=>esc(p.conditions||'Guarantee unverified')],
-        ['Limits',p=>esc(p.reading?.limits||p.limit||unknown)],
-        ['Code & license',p=>p.assets.code?link(p.assets.code,'Code')+' · '+esc(p.license||'License unverified'):unknown],
-        ['Source',p=>link(p.assets['full text']||p.paper,'Paper')+' · '+esc(p.locator)],
-        ['Publication',p=>p.publication?link(p.record,p.venue)+' · '+statusOf(p):esc(p.venue||statusOf(p))]
+        [t('Task','任务'),p=>esc(p.task)],
+        [t('Intervention / focus','干预环节'),p=>esc(p.stage)],
+        [t('Platform','实验平台'),p=>esc(p.platform||unknown)],
+        [t('Simulation','仿真'),p=>p.simulation?t('Reported','已报告'):unknown],
+        [t('Hardware','真机'),p=>p.hardware?t('Reported','已报告'):unknown],
+        [t('Safety evidence','安全证据'),p=>`<b>${p.evidence}</b> · ${esc(p.summary)}`],
+        [t('Guarantee & assumptions','保证与前提'),p=>esc(p.conditions||t('Guarantee unverified','保证未核实'))],
+        [t('Limits','局限'),p=>esc(p.reading?.limits||p.limit||unknown)],
+        [t('Code & license','代码与许可'),p=>p.assets.code?link(p.assets.code,'Code')+' · '+esc(p.license||t('License unverified','许可未核实')):unknown],
+        [t('Source','原文定位'),p=>link(p.assets['full text']||p.paper,t('Paper','论文'))+' · '+esc(p.locator)],
+        [t('Publication','发表情况'),p=>p.publication?link(p.record,p.venue)+' · '+statusOf(p):esc(p.venue||statusOf(p))]
     ];
-    const anchor=share('#papers?compare='+ids.join(','));
+    const anchor=share('#papers?compare='+ids.join(',')+(comparisonLang?'&lang=zh':''));
     openDialog(`<div class="compare-head"><div><div class="label">Evidence review &nbsp; / &nbsp; ${list.length} papers</div>
-        <h2 id="modal-title">Paper comparison</h2></div>
-        <div><button class="textlink" data-copy="pairLink">${offline?'Copy offline anchor':'Copy comparison link'}</button>
+        <h2 id="modal-title">${t('Paper comparison','论文对比')}</h2></div>
+        <div><button class="textlink" data-copy="pairLink">${offline?t('Copy offline anchor','复制离线锚点'):t('Copy comparison link','复制对比链接')}</button>
         <span role="status"></span></div></div><code hidden id="pairLink">${esc(anchor)}</code>
-        <p>Trials and guarantees can cover different systems. Unverified fields indicate gaps in this index.</p>
+        ${evidenceView.panel(list,comparisonLang)}
+        <p>${t('Trials and guarantees can cover different systems. Unverified fields indicate gaps in this index.','实验和保证可能针对不同系统。未核实仅表示本库记录不完整。')}</p>
         <div class="matrix" role="table" aria-label="Evidence comparison" style="--n:${list.length}">
-        <div role="row" class="titles"><div role="columnheader">Paper</div>${list.map((p,i)=>`<div role="columnheader">
+        <div role="row" class="titles"><div role="columnheader">${t('Paper','论文')}</div>${list.map((p,i)=>`<div role="columnheader">
         <span class="label">${i+1} &nbsp; ${esc(short(p))} · arXiv ${p.posted.slice(0,4)}</span><strong>${esc(p.title)}</strong>
-        <button class="textlink" aria-label="Remove ${esc(p.title)}" data-remove="${p.id}">Remove ×</button></div>`).join('')}</div>
+        <button class="textlink" aria-label="Remove ${esc(p.title)}" data-remove="${p.id}">${t('Remove','移除')} ×</button></div>`).join('')}</div>
         ${rows.map(([name,format])=>`<div role="row"><div role="rowheader">${name}</div>${list.map((p,i)=>`<div role="cell"><span class="mobileKey" aria-hidden="true">${i+1} · ${esc(short(p))}</span>${format(p)}</div>`).join('')}</div>`).join('')}</div>
         <details><summary>Export all ${list.length} arXiv citations</summary>${citation('batch','arXiv BibTeX',list.map(p=>p.bib).join('\n\n'))}</details>`);
     el('modal').classList.add('wide');
+    el('ev-report').onclick=()=>evidenceView.exportReport(list,comparisonLang,anchor);
+    el('ev-lang').onclick=()=>{
+        comparisonLang=1-comparisonLang;
+        comparison(ids);
+        save(parts()[0],'',false,true);
+        el('ev-lang').focus({preventScroll:true});
+    };
 }
 function filterParams() {
     const params=new URLSearchParams();
@@ -256,8 +264,11 @@ function save(section, paper='', push=false, compare=false) {
     if (section==='benchmarks') boards.params(params);
     if (section==='research') {
         params.set('topic',topic);
+        if (topic==='matrix') evidenceView.store(params);
         if (language) params.set('lang','zh');
     }
+    if (section==='papers' && comparisonLang) params.set('lang','zh');
+    if (compare && section!=='papers') params.set('analysis',comparisonLang?'zh':'en');
     if (el('kind').value) params.set('kind',el('kind').value);
     if (limit>8) params.set('limit',limit);
     if (picks.length) params.set(compare?'compare':'pick',picks.join(','));
@@ -275,8 +286,12 @@ function restore(initial=false, keepSelection=false) {
     if (section==='research') {
         const key=params.get('topic') || synthesis.cases[0].key;
         const lang=Number(params.get('lang')==='zh');
-        if (topic!==key || language!==lang) showResearch(key,lang);
+        if (key==='matrix') evidenceView.read(params);
+        if (key==='matrix' || topic!==key || language!==lang) showResearch(key,lang);
+        comparisonLang=lang;
     }
+    if (section==='papers') comparisonLang=Number(params.get('lang')==='zh');
+    if (params.has('compare') && params.has('analysis')) comparisonLang=Number(params.get('analysis')==='zh');
     const wasOpen=el('modal').open;
     if (wasOpen) el('modal').close();
     const comparing=params.has('compare');
@@ -406,6 +421,10 @@ el('zh').onclick=()=>{
         planner.open(true);
         el('planner').querySelector('[aria-pressed=true]').focus({preventScroll:true});
     };
+    el('open-matrix').onclick=()=>{
+        showResearch('matrix',1);
+        el('open-research').click();
+    };
     el('open-research').onclick=()=>{
         el('modal').close();
         remember();
@@ -469,6 +488,7 @@ document.addEventListener('click',event=>{
     if (a && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
         const section=a.hash.slice(1).split('?')[0];
+        if (a.hasAttribute('data-matrix')) showResearch('matrix',0);
         if (a.hasAttribute('data-area') || a.hasAttribute('data-path') || a.hasAttribute('data-cell')) {
             startSearch(a.hash);
             if (a.hasAttribute('data-area') && el('area').offsetWidth) el('area').focus({preventScroll:true});

@@ -1,6 +1,8 @@
 """Optional end-to-end checks. Run with Python Playwright and its Chromium installed."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import csv
+import io
 import json
 from pathlib import Path
 import sys
@@ -60,11 +62,31 @@ def run(browser, url, width, out):
     def text(selector):
         return page.locator(selector).inner_text()
 
-    for suite in ('browser','comparison','synthesis'):
+    for suite in ('browser','comparison','synthesis','evidence'):
         page.goto(url+'?suite='+suite)
         result=page.evaluate((ROOT/'tests'/f'{suite}.js').read_text(encoding='utf8'))
         assert 'passed' in result,result
         print(result,flush=True)
+    def evidence_download(selector):
+        with page.expect_download() as event:
+            click(selector)
+        return event.value.path().read_text(encoding='utf-8-sig')
+
+    page.goto(url+'?suite=export#research?topic=matrix&lang=zh')
+    page.select_option('#ev-axis','area')
+    click('#ev-real')
+    click('#ev-guarantee')
+    counts=list(csv.reader(io.StringIO(evidence_download('#ev-table'))))
+    records=list(csv.DictReader(io.StringIO(evidence_download('#ev-records'))))
+    assert int(counts[-1][-2]) == len(records) == page.evaluate('papers.filter(p=>p.hardware&&p.conditions).length')
+    assert all(r['Hardware']=='reported' and r['Locator'] and r['Source'].startswith('https://') for r in records)
+    assert all('axis=area' in r['View'] and 'file:' not in r['View'] for r in records)
+    click('#ev-reset')
+    click('#ev-view [data-pair="2503.03480,2605.12386"]')
+    report=evidence_download('#ev-report')
+    assert '每次触发的违规率' in report and 'file:' not in report
+    for locator in page.evaluate('picks.map(id=>byId.get(id).locator)'):
+        assert locator in report
     page.goto(url+'#planner')
     click('#plan-cn')
     fit()

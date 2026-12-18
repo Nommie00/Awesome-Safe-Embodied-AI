@@ -10,6 +10,8 @@
 
 [设计我的研究主线](planner.md) · 从自己的场景出发，定位论文、设计验证并导出计划。
 
+[安全证据矩阵](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix&lang=zh) · 按任务、系统和证据筛选，导出 CSV。对比两到三篇论文可查看可比性核查并导出 Markdown。
+
 [阅读中文研究导读](synthesis-zh.md) · 查看方法演进、实验设想和真机核查问题。
 
 从研究地图选择方向，可按真机、开源或条件保证查看各主类分布。点击一行进入对应论文集，取消 Primary area only 即可包含其他方向的相关论文。
