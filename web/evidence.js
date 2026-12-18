@@ -118,7 +118,7 @@ const evidenceView=(()=>{
         return '<div id="ev-view">'+controlsHTML()+intersections(list)+
             '<p>'+tr('Counts cover the curated library only. Select a count, then use + Compare on two or three papers.',
                 '仅统计精选库。点击数字查看对应论文，点 + Compare 可任选两到三篇对比。')+'</p>'+
-            (list.length?examples(list)+
+            (list.length?'<button class="textlink" id="ev-gaps">'+tr('Find topics for this selection','从所选论文找选题')+' →</button>'+examples(list)+
             '<div class="ev-tools ev-files"><button class="textlink" id="ev-table">'+tr('Matrix CSV','矩阵 CSV')+'</button>'+
             '<button class="textlink" id="ev-records">'+tr('Paper records CSV','逐篇证据 CSV')+'</button>'+
             '<button class="textlink" data-copy="matrixLink">'+tr(offline?'Copy offline anchor':'Copy view link',offline?'复制离线锚点':'复制筛选链接')+
@@ -169,6 +169,7 @@ const evidenceView=(()=>{
         refresh(e.target.id);
     });
     el('essay').addEventListener('click',e=>{
+        if (e.target.id==='ev-gaps') gaps.open(!!language,filters.task||'',selected().map(p=>p.id));
         if (e.target.id==='ev-reset') {read(new URLSearchParams());refresh('ev-axis')}
         if (e.target.id==='ev-records') exportRecords();
         if (e.target.id==='ev-table') csv('evidence-matrix',[[axes[axis][language],...synthesis.columns.map(c=>c[language]),'View'],
@@ -240,6 +241,7 @@ const evidenceView=(()=>{
         const {facts,sections}=analysis(list,lang);
         return '<div class="ev-analysis" lang="'+(lang?'zh-CN':'en')+'"><div class="ev-tools"><h3>'+
             (lang?'跨论文分析':'Cross-paper analysis')+'</h3><button class="textlink" id="ev-lang">'+(lang?'English':'中文分析')+
+            '</button><button class="textlink" id="ev-ideas">'+(lang?'从这组论文找选题':'Find related topics')+
             '</button><button class="textlink" id="ev-report">'+(lang?'导出 Markdown':'Export Markdown')+'</button></div>'+
             '<div class="ev-facts">'+facts.map(([k,v])=>'<div>'+esc(k)+'<strong>'+esc(v)+'</strong></div>').join('')+'</div>'+
             sections.map(([title,lines],i)=>'<div class="ev-section"><h4>'+esc(title)+'</h4>'+
@@ -265,6 +267,6 @@ const evidenceView=(()=>{
              [t('Source','原文定位'),'['+p.locator+']('+source(p)+')']].map(([k,v])=>'- **'+k+'** · '+(v||unknown)).join('\n'));
         download('comparison-'+list.map(p=>p.id).join('-')+'.md','text/markdown',doc.join('\n\n')+'\n');
     }
-    return {read,store,render,panel,exportReport};
+    return {read,store,render,panel,exportReport,name};
 })();
 let comparisonLang=0;

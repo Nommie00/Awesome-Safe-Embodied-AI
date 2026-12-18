@@ -10,6 +10,8 @@
 
 [设计我的研究主线](planner.md) · 从自己的场景出发，定位论文、设计验证并导出计划。
 
+[研究空白与选题](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#gaps?lang=zh) · 查看证据分布、筛选可做的研究问题，带入个人计划。
+
 [安全证据矩阵](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix&lang=zh) · 按任务、系统和证据筛选，导出 CSV。对比两到三篇论文可查看可比性核查并导出 Markdown。
 
 [阅读中文研究导读](synthesis-zh.md) · 查看方法演进、实验设想和真机核查问题。

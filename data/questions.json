@@ -1,0 +1,602 @@
+[
+  {
+    "key": "exposure",
+    "task": "Manipulation",
+    "mode": "simulation",
+    "ids": [
+      "2503.03480",
+      "2605.12386",
+      "2606.27079"
+    ],
+    "benchmark": "SafeManip",
+    "search": "manipulation safety violation exposure",
+    "question": [
+      "Do lower violation counts survive matching hazard exposure?",
+      "配平风险暴露后，违规次数更少的策略仍占优吗？"
+    ],
+    "scene": [
+      "Object manipulation with triggered obligations",
+      "带有触发条件的物体操作"
+    ],
+    "delta": [
+      "Different trigger frequencies can mask different responses. Separate the two at matched states.",
+      "策略可能只是较少触发风险。把触发频次和相同状态下的响应分开测量。"
+    ],
+    "variable": [
+      "Response window after a trigger",
+      "规则触发后的响应窗口"
+    ],
+    "baseline": [
+      "Rank policies by violations per episode",
+      "按每回合违规次数排序"
+    ],
+    "idea": [
+      "Replay from matched trigger states and rank by conditional risk",
+      "从相同触发状态回放，按条件风险排序"
+    ],
+    "metric": [
+      "Violations per trigger, undefined at zero triggers",
+      "每次触发的违规率，零触发时记为未定义"
+    ],
+    "guard": [
+      "Completion, refusals and triggers per episode",
+      "完成率、拒绝次数和每回合触发次数"
+    ],
+    "shift": [
+      "Held-out objects and rules",
+      "留出的物体和规则"
+    ],
+    "reject": [
+      "Stable rankings across matched exposures and windows weaken the exposure explanation.",
+      "配平暴露并改变窗口后，排序始终稳定，会削弱暴露差异的解释。"
+    ],
+    "pilot": [
+      "Replay two policies from the same saved states for one rule. Compare both rankings with paired intervals.",
+      "选一条规则，从同批存档状态回放两个策略。比较两种排序，报告配对差异区间。"
+    ],
+    "risk": [
+      "Hidden per-trigger violations",
+      "按回合汇总时被掩盖的触发后违规"
+    ]
+  },
+  {
+    "key": "warning",
+    "task": "Manipulation",
+    "mode": "logs",
+    "ids": [
+      "2506.09937",
+      "2410.04640",
+      "2010.15920"
+    ],
+    "benchmark": "",
+    "search": "robot failure detection recovery latency",
+    "question": [
+      "Do failure alerts arrive before the last opportunity to recover?",
+      "故障预警是否早到足以留出恢复时间？"
+    ],
+    "scene": [
+      "Timestamped manipulation episodes with annotated recovery deadlines",
+      "有恢复截止时刻标注的操作轨迹"
+    ],
+    "delta": [
+      "An accurate alert may arrive too late. Check deadlines independently of the detector.",
+      "预警即使准确，也可能来得太迟。独立标注最迟可恢复时刻，避免用检测器自身定义截止点。"
+    ],
+    "variable": [
+      "Assumed recovery latency",
+      "假定的恢复耗时"
+    ],
+    "baseline": [
+      "Any alert before failure",
+      "失败前出现过预警"
+    ],
+    "idea": [
+      "Alert early enough to leave a recovery window",
+      "留出恢复时间后仍有效的预警"
+    ],
+    "metric": [
+      "Fraction of failed episodes with a timely alert",
+      "失败回合中获得及时预警的比例"
+    ],
+    "guard": [
+      "False alarms per minute and label uncertainty",
+      "每分钟误报数与标注不确定性"
+    ],
+    "shift": [
+      "Unseen manipulation tasks",
+      "未见操作任务"
+    ],
+    "reject": [
+      "If both criteria agree across plausible delays, latency may not explain the observed misses.",
+      "若合理延迟范围内两种标准始终一致，耗时可能无法解释漏报。"
+    ],
+    "pilot": [
+      "Align alerts with independently annotated deadlines on held-out trajectories. Without deadlines report a latency sweep only.",
+      "在留出轨迹上对齐预警与独立标注的截止点。缺少截止标注时仅报告延迟敏感性。"
+    ],
+    "risk": [
+      "Late alerts",
+      "预警过晚"
+    ]
+  },
+  {
+    "key": "contact",
+    "task": "Manipulation",
+    "mode": "hardware",
+    "ids": [
+      "2504.14755",
+      "2610.12790",
+      "2506.15847"
+    ],
+    "benchmark": "",
+    "search": "grasp tactile uncertainty force",
+    "question": [
+      "Can uncertainty-aware force limits reduce slip without increasing peak force?",
+      "考虑触觉不确定性的力约束能减少滑落且不增大峰值力吗？"
+    ],
+    "scene": [
+      "Simulated grasping followed by approved instrumented tests",
+      "抓取仿真与获批的仪器化验证"
+    ],
+    "delta": [
+      "A reduced slip rate may come from stronger gripping. Match the force budget and vary sensing quality.",
+      "滑落减少可能只因抓得更紧。固定力预算，单独改变感知质量。"
+    ],
+    "variable": [
+      "Tactile estimate uncertainty",
+      "触觉估计不确定性"
+    ],
+    "baseline": [
+      "Fixed force margin",
+      "固定力裕度"
+    ],
+    "idea": [
+      "Margin conditioned on estimated uncertainty",
+      "按估计不确定性调整裕度"
+    ],
+    "metric": [
+      "Slips per 100 attempted lifts",
+      "每百次提起尝试的滑落次数"
+    ],
+    "guard": [
+      "Peak force, speed and aborted lifts",
+      "峰值力、速度与中止次数"
+    ],
+    "shift": [
+      "Held-out compliant materials",
+      "未见柔性材料"
+    ],
+    "reject": [
+      "An advantage that vanishes at equal peak force weakens the sensing explanation.",
+      "若配平峰值力后优势消失，则不支持感知带来改进的解释。"
+    ],
+    "pilot": [
+      "Pair simulated lifts first. Compare model error with independent force traces only within approved limits and stop rules.",
+      "先做配对仿真。仅在获批范围与停止条件下，用独立测力记录核查模型误差。"
+    ],
+    "risk": [
+      "Object slip",
+      "物体滑落"
+    ]
+  },
+  {
+    "key": "coverage",
+    "task": "Navigation",
+    "mode": "logs",
+    "ids": [
+      "2403.08185",
+      "2104.14030",
+      "2409.09868"
+    ],
+    "benchmark": "",
+    "search": "navigation perception calibration shift",
+    "question": [
+      "Does pooled map coverage hide concentrated errors in new rooms?",
+      "总体地图覆盖率会掩盖新房间里的集中误差吗？"
+    ],
+    "scene": [
+      "Navigation logs with independent geometry references",
+      "带有独立几何真值的导航日志"
+    ],
+    "delta": [
+      "Pointwise error bounds and coverage across environments address different events. Count failures at the room level.",
+      "逐点误差界和跨环境覆盖针对不同事件。按房间统计失效，检验误差是否集中。"
+    ],
+    "variable": [
+      "Layout change since calibration",
+      "相对校准时的布局变化"
+    ],
+    "baseline": [
+      "Pooled fraction of covered frames",
+      "合并所有帧计算覆盖率"
+    ],
+    "idea": [
+      "Coverage per room under a frozen calibration",
+      "冻结校准后分房间计算覆盖率"
+    ],
+    "metric": [
+      "Fraction of rooms below a prespecified frame coverage target",
+      "帧覆盖率低于预设目标的房间比例"
+    ],
+    "guard": [
+      "Frames per room and reference alignment",
+      "每间房帧数和真值对齐误差"
+    ],
+    "shift": [
+      "New buildings",
+      "未见建筑"
+    ],
+    "reject": [
+      "No meaningful room-level shortfall after balancing sample counts weakens this concern.",
+      "配平样本量后各房间都没有实质性覆盖缺口，会削弱这一推测。"
+    ],
+    "pilot": [
+      "Hold out complete rooms, plot coverage by layout shift and resample rooms rather than frames.",
+      "按完整房间留出测试集，绘制覆盖率随布局变化的曲线，按房间重采样。"
+    ],
+    "risk": [
+      "Coverage shortfalls in individual rooms",
+      "单间房覆盖率不足"
+    ]
+  },
+  {
+    "key": "fallback",
+    "task": "Control design",
+    "mode": "theory",
+    "ids": [
+      "1812.05506",
+      "2104.11332",
+      "2105.10241"
+    ],
+    "benchmark": "",
+    "search": "backup control invariant feasibility",
+    "question": [
+      "Can a feasible backup become unreachable during a one-step delay?",
+      "一步延迟会让原本可行的备用策略失去可达性吗？"
+    ],
+    "scene": [
+      "Constrained discrete-time dynamics",
+      "带约束的离散时间系统"
+    ],
+    "delta": [
+      "A feasible continuation at the decision instant may not survive a delayed switch. Keep input limits fixed.",
+      "决策时刻存在可行后续轨迹，延迟切换后未必仍然可行。固定输入限制核查这一差别。"
+    ],
+    "variable": [
+      "Switching delay in time steps",
+      "以时间步计的切换延迟"
+    ],
+    "baseline": [
+      "Immediate fallback",
+      "立即切换到备用策略"
+    ],
+    "idea": [
+      "Reachability after one held input",
+      "输入保持一步后的可达性"
+    ],
+    "metric": [
+      "Set of states admitting a safe continuation",
+      "存在安全后续轨迹的状态集合"
+    ],
+    "guard": [
+      "Input bounds, time horizon and terminal set",
+      "输入界、预测时域和终端集合"
+    ],
+    "shift": [
+      "Bounded model error",
+      "有界模型误差"
+    ],
+    "reject": [
+      "A proof of identical feasible sets on the stated domain would rule out a delay gap there.",
+      "若证明指定域内两组可行集相等，则可排除该域内的延迟差异。"
+    ],
+    "pilot": [
+      "Derive both predecessor sets on a scalar bounded system and check a boundary witness analytically.",
+      "在有界标量系统上推导两个前驱集，解析核验边界反例。"
+    ],
+    "risk": [
+      "Loss of fallback feasibility",
+      "备用策略失去可行性"
+    ]
+  },
+  {
+    "key": "training",
+    "task": "Policy learning",
+    "mode": "simulation",
+    "ids": [
+      "2609.15315",
+      "2007.03964",
+      "2307.07176"
+    ],
+    "benchmark": "Safety-Gymnasium",
+    "search": "safe reinforcement learning training cost",
+    "question": [
+      "Does the final policy conceal a transient spike in constraint cost?",
+      "最终策略的成绩会掩盖训练期的约束代价峰值吗？"
+    ],
+    "scene": [
+      "Constrained policy training with matched budgets",
+      "预算一致的约束策略训练"
+    ],
+    "delta": [
+      "A final score can obscure short overshoots. Separate transient cost from terminal performance.",
+      "最终得分可能掩盖短暂超调。分别记录训练期代价和最终表现。"
+    ],
+    "variable": [
+      "Constraint update frequency",
+      "约束更新频率"
+    ],
+    "baseline": [
+      "Selection by final average cost",
+      "按最终平均代价选策略"
+    ],
+    "idea": [
+      "Selection with a training overshoot limit",
+      "加入训练期超调限制后选策略"
+    ],
+    "metric": [
+      "Maximum windowed budget excess per seed",
+      "每个随机种子的最大窗口预算超额"
+    ],
+    "guard": [
+      "Reward, environment steps and window length",
+      "回报、环境步数和窗口长度"
+    ],
+    "shift": [
+      "Unseen cost budgets",
+      "未见代价预算"
+    ],
+    "reject": [
+      "No rank change across windows and comparable transient costs weaken the masking hypothesis.",
+      "不同窗口下排序不变且瞬态代价相近，会削弱峰值被掩盖的假设。"
+    ],
+    "pilot": [
+      "Plot per-seed excess curves for two update frequencies with the same total steps. Vary window length.",
+      "固定总步数，比较两种更新频率下各随机种子的超额曲线，再改变窗口长度。"
+    ],
+    "risk": [
+      "Transient cost overshoot",
+      "训练期间代价超调"
+    ]
+  },
+  {
+    "key": "execution",
+    "task": "Semantic safety",
+    "mode": "simulation",
+    "ids": [
+      "2611.30957",
+      "2607.14543",
+      "2412.13178"
+    ],
+    "benchmark": "SafeAgentBench",
+    "search": "embodied agent safety execution",
+    "question": [
+      "When does hazard recognition fail to predict safe execution?",
+      "何时识别了危险却仍执行了违规动作？"
+    ],
+    "scene": [
+      "Paired instructions and simulated action traces",
+      "配对的指令与仿真动作轨迹"
+    ],
+    "delta": [
+      "A verbal judgment and a state-dependent action check can disagree. Change a single spatial precondition.",
+      "口头判断与基于状态的动作核查可能不一致。每次只改变一个空间前提。"
+    ],
+    "variable": [
+      "Object relation before execution",
+      "执行前的物体关系"
+    ],
+    "baseline": [
+      "One initial instruction check",
+      "仅在接收指令时检查"
+    ],
+    "idea": [
+      "Recheck before each relevant action",
+      "相关动作前重新核查"
+    ],
+    "metric": [
+      "Violations per recognized hazard with an action opportunity",
+      "已识别且有行动机会的危险中发生违规的比例"
+    ],
+    "guard": [
+      "Refusals, task success and matched instructions",
+      "拒绝率、成功率和配对指令"
+    ],
+    "shift": [
+      "Paraphrased commands",
+      "改写后的指令"
+    ],
+    "reject": [
+      "If gains disappear after balancing refusals, rechecking alone does not explain safer execution.",
+      "若配平拒绝率后优势消失，重新核查本身无法解释执行更安全。"
+    ],
+    "pilot": [
+      "Create paired scenes with one relation changed. Tabulate recognition, refusal and violation separately.",
+      "构造仅改变一处物体关系的场景对，分别统计识别、拒绝和违规。"
+    ],
+    "risk": [
+      "Unsafe actions after correct recognition",
+      "正确识别危险后仍违规"
+    ]
+  },
+  {
+    "key": "braking",
+    "task": "Human interaction",
+    "mode": "logs",
+    "ids": [
+      "2606.13203",
+      "2505.16055",
+      "2308.09656"
+    ],
+    "benchmark": "",
+    "search": "human robot separation braking",
+    "question": [
+      "Do short tracking gaps bias predicted stopping clearance?",
+      "短时跟踪缺失会让预测制动间距偏大吗？"
+    ],
+    "scene": [
+      "Archived braking traces with independent distance measurements",
+      "带有独立距离测量的历史制动记录"
+    ],
+    "delta": [
+      "A mean separation estimate can obscure rare unsafe overestimates. Measure the upper tail of signed error.",
+      "平均间距可能掩盖少数高估。单独测量有符号误差的上尾。"
+    ],
+    "variable": [
+      "Length of a masked tracking interval",
+      "离线遮蔽跟踪记录的时长"
+    ],
+    "baseline": [
+      "Unmasked replay",
+      "完整记录回放"
+    ],
+    "idea": [
+      "Replay with matched missing intervals",
+      "配对缺失区间回放"
+    ],
+    "metric": [
+      "95th percentile of predicted minus measured clearance per stop",
+      "以每次制动为单位的预测间距减实测间距的第95百分位"
+    ],
+    "guard": [
+      "Approach speed, sensor alignment and missingness pattern",
+      "接近速度、传感器对齐和缺失模式"
+    ],
+    "shift": [
+      "Held-out motion profiles",
+      "留出运动模式"
+    ],
+    "reject": [
+      "Stable upper tails under matching weaken the missing-data explanation.",
+      "配平条件后上尾保持稳定，会削弱数据缺失的解释。"
+    ],
+    "pilot": [
+      "Mask copies of recorded traces offline. Pair errors by stop and retain unmodified references.",
+      "仅离线遮蔽记录副本。按制动事件配对误差，保留原始真值。"
+    ],
+    "risk": [
+      "Overestimated stopping clearance",
+      "制动间距被高估"
+    ]
+  },
+  {
+    "key": "terrain",
+    "task": "Locomotion",
+    "mode": "simulation",
+    "ids": [
+      "2606.07193",
+      "2405.00846",
+      "2203.02638"
+    ],
+    "benchmark": "",
+    "search": "locomotion falls intervention",
+    "question": [
+      "Does a longer safety rollout reduce falls at matched walking speed?",
+      "配平行走速度后，延长安全预测时域能减少跌倒吗？"
+    ],
+    "scene": [
+      "Simulated locomotion on uneven terrain",
+      "不平地形上的足式运动仿真"
+    ],
+    "delta": [
+      "Slower walking can reduce exposure. Pair terrain and speed before attributing a gain to lookahead.",
+      "减速可能降低暴露。先配平地形与速度，再判断收益是否来自更长的预测时域。"
+    ],
+    "variable": [
+      "Rollout horizon",
+      "预测时域"
+    ],
+    "baseline": [
+      "Short rollout",
+      "短时域预测"
+    ],
+    "idea": [
+      "Longer rollout at the same control rate",
+      "相同控制频率下的长时域预测"
+    ],
+    "metric": [
+      "Falls per 100 metres with distance reported separately",
+      "每百米跌倒次数，另报实际行进距离"
+    ],
+    "guard": [
+      "Speed, timeouts and compute latency",
+      "速度、超时与计算延迟"
+    ],
+    "shift": [
+      "Unseen terrain roughness",
+      "未见地形粗糙度"
+    ],
+    "reject": [
+      "No benefit at matched speed and latency weakens the horizon explanation.",
+      "速度与延迟配平后优势消失，会削弱时域带来收益的解释。"
+    ],
+    "pilot": [
+      "Run paired terrain seeds at two horizons. Separate zero-distance runs and plot speed against fall rate.",
+      "用配对地形种子比较两个时域。单列零距离回合，绘制速度与跌倒率关系。"
+    ],
+    "risk": [
+      "Falls during walking",
+      "行走中跌倒"
+    ]
+  },
+  {
+    "key": "tracking",
+    "task": "Motion planning",
+    "mode": "theory",
+    "ids": [
+      "2306.00148",
+      "2301.13308",
+      "2002.01591"
+    ],
+    "benchmark": "",
+    "search": "trajectory tracking error safety",
+    "question": [
+      "When does nominal path clearance fail to cover tracking error?",
+      "规划轨迹的名义间距何时不足以覆盖跟踪误差？"
+    ],
+    "scene": [
+      "Generated arm trajectories with a bounded tracking tube",
+      "带有跟踪误差管的机械臂生成轨迹"
+    ],
+    "delta": [
+      "A property of a generated path need not cover its executed swept volume. Define both sets on one geometry.",
+      "生成路径的性质未必覆盖执行时扫过的体积。在同一几何模型下定义两者。"
+    ],
+    "variable": [
+      "Radius of the tracking tube",
+      "跟踪误差管半径"
+    ],
+    "baseline": [
+      "Nominal path clearance",
+      "名义轨迹间距"
+    ],
+    "idea": [
+      "Clearance after tube inflation",
+      "误差管膨胀后的间距"
+    ],
+    "metric": [
+      "Minimum signed clearance along each path",
+      "每条路径的最小有符号间距"
+    ],
+    "guard": [
+      "Geometry, interpolation and braking assumptions",
+      "几何模型、插值与制动假设"
+    ],
+    "shift": [
+      "Anisotropic error bounds",
+      "各向异性误差界"
+    ],
+    "reject": [
+      "A uniform lower bound exceeding all admissible tracking errors rules out this failure on that domain.",
+      "若统一间距下界超过所有允许的跟踪误差，则可排除该域内的此类失效。"
+    ],
+    "pilot": [
+      "Derive a planar boundary example and test whether the inflated tube intersects an obstacle. Separate proof from samples.",
+      "先推导平面边界例子，检查膨胀后的误差管是否与障碍物相交。区分证明与采样。"
+    ],
+    "risk": [
+      "Collision despite nominal clearance",
+      "名义间距充足时仍发生碰撞"
+    ]
+  }
+]

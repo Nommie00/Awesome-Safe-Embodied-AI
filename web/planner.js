@@ -335,7 +335,13 @@ const planner=(()=>{
     });
     el('plan-en').onclick=()=>open(false);
     el('plan-cn').onclick=()=>open(true);
-    return {open,useBenchmark(name,cn){
+    return {open,hasDraft:()=>Object.values(d).some(v=>v.trim()),useQuestion(data,cn){
+        const draft={...blank(),...data};
+        decode(JSON.stringify({format:'research-path-v1',zh:cn,data:draft}));
+        replace(draft,cn);
+        status(t('Question loaded. Verify source roles and add your resources. Undo restores the previous draft.',
+            '已载入选题。请核对文献用途并补充个人资源。撤销替换可恢复上一份草稿。'));
+    },useBenchmark(name,cn){
         // Keep the language of a plan already in progress.
         const existing=Object.values(d).some(value=>value.trim());
         replace({...d,benchmark:name},existing?zh:cn,2);

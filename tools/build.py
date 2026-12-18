@@ -210,7 +210,37 @@ keywords:
     return citation,cff,bibtex
 
 
+def validate_questions(items, data):
+    papers = {p['id']: p for p in data['papers']}
+    boards = {b['name'] for b in data['benchmarks']}
+    fields = 'question scene risk delta variable baseline idea metric guard shift reject pilot'.split()
+    seen = set()
+    if not items:
+        raise ValueError('Missing questions')
+    for q in items:
+        key, refs = q['key'], q['ids']
+        if not re.fullmatch('[a-z]+', key) or key in seen:
+            raise ValueError('Invalid question key')
+        seen.add(key)
+        if len(refs) != 3 or len(set(refs)) != 3 or not all(r in papers for r in refs):
+            raise ValueError('Invalid question references')
+        if q['task'] != papers[refs[0]]['task'] or q['mode'] not in ('logs','simulation','hardware','theory'):
+            raise ValueError('Invalid question scope')
+        if q['benchmark'] and q['benchmark'] not in boards:
+            raise ValueError('Unknown question benchmark')
+        if len(set(q['search'].split())) < 2:
+            raise ValueError('Missing search terms')
+        for k in fields:
+            pair = q.get(k)
+            if not isinstance(pair,list) or len(pair)!=2 or not all(isinstance(v,str) and 0<len(v.strip())<=2000 for v in pair):
+                raise ValueError('Missing question translation for '+k)
+        if any(a==b for a,b in zip(q['baseline'],q['idea'])):
+            raise ValueError('Indistinguishable alternatives')
+
+
 def website(data, counts, citation, index_bib, feed):
+    questions = json.loads((ROOT/'data/questions.json').read_text(encoding='utf8'))
+    validate_questions(questions, data)
     cats, papers = data['categories'], data['papers']
     def read(name):
         return (ROOT / 'web' / name).read_text(encoding='utf-8')
@@ -224,12 +254,12 @@ def website(data, counts, citation, index_bib, feed):
                      f'{escape(c["name"])}<span class="track"><i style="width:{width:.2f}%"></i></span>'
                      f'<b>{counts[i]}</b></a>')
     stats = [(len(papers),'papers'), (len(cats),'areas'), (len(data['resources']),'resources')]
-    payload = dict(data, discovery=feed, matrix=matrix(data), papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
+    payload = dict(data, questions=questions, discovery=feed, matrix=matrix(data), papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css'),
-                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','evidence.js','synthesis.js')), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css') + '\n' + read('gaps.css'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','evidence.js','gaps.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), INDEXBIB=escape(index_bib), REPO=REPO, SITE=SITE, RELEASE=data['released'], CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -342,6 +372,10 @@ def outputs(data):
               f'[Open matrix]({SITE}#research?topic=matrix) · [安全证据矩阵]({SITE}#research?topic=matrix&lang=zh) · [SafeVLA × SafeManip]({SITE}#papers?compare=2503.03480,2605.12386) · [跨论文分析示例]({SITE}#papers?compare=2104.14030,2403.08185&lang=zh)',
               'Group the curated papers by intervention, primary area or task. Filter by system, hardware, guarantee or code availability. Each count links to its papers. Download the counts and source records as CSV.',
               'Select two or three papers with **+ Compare**. Check assumptions, trial settings and missing evidence, then export a Markdown report with source locations. Comparisons use catalog fields and authored notes. Daily arXiv results stay separate.',
+              '## Research gaps and topic ideas',
+              f'[Explore research questions]({SITE}#gaps) · [研究空白与选题]({SITE}#gaps?lang=zh) · [Example for logs]({SITE}#gaps?idea=warning&lang=zh)',
+              'Filter by task, method and available resources. Inspect which records support each observation and which qualify it. Each proposed question has two or three reading leads, a pilot, a measurable outcome and a result that would weaken the hypothesis. Open it in the planner to adapt and export it.',
+              'Coverage counts describe the curated sample. They cannot establish novelty. Check recent title and abstract matches and search outside this index. Dynamic pairs match a paper without confirmed hardware evidence to one with hardware evidence in the same task and at least one shared method. Preference goes to shared guarantees, the same system category, the same intervention, then more shared methods. Ties use arXiv identifiers. Recommendations use [editable bilingual questions](data/questions.json) and local matching rules.',
               '## Design your own research path',
               'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
               'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '
@@ -434,6 +468,7 @@ def outputs(data):
     intro=intro.replace('<button class="textlink" id="open-citation">引用本项目</button>', '[引用本项目](../README.md#citation)')
     intro=intro.replace('<button class="textlink" id="open-boards">评测基准与榜单</button>', '[评测基准与榜单](benchmarks-zh.md)')
     intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')
+    intro=intro.replace('<button class="textlink" id="open-gaps">研究空白与选题</button>', f'[研究空白与选题]({SITE}#gaps?lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-matrix">安全证据矩阵</button>', f'[安全证据矩阵]({SITE}#research?topic=matrix&lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')
     intro=intro.replace('<div id="zh-paths"></div>','\n'.join(chinese)+'\n\n[发表状态核验](versions.md)\n\n')

@@ -62,7 +62,7 @@ def run(browser, url, width, out):
     def text(selector):
         return page.locator(selector).inner_text()
 
-    for suite in ('browser','comparison','synthesis','evidence'):
+    for suite in ('browser','comparison','synthesis','evidence','gaps'):
         page.goto(url+'?suite='+suite)
         result=page.evaluate((ROOT/'tests'/f'{suite}.js').read_text(encoding='utf8'))
         assert 'passed' in result,result
@@ -87,6 +87,25 @@ def run(browser, url, width, out):
     assert '每次触发的违规率' in report and 'file:' not in report
     for locator in page.evaluate('picks.map(id=>byId.get(id).locator)'):
         assert locator in report
+    page.goto(url+'?suite=topics#gaps?lang=zh&idea=warning')
+    click('#gap-use')
+    first=json.loads(download('json'))
+    assert first['data']['ref0']=='2506.09937' and first['data']['mode']=='logs'
+    fill('asset','private draft')
+    page.select_option('#gap-kind','paired')
+    click('#gap-use')
+    click('#gap-cancel')
+    assert json.loads(download('json'))['data']['asset']=='private draft'
+    click('#gap-use')
+    click('#gap-replace')
+    second=json.loads(download('json'))
+    assert second['data']['ref0'] and second['data']['ref1'] and not second['data']['ref2']
+    assert 'private' not in page.url and 'private' not in page.locator('#gap-link').text_content()
+    step(3)
+    report=download('md')
+    assert second['data']['ref0'] in report and second['data']['reject'] in report
+    act('undo')
+    assert json.loads(download('json'))['data']['asset']=='private draft'
     page.goto(url+'#planner')
     click('#plan-cn')
     fit()

@@ -4,13 +4,23 @@ import re
 import unittest
 from xml.etree import ElementTree
 
-from tools.build import ROOT, canonical_doi, outputs, validate
+from tools.build import ROOT, canonical_doi, outputs, validate, validate_questions
 
 
 class CatalogTest(unittest.TestCase):
     def setUp(self):
         self.data = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))
         self.rows = self.data['papers']
+
+    def test_topic_integrity(self):
+        topics = json.loads((ROOT/'data/questions.json').read_text(encoding='utf8'))
+        validate_questions(topics,self.data)
+        for patch in [dict(ids=['bad']*3), dict(task='unknown'), dict(mode='unknown'),
+                      dict(risk=['incomplete']), dict(benchmark='unknown'), dict(idea=topics[0]['baseline'])]:
+            with self.subTest(fields=patch), self.assertRaises(ValueError):
+                validate_questions([{**topics[0], **patch}],self.data)
+        with self.assertRaises(ValueError):
+            validate_questions(topics+topics[:1],self.data)
 
     def test_reject_duplicate_identifier(self):
         self.rows.append(self.rows[0])

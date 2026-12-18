@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const {papers, categories, resources, aliases, paths, synthesis, matrix, benchmarks, discovery} = JSON.parse(el('catalog').textContent);
+const {papers, categories, resources, aliases, paths, synthesis, matrix, benchmarks, discovery, questions:topicIdeas} = JSON.parse(el('catalog').textContent);
 const focusKey = new Map();
 for (const group of synthesis.groups) {
     el('focus').add(new Option(group.name[0],group.key));
@@ -236,6 +236,7 @@ function comparison(ids) {
         ${rows.map(([name,format])=>`<div role="row"><div role="rowheader">${name}</div>${list.map((p,i)=>`<div role="cell"><span class="mobileKey" aria-hidden="true">${i+1} · ${esc(short(p))}</span>${format(p)}</div>`).join('')}</div>`).join('')}</div>
         <details><summary>Export all ${list.length} arXiv citations</summary>${citation('batch','arXiv BibTeX',list.map(p=>p.bib).join('\n\n'))}</details>`);
     el('modal').classList.add('wide');
+    el('ev-ideas').onclick=()=>gaps.open(!!comparisonLang,'',ids);
     el('ev-report').onclick=()=>evidenceView.exportReport(list,comparisonLang,anchor);
     el('ev-lang').onclick=()=>{
         comparisonLang=1-comparisonLang;
@@ -260,6 +261,7 @@ function remember() {
 function save(section, paper='', push=false, compare=false) {
     if (push) remember();
     const params=filterParams();
+    if (section==='gaps') gaps.params(params);
     if (section==='daily') daily.params(params);
     if (section==='benchmarks') boards.params(params);
     if (section==='research') {
@@ -280,6 +282,7 @@ function save(section, paper='', push=false, compare=false) {
 function restore(initial=false, keepSelection=false) {
     const [section,query]=parts();
     const params=new URLSearchParams(query);
+    if (section==='gaps') gaps.restore(params);
     if (section==='daily') daily.restore(params);
     if (section==='benchmarks') boards.restore(params);
     const p=byId.get(params.get('paper'));
@@ -421,6 +424,7 @@ el('zh').onclick=()=>{
         planner.open(true);
         el('planner').querySelector('[aria-pressed=true]').focus({preventScroll:true});
     };
+    el('open-gaps').onclick=()=>gaps.open(true);
     el('open-matrix').onclick=()=>{
         showResearch('matrix',1);
         el('open-research').click();
@@ -485,7 +489,7 @@ document.addEventListener('click',event=>{
     if (target.hasAttribute('data-view')) showMap(target.dataset.view);
     if (target.id==='again') {el('filters').reset();el('query').focus()}
     const a=target.closest('a[href^="#"]');
-    if (a && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    if (a && !a.hasAttribute('data-gap-compare') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
         const section=a.hash.slice(1).split('?')[0];
         if (a.hasAttribute('data-matrix')) showResearch('matrix',0);
