@@ -87,7 +87,7 @@ def check():
             if link.startswith('https://'):
                 urls.add(link)
                 continue
-            target = (file.parent / urlsplit(link).path).resolve()
+            target = file if link.startswith('#') else (file.parent / urlsplit(link).path).resolve()
             if not target.is_relative_to(ROOT) or not target.is_file():
                 raise ValueError(f'Broken link in {file.name} to {link}')
             if urlsplit(link).fragment and target.suffix=='.md':

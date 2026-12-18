@@ -367,6 +367,13 @@ el('modal').oncancel=e=>{e.preventDefault();closeDialog()};
 el('close').onclick=closeDialog;
 el('zh').onclick=()=>{
     openDialog(el('intro').innerHTML);
+    el('open-citation').onclick=()=>{
+        el('modal').close();
+        save('citation','',true);
+        el('citation').scrollIntoView();
+        el('citation').querySelector('button').focus({preventScroll:true});
+        remember();
+    };
     el('open-boards').onclick=()=>{
         el('modal').close();
         boards.restore(new URLSearchParams('lang=zh'));

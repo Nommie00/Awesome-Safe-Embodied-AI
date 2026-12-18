@@ -2,13 +2,15 @@
 
 **From Foundation Models to Safe Physical Interaction**
 
-Local preview v0.7 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
+**[Explore the website](https://nommie00.github.io/Awesome-Safe-Embodied-AI/)** · [Benchmarks](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#benchmarks) · [Research planner](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)
+
+v0.7 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
 
 Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
-[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
+[Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
 
-Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.
+Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.
 
 ## Benchmarks and leaderboards
 
@@ -124,6 +126,21 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 ## Citation
 
-Yue Duan (2026). Awesome Safe Embodied AI. Version 0.7, local research index. Snapshot 2026-12-18.
+If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.
 
-Cite the version you consulted. The published bibliography has 69 verified records. Its dates and bylines may differ from the 100 arXiv entries. This preview grants no project license.
+Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.7). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.7
+
+[Citation metadata](CITATION.cff) · [Download BibTeX](https://nommie00.github.io/Awesome-Safe-Embodied-AI/citation.bib)
+
+```bibtex
+@misc{duan2026safeembodiedai,
+  author = {Duan, Yue},
+  title = {Awesome Safe Embodied {AI}},
+  year = {2026},
+  version = {0.7},
+  howpublished = {GitHub research index},
+  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.7}
+}
+```
+
+Cite the version you consulted. The published bibliography has 69 verified records. Its dates and bylines may differ from the 100 arXiv entries. Third-party material remains subject to its original terms.

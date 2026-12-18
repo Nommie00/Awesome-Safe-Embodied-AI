@@ -80,6 +80,18 @@ class CatalogTest(unittest.TestCase):
             self.assertIn(p['paper'],files['guide/papers.bib'])
             self.assertTrue(p['venue'] is None or p['record'] or 'reported by authors' in p['venue'])
 
+    def test_project_citation(self):
+        files=dict(outputs(self.data))
+        page=files['docs/index.html']
+        bib=files['docs/citation.bib']
+        self.assertIn('author = {Duan, Yue}',bib)
+        self.assertIn('version: "'+self.data['version']+'"',files['CITATION.cff'])
+        for target in (files['README.md'],page):
+            self.assertIn(bib,target)
+            self.assertIn('/tree/v'+self.data['version'],target)
+        self.assertIn('id="citation"',page)
+        self.assertIn('data-copy="index-bib"',page)
+
     def test_standalone(self):
         page = dict(outputs(self.data))['docs/index.html']
         embedded = json.loads(page.split('type="application/json">')[1].split('</script>')[0])

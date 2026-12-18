@@ -2,7 +2,7 @@
 
 [Return to the index](README.md)
 
-This is a local preview. Prepare changes locally. Publication is a separate decision.
+Please open a focused pull request with source links and a short explanation of the change. Run the local checks below before submitting.
 
 ## Scope
 

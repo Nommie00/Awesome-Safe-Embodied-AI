@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this research index using the metadata below. Cite individual papers for their findings."
+type: software
+title: "Awesome Safe Embodied AI"
+authors:
+  - family-names: "Duan"
+    given-names: "Yue"
+repository-code: "https://github.com/Nommie00/Awesome-Safe-Embodied-AI"
+url: "https://nommie00.github.io/Awesome-Safe-Embodied-AI/"
+version: "0.7"
+date-released: "2026-12-18"
+keywords:
+  - embodied AI
+  - robotics
+  - safety
+  - benchmarks

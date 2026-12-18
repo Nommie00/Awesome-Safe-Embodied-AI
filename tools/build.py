@@ -172,7 +172,43 @@ def published_bib(p):
     return '@' + pub['type'] + '{pub' + p['id'].replace('.','') + ',\n' + entries + '\n}'
 
 
-def website(data, counts, citation):
+REPO = "https://github.com/Nommie00/Awesome-Safe-Embodied-AI"
+SITE = "https://nommie00.github.io/Awesome-Safe-Embodied-AI/"
+
+
+def index_citations(data):
+    first, last = data['owner'].rsplit(' ',1)
+    version, released = data['version'],data['released']
+    archive = REPO+'/tree/v'+version
+    citation = f'{last}, {first} ({released[:4]}). {TITLE} (Version {version}). GitHub. {archive}'
+    cff = f"""cff-version: 1.2.0
+message: "Please cite this research index using the metadata below. Cite individual papers for their findings."
+type: software
+title: "{TITLE}"
+authors:
+  - family-names: "{last}"
+    given-names: "{first}"
+repository-code: "{REPO}"
+url: "{SITE}"
+version: "{version}"
+date-released: "{released}"
+keywords:
+  - embodied AI
+  - robotics
+  - safety
+  - benchmarks"""
+    bibtex = f"""@misc{{duan{released[:4]}safeembodiedai,
+  author = {{{last}, {first}}},
+  title = {{Awesome Safe Embodied {{AI}}}},
+  year = {{{released[:4]}}},
+  version = {{{version}}},
+  howpublished = {{GitHub research index}},
+  url = {{{archive}}}
+}}"""
+    return citation,cff,bibtex
+
+
+def website(data, counts, citation, index_bib):
     cats, papers = data['categories'], data['papers']
     def read(name):
         return (ROOT / 'web' / name).read_text(encoding='utf-8')
@@ -193,7 +229,7 @@ def website(data, counts, citation):
     fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css'),
                   SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','updates.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
-                  DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
+                  DATE=data['reviewed'], CITE=escape(citation), INDEXBIB=escape(index_bib), REPO=REPO, SITE=SITE, RELEASE=data['released'], CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
                   CATEGORIES=options((c['id'],c['short']) for c in cats),
                   METHODS=facets('methods'), TASKS=facets('task'), SYSTEMS=facets('system'), EVIDENCE=facets('evidence'),
@@ -263,8 +299,10 @@ def outputs(data):
     cats=data['categories']
     papers=sorted(data['papers'],key=lambda p:p['posted'],reverse=True)
     counts=Counter(p['categories'][0] for p in papers)
-    citation=f'{data["owner"]} ({data["reviewed"][:4]}). {TITLE}. Version {data["version"]}, local research index. Snapshot {data["reviewed"]}.'
-    yield 'docs/index.html', website(data,counts,citation)
+    citation,cff,index_bib=index_citations(data)
+    yield 'CITATION.cff',cff
+    yield 'docs/citation.bib',index_bib
+    yield 'docs/index.html', website(data,counts,citation,index_bib)
     yield 'docs/.nojekyll',''
     yield 'guide/benchmarks.md', benchmark_directory(data)
     yield 'guide/benchmarks-zh.md', benchmark_directory(data, True)
@@ -277,11 +315,12 @@ def outputs(data):
     heading = ('[Index](../README.md) · [Resources](resources.md) · [Review policy](../CONTRIBUTING.md) · [arXiv BibTeX](papers.bib) · [Published BibTeX](published.bib)\n\n'
                'Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.')
     readme = [f'# {TITLE}', f'**{SUB}**',
-              f'Local preview v{data["version"]} · {data["owner"]} (@{data["handle"]}) · Reviewed {data["reviewed"]}',
+              f'**[Explore the website]({SITE})** · [Benchmarks]({SITE}#benchmarks) · [Research planner]({SITE}#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)',
+              f'v{data["version"]} · [{data["owner"]}](https://github.com/{data["handle"]}) · Literature reviewed {data["reviewed"]}',
               f'Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["resources"])} resources**. '
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
-              '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
-              'Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
+              '[Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
+              'Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
               '## Benchmarks and leaderboards',
               '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
               f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',
@@ -361,7 +400,10 @@ def outputs(data):
                    '## Rebuild and check','Python 3.10+ with the standard library suffices.',
                    '```sh\npython tools/build.py\npython tools/build.py --check\npython tools/check_links.py\npython -m unittest discover -s tests\n```',
                    'Use `python tools/check_links.py --external` for an optional network audit. Edit [the catalog](data/catalog.json) or `web/` templates and rebuild. The site embeds its assets and supports the `/Awesome-Safe-Embodied-AI/` base path.',
-                   '## Citation',citation,f'Cite the version you consulted. The published bibliography has {len(published)} verified records. Its dates and bylines may differ from the {len(papers)} arXiv entries. This preview grants no project license.'])
+                   '## Citation', 'If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.',
+                   citation, '[Citation metadata](CITATION.cff) · [Download BibTeX]('+SITE+'citation.bib)',
+                   '```bibtex\n'+index_bib+'\n```',
+                   f'Cite the version you consulted. The published bibliography has {len(published)} verified records. Its dates and bylines may differ from the {len(papers)} arXiv entries. Third-party material remains subject to its original terms.'])
     yield 'README.md','\n\n'.join(readme)
     items=['# Resource index','[Index](../README.md) · [Benchmarks](benchmarks.md) · [评测基准与榜单](benchmarks-zh.md) · [Review policy](../CONTRIBUTING.md)',
            'Official project links. Check upstream terms and current versions before use.']
@@ -373,6 +415,7 @@ def outputs(data):
                 items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
     yield 'guide/resources.md','\n\n'.join(items)
     intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    intro=intro.replace('<button class="textlink" id="open-citation">引用本项目</button>', '[引用本项目](../README.md#citation)')
     intro=intro.replace('<button class="textlink" id="open-boards">评测基准与榜单</button>', '[评测基准与榜单](benchmarks-zh.md)')
     intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')
     intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')

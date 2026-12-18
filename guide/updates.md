@@ -37,11 +37,11 @@ The [GitHub Actions workflow](../.github/workflows/sync-leaderboards.yml) reques
 
 The job requests the same five feeds as the browser and stores the first five rows per track. It updates the catalog, both benchmark guides, the README summary and the embedded website together. The source date and the date of the last changed snapshot are separate from the editorial review date. A run with no changes creates no commit. A failed board keeps its previous snapshot. Valid boards can update, then the run reports the failures in the job summary. A failed build or test prevents a push.
 
-This workflow updates repository files only. Publishing a live GitHub Pages site requires a separate deployment configuration. [GitHub Pages publishing behavior](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [scheduled workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) apply.
+After a successful push the sync job calls the [Pages workflow](../.github/workflows/pages.yml) to deploy the checked site. [GitHub Pages publishing behavior](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [scheduled workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) apply.
 
 工作流放入 GitHub 默认分支并启用 Actions 后，计划每天北京时间 09:23 运行，也可选默认分支手动执行。任务可能延迟。需要允许工作流向默认分支写入。若分支保护或组织策略禁止直接推送，工作流会报告失败，保留仓库原状。
 
-每次核对四个榜单、五条赛道，各取前五。README 展示各赛道首条记录，双语指南与网站保留前五。单个榜单失败时沿用旧成绩，其他榜单通过校验后仍可更新，任务最终会标记失败并在摘要中列出原因。RoboDojo 两条赛道必须同时通过。成绩和来源日期都不变时不会创建提交。论文库和导读的人工核查日期保持独立。仓库更新不会自动部署 GitHub Pages，已经下载的 HTML 文件仍通过浏览器获取新成绩。
+每次核对四个榜单、五条赛道，各取前五。README 展示各赛道首条记录，双语指南与网站保留前五。单个榜单失败时沿用旧成绩，其他榜单通过校验后仍可更新，任务最终会标记失败并在摘要中列出原因。RoboDojo 两条赛道必须同时通过。成绩和来源日期都不变时不会创建提交。论文库和导读的人工核查日期保持独立。有数据变更并成功推送时，工作流会调用 GitHub Pages 部署流程。已经下载的 HTML 文件仍通过浏览器获取新成绩。
 
 ### Local checks · 本地核验
 
