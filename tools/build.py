@@ -191,7 +191,7 @@ def website(data, counts, citation):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
     fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css'),
-                  SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','updates.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -285,6 +285,7 @@ def outputs(data):
               '## Benchmarks and leaderboards',
               '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
               f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',
+              '[How automatic updates work · 榜单更新说明](guide/updates.md). The browser checks four leaderboards when the section is visible. The downloaded file and Markdown tables retain their dated examples.',
               '## Design your own research path',
               'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
               'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '

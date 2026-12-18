@@ -2,7 +2,7 @@
 
 **From Foundation Models to Safe Physical Interaction**
 
-Local preview v0.5 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
+Local preview v0.6 · Yue Duan (@Nommie00) · Reviewed 2026-12-18
 
 Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
@@ -15,6 +15,8 @@ Download the project and open `docs/index.html` locally. Pick a question or sear
 [Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)
 
 Explore 12 benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.
+
+[How automatic updates work · 榜单更新说明](guide/updates.md). The browser checks four leaderboards when the section is visible. The downloaded file and Markdown tables retain their dated examples.
 
 ## Design your own research path
 
@@ -112,6 +114,6 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 ## Citation
 
-Yue Duan (2026). Awesome Safe Embodied AI. Version 0.5, local research index. Snapshot 2026-12-18.
+Yue Duan (2026). Awesome Safe Embodied AI. Version 0.6, local research index. Snapshot 2026-12-18.
 
 Cite the version you consulted. The published bibliography has 69 verified records. Its dates and bylines may differ from the 100 arXiv entries. This preview grants no project license.

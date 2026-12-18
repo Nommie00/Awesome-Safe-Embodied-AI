@@ -1,5 +1,5 @@
 {
-  "version": "0.5",
+  "version": "0.6",
   "owner": "Yue Duan",
   "handle": "Nommie00",
   "reviewed": "2026-12-18",
@@ -6833,7 +6833,84 @@
       ],
       "paper": null,
       "checked": "2026-12-18",
-      "tables": []
+      "tables": [
+        {
+          "date": "2026-10-09",
+          "title": [
+            "Simulation · overall",
+            "仿真 · 综合表现"
+          ],
+          "cols": [
+            [
+              "Score ↑",
+              "得分 ↑"
+            ],
+            [
+              "SR % ↑",
+              "成功率 % ↑"
+            ]
+          ],
+          "rows": [
+            [
+              "VPP2",
+              39.26,
+              32.26
+            ],
+            [
+              "PhysicalRSI",
+              36.27,
+              31.38
+            ],
+            [
+              "Awomo-0.5",
+              35.34,
+              29.64
+            ]
+          ],
+          "notes": [
+            "RoboTwin mirror. Check the official board for newer submissions.",
+            "来源为 RoboTwin 镜像。最新提交以官方榜单为准。"
+          ]
+        },
+        {
+          "date": "2026-10-09",
+          "title": [
+            "Hardware · overall",
+            "真机 · 综合表现"
+          ],
+          "cols": [
+            [
+              "Score ↑",
+              "得分 ↑"
+            ],
+            [
+              "SR % ↑",
+              "成功率 % ↑"
+            ]
+          ],
+          "rows": [
+            [
+              "OpenWAM-α",
+              37.6,
+              24.4
+            ],
+            [
+              "Pi-05",
+              22.9,
+              12.8
+            ],
+            [
+              "InternVLA-A1",
+              12,
+              7.2
+            ]
+          ],
+          "notes": [
+            "RoboTwin mirror. Check the official board for newer submissions.",
+            "来源为 RoboTwin 镜像。最新提交以官方榜单为准。"
+          ]
+        }
+      ]
     },
     {
       "key": "behavior",

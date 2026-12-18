@@ -57,7 +57,7 @@ def directory(data, zh=False):
         return cn if zh else en
 
     parts = ['# '+t('Benchmarks and leaderboards','评测基准与榜单'),
-             '[Index](../README.md) · '+t('[中文](benchmarks-zh.md)','[English](benchmarks.md)'),
+             '[Index](../README.md) · '+t('[Update policy](updates.md)','[自动更新说明](updates.md)')+' · '+t('[中文](benchmarks-zh.md)','[English](benchmarks.md)'),
              t('Start with the question. Use a capability board for completion and a safety benchmark for violations. Only compare scores within a matched protocol. These are selected, dated results from the source teams. Follow the links for updates.',
                '先明确想测什么。能力榜看任务完成，安全基准看违规。仅在同一评测协议下比较数值。下表节选自项目方公开结果，最新成绩以官方链接为准。')]
     for b in data['benchmarks']:
@@ -67,7 +67,8 @@ def directory(data, zh=False):
                       b['protocol'][zh], '**'+t('Measures','指标')+'** · '+b['metric'][zh],
                       '**'+t('Limit','解读限制')+'** · '+b['caveat'][zh]])
         for table in b['tables']:
-            stamp = t('Updated ','官方更新 ')+table['date'] if table['date'] else t('Checked ','核查于 ')+b['checked']
+            stamp = t('Mirror updated ','镜像更新 ') if b['key']=='dojo' else t('Updated ','官方更新 ')
+            stamp = stamp+table['date'] if table['date'] else t('Checked ','核查于 ')+b['checked']
             parts.append('### '+table['title'][zh]+' · '+stamp)
             rows = [[t('Method','方法')]+[c[zh] for c in table['cols']], ['---']+['---:']*len(table['cols'])]
             for row in table['rows']:

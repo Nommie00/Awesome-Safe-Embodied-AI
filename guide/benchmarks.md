@@ -1,6 +1,6 @@
 # Benchmarks and leaderboards
 
-[Index](../README.md) · [中文](benchmarks-zh.md)
+[Index](../README.md) · [Update policy](updates.md) · [中文](benchmarks-zh.md)
 
 Start with the question. Use a capability board for completion and a safety benchmark for violations. Only compare scores within a matched protocol. These are selected, dated results from the source teams. Follow the links for updates.
 
@@ -106,6 +106,26 @@ Manipulation policies in simulation and on physical robots. The linked RoboTwin 
 **Measures** · Read the task score and success rate for each robot or capability.
 
 **Limit** · Keep simulation and hardware results apart. Check which platform and policy inputs were used.
+
+### Simulation · overall · Mirror updated 2026-10-09
+
+| Method | Score ↑ | SR % ↑ |
+| --- | ---: | ---: |
+| VPP2 | 39.26 | 32.26 |
+| PhysicalRSI | 36.27 | 31.38 |
+| Awomo-0.5 | 35.34 | 29.64 |
+
+RoboTwin mirror. Check the official board for newer submissions.
+
+### Hardware · overall · Mirror updated 2026-10-09
+
+| Method | Score ↑ | SR % ↑ |
+| --- | ---: | ---: |
+| OpenWAM-α | 37.60 | 24.40 |
+| Pi-05 | 22.90 | 12.80 |
+| InternVLA-A1 | 12.00 | 7.20 |
+
+RoboTwin mirror. Check the official board for newer submissions.
 
 ## BEHAVIOR Challenge 2025
 

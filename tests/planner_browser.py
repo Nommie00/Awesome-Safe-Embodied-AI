@@ -25,6 +25,8 @@ class Local(SimpleHTTPRequestHandler):
 def run(browser, url, width, out):
     context = browser.new_context(viewport={'width': width, 'height': 1040 if width>900 else 900},
                                   is_mobile=width<600, has_touch=width<600, accept_downloads=True)
+    # Run the original offline suite with foreground checks disabled.
+    context.add_init_script("localStorage.setItem('aseai.autocheck','off')")
     errors, network = [], []
     page = context.new_page()
     page.set_default_timeout(4000)
