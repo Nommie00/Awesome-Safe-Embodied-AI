@@ -187,7 +187,8 @@ def website(data, counts, citation):
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css'), SCRIPT=read('app.js') + '\n' + read('synthesis.js'), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -276,6 +277,11 @@ def outputs(data):
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
               '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
               'Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
+              '## Design your own research path',
+              'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
+              'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '
+              'Rewrite any question and export your plan as Markdown. Save the JSON draft before closing to resume later.',
+              '[Research worksheet · English and 中文](guide/planner.md)',
               '## From a safety claim to a physical test',
               '[Read the synthesis](guide/synthesis.md) · [中文研究导读](guide/synthesis-zh.md)',
               data['synthesis']['intro'][0]]
@@ -356,6 +362,7 @@ def outputs(data):
                 items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
     yield 'guide/resources.md','\n\n'.join(items)
     intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')
     intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')
     intro=intro.replace('<div id="zh-paths"></div>','\n'.join(chinese)+'\n\n[发表状态核验](versions.md)\n\n')
     yield 'guide/zh.md', '[返回首页](../README.md) · [精选解读](featured.md) · [资源](resources.md)\n\n'+re.sub('<[^>]+>','',intro.replace('<h2 id="modal-title">','# ').replace('<h3>','## ').replace('</h3>','\n\n').replace('</h2>','\n\n').replace('</p>','\n\n'))

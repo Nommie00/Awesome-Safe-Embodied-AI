@@ -365,6 +365,11 @@ el('modal').oncancel=e=>{e.preventDefault();closeDialog()};
 el('close').onclick=closeDialog;
 el('zh').onclick=()=>{
     openDialog(el('intro').innerHTML);
+    el('open-plan').onclick=()=>{
+        el('modal').close();
+        planner.open(true);
+        el('planner').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+    };
     el('open-research').onclick=()=>{
         el('modal').close();
         remember();

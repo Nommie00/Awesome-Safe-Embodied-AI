@@ -41,6 +41,12 @@ For each case, select three distinct papers with reading notes in first-posting 
 
 Add an English and Chinese `audit` question to every record with both a conditional guarantee and hardware evidence. Ask how to test a premise without implying the original paper did or did not measure it. Run [synthesis checks](tests/synthesis.js) in a fresh preview after the existing browser suites.
 
+## Research planner
+
+Keep the planner offline. Use catalog identifiers for suggested sources and label the grasping exercise as hypothetical. Task and method filters come from the catalog. Spell out the evidence proxies in the [worksheet](guide/planner.md). Preserve the distinction between a reader's proposed study and an author's findings.
+
+Run the optional [planner browser test](tests/planner_browser.py) with Python Playwright and its Chromium installed. It opens the standalone file and a temporary loopback preview. Pass a new output directory to save demonstration files. The test checks the existing browser suites, paper selection, manual edits, Markdown downloads, JSON round trips and rejection of malformed drafts.
+
 ## Checks
 
 ```sh
