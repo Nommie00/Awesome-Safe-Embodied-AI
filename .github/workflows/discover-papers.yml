@@ -58,6 +58,7 @@ jobs:
     needs: discover
     if: needs.discover.outputs.changed == 'true'
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
