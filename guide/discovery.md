@@ -1,6 +1,6 @@
 # Daily arXiv discovery · 每日论文
 
-[Browse candidates](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily) · [中文入口](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [Daily runs](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/actions/workflows/discover-papers.yml)
+[Search recent papers](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily) · [中文入口](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [Daily runs](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/actions/workflows/discover-papers.yml)
 
 ## What appears here
 
@@ -11,13 +11,15 @@ The [scheduled workflow](../.github/workflows/discover-papers.yml) checks one [c
 3. Exclude arXiv IDs and normalized titles already in the curated collection or retained batches. Show title matches first and sort ties by identifier. The order does not measure paper quality.
 4. Store up to 30 calendar days relative to the latest announcement in [a separate feed](../data/discovery.json). Use the date selector to revisit earlier batches. The page includes author-provided English abstracts. Open the linked arXiv record for subsequent revisions or withdrawals.
 
-These are unreviewed preprints. A match does not establish publication, novelty, reproducibility, hardware trials or safety. Check source details and follow the [editorial criteria](../CONTRIBUTING.md) before adding a paper to the main catalog. Once a paper enters the catalog it is hidden from the candidate view on rebuild.
+Matching preprints appear automatically. Search **Latest arXiv** on the homepage to search all saved dates, newest first. Select a date to narrow the results. The curated library has its own search and counts. Check the original record for publication status and evidence.
 
-## 更新与复核
+[Develop in a fork](../FORKING.md) to customize matching or add an independent model integration. The upstream project uses no language model.
 
-每天北京时间 14:37 计划运行一次。读者可以按公告日或主题浏览候选，搜索作者、标题、编号和摘要，查看场景词与安全线索。公告日采用 arXiv 原始日期，可能与投稿日不同。周末、假期或任务延迟时，最近一期可能早于今天。
+## 自动收录与搜索
 
-系统先排除修订稿，再要求机器人或具身场景与安全线索同时出现。标题命中优先展示，同组按编号排列。自动筛选会漏收或误收，不判断论文质量。首版覆盖五个分类，保留最近一期往前 30 个自然日内实际采集到的批次。候选预印本不会自动进入正式库、改变真机统计或被标记为已发表。
+计划每天北京时间 14:37 运行，匹配的论文自动展示。首页选择 **Latest arXiv** 即可跨日期检索。也可按公告日或主题浏览，搜索作者、标题、编号和摘要，查看场景词与安全线索。公告日采用 arXiv 原始日期，可能与投稿日不同。周末、假期或任务延迟时，最近一期可能早于今天。
+
+系统先排除修订稿，再要求机器人或具身场景与安全线索同时出现。标题命中优先展示，同组按编号排列。自动筛选会漏收或误收，不判断论文质量。首版覆盖五个分类，保留最近一期往前 30 个自然日内实际采集到的批次。每日论文和精选库分开统计。主项目不接入大模型，开发者可按 [Fork 开发指南](../FORKING.md) 在自己的副本中扩展。
 
 同一公告不会重复提交。上游无法访问或数据异常时保留上次结果，检查工作流日志后可手动重跑。RSS 只提供当前公告，错过的历史批次不会自动补齐。历史论文可能更名，引用或复现前请到 arXiv 核对最新版本、撤稿状态和正式出版信息。
 

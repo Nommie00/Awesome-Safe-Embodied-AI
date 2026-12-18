@@ -1,4 +1,4 @@
-"""Daily arXiv RSS discovery. Only descriptive metadata enters the review queue."""
+"""Daily arXiv RSS discovery. Match recent preprints by topic using descriptive metadata."""
 from argparse import ArgumentParser
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -130,7 +130,7 @@ def validate(feed):
             titles.add(key)
 
 
-def pending(feed,catalog):
+def without_curated(feed,catalog):
     """Exclude entries promoted into the curated collection, including renamed versions."""
     ids={p['id'] for p in catalog['papers']}
     titles={title_key(p['title']) for p in catalog['papers']}
@@ -144,7 +144,7 @@ def merge(feed,catalog,raw,today):
     stamp=day.isoformat()
     if feed['days'] and stamp<feed['days'][0]['date']:
         raise ValueError('Refusing to move the feed backwards')
-    existing=[b for b in pending(feed,catalog) if (day-date.fromisoformat(b['date'])).days<DAYS]
+    existing=[b for b in without_curated(feed,catalog) if (day-date.fromisoformat(b['date'])).days<DAYS]
     batch=existing.pop(0) if existing and existing[0]['date']==stamp else None
     if batch and count<batch['scanned']:
         raise ValueError('Refusing a truncated same-day response')
@@ -199,7 +199,7 @@ def main():
     result=merge(old,catalog,download(),datetime.now(timezone.utc).date())
     b=result['days'][0]
     report=(f"arXiv {b['date']} · {b['scanned']} announcements · {b['eligible']} new or cross-listed v1"
-            f" · {len(b['papers'])} candidates · "+('unchanged' if result==old else 'updated'))
+            f" · {len(b['papers'])} matching papers · "+('unchanged' if result==old else 'updated'))
     print(report)
     if os.getenv('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf8') as stream:

@@ -14,9 +14,13 @@ Open the website or download the project and open `docs/index.html` locally. Pic
 
 ## Daily arXiv discovery
 
-**[Browse candidates](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily)** · [每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [Screening rules](guide/discovery.md)
+**[Search recent papers](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily)** · [每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [How it works](guide/discovery.md)
 
-Latest announcement **2026-12-18** · 1,146 items · 756 new or cross-listed first versions · **15 candidates**. These automated matches await review and are excluded from the curated paper count.
+Latest announcement **2026-12-18** · 1,146 items · 756 new or cross-listed first versions · **15 matching papers**. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.
+
+[Fork this project](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/fork) · [Developer guide · Fork 开发指南](FORKING.md) · [Feed JSON](data/discovery.json)
+
+The upstream feed uses local matching rules without a language model or API key. You can build your own integrations in a fork.
 
 ## Benchmarks and leaderboards
 

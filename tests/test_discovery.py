@@ -6,7 +6,7 @@ from xml.sax.saxutils import escape
 import json
 from unittest.mock import patch
 from tools import build
-from tools.discovery import SOURCE, CATEGORIES, classify, merge, validate, pending
+from tools.discovery import SOURCE, CATEGORIES, classify, merge, validate, without_curated
 
 
 TODAY=date(2026,12,18)
@@ -47,7 +47,7 @@ class DiscoveryTests(TestCase):
         self.assertEqual((batch['scanned'],batch['eligible'],len(batch['papers'])),(6,4,2))
         self.assertEqual(feed,merge(feed,LIB,body,TODAY))
         promoted={'papers':[dict(id='2612.12502',title='Other'),dict(id='2001.12345',title='Failure Detection for robot arms')]}
-        self.assertEqual([],pending(feed,promoted)[0]['papers'])
+        self.assertEqual([],without_curated(feed,promoted)[0]['papers'])
         self.assertEqual([],merge(EMPTY,promoted,body,TODAY)['days'][0]['papers'])
 
     def test_window_and_empty_batch(self):
@@ -71,6 +71,18 @@ class DiscoveryTests(TestCase):
         embedded=json.loads(page.split('type="application/json">')[1].split('</script>')[0])
         self.assertEqual(len(embedded['papers']),len(data['papers']))
         self.assertEqual(embedded['discovery'],feed)
+
+    def test_public_search_and_fork_links(self):
+        data=json.loads((build.ROOT/'data/catalog.json').read_text(encoding='utf8'))
+        files=dict(build.outputs(data))
+        page=files['docs/index.html']
+        self.assertIn('id="quick-daily"',page)
+        self.assertIn('Latest arXiv',page)
+        self.assertIn('FORKING.md',page)
+        self.assertIn('[Fork this project]('+build.REPO+'/fork)',files['README.md'])
+        for label in ('Awaiting review','待人工复核','await review','篇候选'):
+            self.assertNotIn(label,files['README.md'])
+            self.assertNotIn(label,(build.ROOT/'web/daily.js').read_text(encoding='utf8'))
 
     def test_damaged_and_older_feed(self):
         first=merge(EMPTY,LIB,rss(item()),TODAY)

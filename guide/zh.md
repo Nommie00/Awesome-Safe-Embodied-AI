@@ -2,7 +2,7 @@
 
 # 中文导读
 
-[每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · 查看按主题筛出的 arXiv 新稿、入选线索和摘要。
+[每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · 搜索最新 arXiv 论文，查看摘要和匹配依据。
 
 [引用本项目](../README.md#citation) · 复制 BibTeX 或下载引用文件。引用研究结论时，请同时引用原论文。
 

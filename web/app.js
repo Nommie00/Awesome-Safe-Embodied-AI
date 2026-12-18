@@ -351,7 +351,16 @@ el('paths').innerHTML=paths.map(d=>`<a href="#papers?${esc(d.filters)}" data-pat
     <span class="label">${esc(d.label)} ↘</span>${esc(d.question)}</a>`).join('');
 el('quick').onsubmit=e=>{
     e.preventDefault();
-    startSearch('#papers?'+new URLSearchParams({query:el('term').value.trim()}));
+    const query=el('term').value.trim();
+    if(el('quick-daily').checked){
+        daily.restore(new URLSearchParams(),query);
+        save('daily','',true);
+        el('daily').scrollIntoView();
+        el('daily-search').focus({preventScroll:true});
+        remember();
+        return;
+    }
+    startSearch('#papers?'+new URLSearchParams({query}));
 };
 el('compare').onclick=compare;
 el('expand').onclick=()=>{

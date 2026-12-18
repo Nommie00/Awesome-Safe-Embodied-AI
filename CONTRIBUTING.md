@@ -71,4 +71,4 @@ Edit the benchmarks array in data/catalog.json. Keep keys and names stable for s
 
 For each excerpt, match every row to the cited source. State the split, units, metric direction and any differences in inputs or trial counts. Keep simulation and hardware results in separate tables. Describe the comparison limits in both languages. Run the offline checks above and the browser suite with python tests/planner_browser.py using Playwright and Chromium.
 
-The index does not redistribute articles or grant a project license. Keep all third-party credits and conditions with their sources.
+See [Fork development](FORKING.md) for permission to extend the code in your own fork. The daily feed runs without an LLM. Keep model integrations in independent forks. Third-party material remains subject to its original terms.

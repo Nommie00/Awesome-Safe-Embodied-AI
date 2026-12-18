@@ -306,7 +306,7 @@ def outputs(data):
     yield 'docs/citation.bib',index_bib
     feed=json.loads(discovery.FILE.read_text(encoding='utf8'))
     discovery.validate(feed)
-    feed['days']=discovery.pending(feed,data)
+    feed['days']=discovery.without_curated(feed,data)
     latest=feed['days'][0]
     yield 'docs/index.html', website(data,counts,citation,index_bib,feed)
     yield 'docs/.nojekyll',''
@@ -328,8 +328,10 @@ def outputs(data):
               '[Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
               'Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
               '## Daily arXiv discovery',
-              f'**[Browse candidates]({SITE}#daily)** · [每日论文]({SITE}#daily?lang=zh) · [Screening rules](guide/discovery.md)',
-              f'Latest announcement **{latest["date"]}** · {latest["scanned"]:,} items · {latest["eligible"]:,} new or cross-listed first versions · **{len(latest["papers"])} candidates**. These automated matches await review and are excluded from the curated paper count.',
+              f'**[Search recent papers]({SITE}#daily)** · [每日论文]({SITE}#daily?lang=zh) · [How it works](guide/discovery.md)',
+              f'Latest announcement **{latest["date"]}** · {latest["scanned"]:,} items · {latest["eligible"]:,} new or cross-listed first versions · **{len(latest["papers"])} matching papers**. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.',
+              f'[Fork this project]({REPO}/fork) · [Developer guide · Fork 开发指南](FORKING.md) · [Feed JSON](data/discovery.json)',
+              'The upstream feed uses local matching rules without a language model or API key. You can build your own integrations in a fork.',
               '## Benchmarks and leaderboards',
               '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
               f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',

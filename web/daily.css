@@ -27,3 +27,9 @@
 #daily-search{grid-column:1/-1;font-size:16px}
 #daily-results h3{font-size:21px}
 }
+.quick-scope{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;margin-top:21px;font-size:14px;color:var(--muted)}
+.quick-scope label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.quick-scope input{accent-color:var(--teal);margin:0;height:15px;width:15px}
+.quick-scope label:has(:checked){color:var(--teal);font-weight:600}
+.quick-scope+#quick{margin-top:10px}
+@media(max-width:380px){.quick-scope{font-size:13px;gap:6px 12px}}
