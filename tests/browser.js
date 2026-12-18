@@ -44,12 +44,28 @@
         for(const b of document.querySelectorAll('[data-view]')) {
             b.click();
             for (const a of document.querySelectorAll('[data-area]')) {
+                if (+a.querySelector('b').textContent===0) {
+                    check(!a.hasAttribute('href') && a.getAttribute('aria-disabled')==='true','empty area');
+                    continue;
+                }
                 history.replaceState(null,'',a.hash);
                 restore();
                 check(+a.querySelector('b').textContent===parseInt(el('count').textContent,10),'map '+a.hash);
             }
         }
         document.querySelector('[data-view]').click();
+        for (const a of document.querySelectorAll('[data-path]')) {
+            history.replaceState(null,'',a.hash);
+            restore(true);
+            check(parseInt(el('count').textContent,10)>0 && !!el('pair'),'path '+a.hash);
+            const pair=el('pair').dataset.pair.split(',');
+            while (!el('more').hidden) el('more').click();
+            check(pair.every(id=>document.querySelector('[data-pick="'+id+'"]')),'pair in results '+a.hash);
+            comparison(pair);
+            check(el('batch').textContent===pair.map(i=>byId.get(i).bib).join('\n\n'),'batch '+a.hash);
+            check(el('modal').scrollWidth<=el('modal').clientWidth+1,'comparison width '+a.hash);
+            el('modal').close();
+        }
         history.replaceState(null,'','#papers');
         restore();
         for(const [a,b] of [['HRI','人机交互'],['HRC','人机协作'],['MPC','模型预测控制'],['CBF','控制屏障函数']]) {
@@ -63,6 +79,14 @@
         set('query','no_result_987654');
         check(el('again') && el('more').hidden,'empty');
         set('query','');
+        set('code',true);
+        set('real',true);
+        count(p=>p.hardware&&p.assets.code,'code and hardware');
+        set('real',false);
+        set('code',false);
+        set('action',true);
+        count(p=>['Action filtering','Controller takeover'].includes(p.stage),'action filtering');
+        set('action',false);
         while (!el('more').hidden && el('results').childElementCount<papers.length) el('more').click();
         const buttons=document.querySelectorAll('.entry h3 button');
         check(buttons.length===papers.length,'pagination');

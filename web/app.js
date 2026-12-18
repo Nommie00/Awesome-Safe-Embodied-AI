@@ -1,16 +1,22 @@
 'use strict';
 const el = id => document.getElementById(id);
-const {papers, categories, resources, aliases} = JSON.parse(el('catalog').textContent);
+const {papers, categories, resources, aliases, paths} = JSON.parse(el('catalog').textContent);
+const byId = new Map(papers.map(p=>[p.id,p]));
+const offline = !/^https?:$/.test(location.protocol);
+const share = hash => offline ? hash : new URL(hash,location.href).href;
+const statusOf = p => p.publication ? 'Published '+p.publication.year :
+    p.versionCheck ? 'Preprint · venue unverified' : 'Publication unverified';
+let picks = [];
 const cat = n => categories[n-1];
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link = (url, label) => `<a target="_blank" rel="noopener noreferrer" href="${esc(url)}">${esc(label)} ↗</a>`;
 const trigger = (p, label) => `<button data-id="${p.id}">${esc(label)}</button>`;
 const names = p => p.authors.length > 3 ? p.authors.slice(0,3).join(', ') + ' et al.' : p.authors.join(', ');
 const meta = p => `<div class="meta">arXiv ${p.posted.slice(0,4)}${p.publication ? ` · Published ${p.publication.year}` : ''} · ${esc(cat(p.categories[0]).short)}
-    <span>${[p.evidence,p.hardware && 'Hardware',p.license && 'Open source'].filter(Boolean).join(' · ')}</span></div>`;
+    <span>${[p.evidence,p.hardware && 'Hardware',p.simulation && 'Simulation',p.license ? 'Open source' : p.assets.code && 'Code'].filter(Boolean).join(' · ')}</span></div>`;
 
 const flags = {featured:'reading',real:'hardware',open:'license',guarantee:'conditions'};
-const controls = ['query','area','basis','year','method','task','system','evidence',...Object.keys(flags),'primary','order','kind'];
+const controls = ['query','area','basis','year','method','task','system','evidence',...Object.keys(flags),'code','action','primary','order','kind'];
 const defaults = Object.fromEntries(controls.map(k=>[k,el(k).value]));
 const isCheck = k => el(k).type==='checkbox';
 const published = () => el('basis').value==='published';
@@ -20,7 +26,7 @@ const fmt = s => s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const synonyms = aliases.map(group=>group.map(fmt));
 const searchable = new Map(papers.map(p=>{
     const values = [p.id,p.title,...p.authors,...p.tags,p.summary,p.venue,p.platform,p.task,p.system,
-        ...p.methods,p.evidence,p.publication?.title,...(p.publication?.authors || []),p.publication?.doi,
+        ...p.methods,p.stage,p.conditions,p.evidence,p.publication?.title,...(p.publication?.authors || []),p.publication?.doi,
         p.hardware && 'hardware',p.simulation && 'simulation',p.license && 'open source',p.assets.code && 'code'];
     const fields = values.filter(Boolean).map(value=>' '+fmt(value)+' ');
     const words = new Set(fields.join(' ').split(/\s+/));
@@ -63,19 +69,34 @@ function showPapers() {
         (!el('method').value || p.methods.includes(el('method').value)) &&
         ['task','system','evidence'].every(k=>!el(k).value || p[k]===el(k).value) &&
         Object.entries(flags).every(([id,key])=>!el(id).checked || p[key]) &&
+        (!el('code').checked || p.assets.code) &&
+        (!el('action').checked || ['Action filtering','Controller takeover'].includes(p.stage)) &&
         terms.every(test=>test(searchable.get(p.id))));
     const order = el('order').value;
     matches.sort((a,b)=>order==='az' ? a.title.localeCompare(b.title,'en') :
         dateKey(a).localeCompare(dateKey(b))*(order==='old' ? 1 : -1));
     el('scope').innerHTML = area ? `<h3>${esc(cat(area).name)}</h3><p>${esc(cat(area).question)}</p>` : '';
+    const params=filterParams();
+    const path=paths.find(d=>d.filters===String(params));
+    if (path) el('scope').innerHTML=`<h3>${esc(path.question)}</h3><p>${esc(path.hint)}</p>
+        <button id="pair" class="textlink" data-pair="${path.examples.join(',')}">Compare ${path.examples.map(i=>esc(byId.get(i).tags[0])).join(' &amp; ')} →</button>`;
+    el('active').innerHTML=[...params.keys()].map(k=>{
+        const f=el(k);
+        const label=isCheck(k)?f.parentNode.textContent.trim():f.selectedOptions?.[0].textContent || f.value;
+        return `<button class="outline" data-drop="${k}" aria-label="Remove ${esc(label)}">${esc(label)} ×</button>`;
+    }).join('');
+    el('filtersLink').textContent=share('#papers'+(params.size?'?'+params:''));
+    el('filtersLink').hidden=true;
+    el('copyFilters').nextElementSibling.textContent='';
     el('count').textContent = `${matches.length} of ${papers.length} papers`;
     el('results').innerHTML = matches.slice(0,limit).map(p => `<article class="entry">
         <div>${meta(p)}<h3>${trigger(p,p.title)}</h3>
-        <p class="author">${esc(names(p))} · ${esc(p.venue || 'arXiv')}</p>
-        <p>${esc(p.summary)}</p></div>
+        <p class="author">${esc(names(p))} · ${esc(p.venue || statusOf(p))}</p>
+        <p><b>${esc(p.stage)}</b> · ${esc(p.summary)}</p></div>
         <aside>${link(p.paper,'Paper')}${p.assets.code ? link(p.assets.code,'Code') : ''}
-        ${trigger(p,p.reading ? 'Read note →' : 'Details →')}</aside></article>`).join('') ||
-        '<div id="empty">No matching papers. Try a shorter query or <button class="textlink" id="again">clear all filters</button>.</div>';
+        ${trigger(p,p.reading ? 'Read note →' : 'Details →')}${pickButton(p)}</aside></article>`).join('') ||
+        '<div id="empty"><strong>No matching papers.</strong> Remove one filter above or <button class="textlink" id="again">reset the search</button>. Selected papers stay in your comparison.</div>';
+    syncPicks();
     el('more').hidden = matches.length<=limit;
     el('more').textContent = `Show ${Math.min(8,Math.max(0,matches.length-limit))} more papers ↓`;
 }
@@ -86,6 +107,7 @@ function showResources() {
         ${link(r.url,r.name)}<p>${esc(r.summary)}</p>${r.paper ? trigger({id:r.paper},'Related paper →') : ''}</article>`).join('');
 }
 function openDialog(html) {
+    el('modal').classList.remove('wide');
     el('detail').innerHTML = html;
     el('modal').showModal();
     el('modal').scrollTop=0;
@@ -117,18 +139,20 @@ function showDetail(p) {
         ['Paper',p.paper],['Venue record',p.record],...Object.entries(p.assets).map(([key,url])=>[key[0].toUpperCase()+key.slice(1),url])
     ];
     const tests=[p.hardware && 'Hardware',p.simulation && 'Simulation'].filter(Boolean);
-    const local=!/^https?:$/.test(location.protocol);
     const anchor='#papers?paper='+p.id;
     openDialog(`${meta(p)}<h2 id="modal-title">${esc(p.title)}</h2><p class="author">${esc(p.authors.join(', '))}</p>
-        <p>arXiv · ${p.posted} &nbsp; / &nbsp; ${esc(p.venue || 'Venue unverified')}</p>
+        <p>arXiv · ${p.posted} &nbsp; / &nbsp; ${esc(p.venue || statusOf(p))}</p>
         <div class="links">${fields.filter(([,u])=>u).map(([k,u])=>link(u,k)).join('')}</div>
-        <button class="textlink" data-copy="anchor">${local?'Copy offline anchor':'Copy paper link'}</button> <span role="status"></span>
-        <code hidden id="anchor">${esc(local?anchor:new URL(anchor,location.href).href)}</code>
-        <p>${esc(p.summary)}</p>
+        <button class="textlink" data-copy="anchor">${offline?'Copy offline anchor':'Copy paper link'}</button> <span role="status"></span>
+        <code hidden id="anchor">${esc(share(anchor))}</code>
+        ${pickButton(p)}
+        <p><strong>${esc(p.stage)}</strong> · ${esc(p.summary)}</p>
+        ${p.limit?`<p><strong>Limits.</strong> ${esc(p.limit)}</p>`:''}
+        ${p.versionCheck?`<p class="condition"><strong>Preprint ${p.revision.version} · checked ${p.versionCheck.checked}</strong><br>${esc(p.versionCheck.note)} ${p.versionCheck.forum?link(p.versionCheck.forum,'OpenReview'):''}</p>`:''}
         ${d ? `<section><h3>${esc(d.question)}</h3>${[['Problem',d.problem],['Method',d.method],['Findings',d.results],['Limits',d.limits]].map(([key,value])=>`<p><strong>${key}.</strong> ${esc(value)}</p>`).join('')}</section>` : ''}
         ${p.conditions ? `<p class="condition"><strong>${p.evidence} guarantee.</strong> ${esc(p.conditions)}</p>` : ''}
         <section><h3>Evidence record</h3>
-        <p>${link(p.paper,'Source')} · ${esc(p.locator)}</p>
+        <p>${link(p.assets['full text']||p.paper,'Source')} · ${esc(p.locator)}</p>
         <p>${esc(p.categories.map(i=>cat(i).name).join(' / '))}</p>
         <p>${esc([p.task,...p.methods,...p.tags].join(' · '))}</p>
         <p>${esc([...tests,p.platform].filter(Boolean).join(' · ') || 'Platform unverified')}</p>
@@ -149,30 +173,95 @@ function showMap(view) {
         const n=totals[Number(a.dataset.area)-1];
         a.querySelector('b').textContent=n;
         a.querySelector('i').style.width=(100*n/Math.max(1,...totals))+'%';
-        a.href='#papers?area='+a.dataset.area+'&primary=1'+(view?'&'+view+'=1':'');
+        if (n) a.href='#papers?area='+a.dataset.area+'&primary=1'+(view?'&'+view+'=1':'');
+        else a.removeAttribute('href');
+        a.setAttribute('aria-disabled',String(!n));
     });
 }
 const parts=()=>location.hash.slice(1).split('?');
-function save(section, paper='', push=false) {
+const pickButton=p=>`<button class="outline pick" data-pick="${p.id}" aria-label="Compare ${esc(p.title)}">+ Compare</button>`;
+const short=p=>p.tags[0].length<22?p.tags[0]:p.authors[0].split(' ').at(-1)+' '+p.posted.slice(0,4);
+function syncPicks() {
+    const n=picks.length;
+    el('basket').hidden=!n;
+    el('compare').disabled=n<2;
+    el('pickedCount').textContent=n===1?'Pick one more':n+' of 3';
+    el('picks').innerHTML=picks.map(id=>`<button title="${esc(byId.get(id).title)}"
+        aria-label="Remove ${esc(byId.get(id).title)}" data-remove="${id}">${esc(short(byId.get(id)))} ×</button>`).join('');
+    document.querySelectorAll('[data-pick]').forEach(b=>{
+        const on=picks.includes(b.dataset.pick);
+        b.disabled=!on && n===3;
+        b.setAttribute('aria-pressed',String(on));
+        b.textContent=on?'✓ Selected':b.disabled?'3 selected':'+ Compare';
+    });
+    if (el('pair')) el('pair').hidden=!!n;
+}
+function comparison(ids) {
+    const list=ids.map(id=>byId.get(id));
+    const unknown='Unverified';
+    const rows=[
+        ['Task',p=>esc(p.task)],
+        ['Intervention / focus',p=>esc(p.stage)],
+        ['Platform',p=>esc(p.platform||unknown)],
+        ['Simulation',p=>p.simulation?'Reported':unknown],
+        ['Hardware',p=>p.hardware?'Reported':unknown],
+        ['Safety evidence',p=>`<b>${p.evidence}</b> · ${esc(p.summary)}`],
+        ['Guarantee & assumptions',p=>esc(p.conditions||'Guarantee unverified')],
+        ['Limits',p=>esc(p.reading?.limits||p.limit||unknown)],
+        ['Code & license',p=>p.assets.code?link(p.assets.code,'Code')+' · '+esc(p.license||'License unverified'):unknown],
+        ['Source',p=>link(p.assets['full text']||p.paper,'Paper')+' · '+esc(p.locator)],
+        ['Publication',p=>p.publication?link(p.record,p.venue)+' · '+statusOf(p):esc(p.venue||statusOf(p))]
+    ];
+    const anchor=share('#papers?compare='+ids.join(','));
+    openDialog(`<div class="compare-head"><div><div class="label">Evidence review &nbsp; / &nbsp; ${list.length} papers</div>
+        <h2 id="modal-title">Paper comparison</h2></div>
+        <div><button class="textlink" data-copy="pairLink">${offline?'Copy offline anchor':'Copy comparison link'}</button>
+        <span role="status"></span></div></div><code hidden id="pairLink">${esc(anchor)}</code>
+        <p>Trials and guarantees can cover different systems. Unverified fields indicate gaps in this index.</p>
+        <div class="matrix" role="table" aria-label="Evidence comparison" style="--n:${list.length}">
+        <div role="row" class="titles"><div role="columnheader">Paper</div>${list.map((p,i)=>`<div role="columnheader">
+        <span class="label">${i+1} &nbsp; ${esc(short(p))} · arXiv ${p.posted.slice(0,4)}</span><strong>${esc(p.title)}</strong>
+        <button class="textlink" aria-label="Remove ${esc(p.title)}" data-remove="${p.id}">Remove ×</button></div>`).join('')}</div>
+        ${rows.map(([name,format])=>`<div role="row"><div role="rowheader">${name}</div>${list.map((p,i)=>`<div role="cell"><span class="mobileKey" aria-hidden="true">${i+1} · ${esc(short(p))}</span>${format(p)}</div>`).join('')}</div>`).join('')}</div>
+        <details><summary>Export all ${list.length} arXiv citations</summary>${citation('batch','arXiv BibTeX',list.map(p=>p.bib).join('\n\n'))}</details>`);
+    el('modal').classList.add('wide');
+}
+function filterParams() {
     const params=new URLSearchParams();
     for (const k of controls) {
+        if (k==='kind') continue;
         if (isCheck(k)) {
             if (el(k).checked) params.set(k,'1');
         } else if (el(k).value!==defaults[k]) params.set(k,el(k).value);
     }
-    if (limit>8) params.set('limit',limit);
-    if (paper) params.set('paper',paper);
-    const hash='#'+section+(params.size?'?'+params:'');
-    history[push?'pushState':'replaceState']({modal:!!paper},'',hash);
+    return params;
 }
-function restore(initial=false) {
+function remember() {
+    history.replaceState({...history.state,y:scrollY},'');
+}
+function save(section, paper='', push=false, compare=false) {
+    if (push) remember();
+    const params=filterParams();
+    if (el('kind').value) params.set('kind',el('kind').value);
+    if (limit>8) params.set('limit',limit);
+    if (picks.length) params.set(compare?'compare':'pick',picks.join(','));
+    if (paper) params.set('paper',paper);
+    const hash='#'+(section||'top')+(params.size?'?'+params:'');
+    const modal=(compare||!!paper) && (push||history.state?.modal);
+    history[push?'pushState':'replaceState']({modal,y:scrollY},'',hash);
+}
+function restore(initial=false, keepSelection=false) {
     const [section,query]=parts();
     const params=new URLSearchParams(query);
-    const p=papers.find(item=>item.id===params.get('paper'));
+    const p=byId.get(params.get('paper'));
     const wasOpen=el('modal').open;
     if (wasOpen) el('modal').close();
-    // Returning from a modal preserves the triggering button and scroll position.
-    if (!wasOpen || initial) {
+    const comparing=params.has('compare');
+    if (comparing || (initial && !keepSelection)) {
+        picks=[...new Set((params.get(comparing?'compare':'pick')||'').split(',').filter(id=>byId.has(id)))].slice(0,3);
+    }
+    // Keep the invoking element in place on the return from a dialog.
+    if (!wasOpen || initial || comparing || p) {
         for (const k of controls) {
             if (k==='year') updateYears('');
             const field=el(k);
@@ -186,8 +275,11 @@ function restore(initial=false) {
         showPapers();
         showResources();
     }
-    if (initial && query) el(section)?.scrollIntoView();
+    if (history.state?.y!=null) scrollTo(0,history.state.y);
+    else if (section) el(section)?.scrollIntoView();
     if (p) showDetail(p);
+    else if (comparing && picks.length>=2) comparison(picks);
+    else if (!initial && !keepSelection && (picks.length || params.has('pick'))) save(section);
 }
 function closeDialog() {
     if (history.state?.modal) history.back();
@@ -201,9 +293,62 @@ function filter() {
     showPapers();
     save('papers');
 }
+function startSearch(hash) {
+    if (el('modal').open) el('modal').close();
+    remember();
+    history.pushState(null,'',hash);
+    restore(true,true);
+    save('papers');
+    el('query').focus({preventScroll:true});
+    el('papers').scrollIntoView();
+    remember();
+}
+function compare() {
+    save(parts()[0]||'papers','',true,true);
+    comparison(picks);
+}
+function togglePick(id,button) {
+    if (picks.includes(id)) picks=picks.filter(i=>i!==id);
+    else if (picks.length<3) picks.push(id);
+    syncPicks();
+    if (el('modal').open && el('modal').classList.contains('wide')) {
+        if (picks.length<2) return closeDialog();
+        comparison(picks);
+        el('close').focus();
+        save(parts()[0],'',false,true);
+    } else {
+        save(parts()[0],new URLSearchParams(parts()[1]).get('paper'));
+        if (button.dataset.remove) {
+            const next=el('picks').firstElementChild || document.querySelector(`[data-pick="${id}"]`) || el('query');
+            next.focus({preventScroll:true});
+        }
+    }
+}
+el('paths').innerHTML=paths.map(d=>`<a href="#papers?${esc(d.filters)}" data-path>
+    <span class="label">${esc(d.label)} ↘</span>${esc(d.question)}</a>`).join('');
+el('quick').onsubmit=e=>{
+    e.preventDefault();
+    startSearch('#papers?'+new URLSearchParams({query:el('term').value.trim()}));
+};
+el('compare').onclick=compare;
+el('expand').onclick=()=>{
+    const on=el('expand').getAttribute('aria-expanded')!=='true';
+    el('expand').setAttribute('aria-expanded',String(on));
+    el('expand').textContent=on?'Fewer filters ↑':'More filters ↓';
+};
+el('clearPicks').onclick=()=>{
+    picks=[];
+    syncPicks();
+    save(parts()[0]);
+    el('query').focus({preventScroll:true});
+};
 el('modal').oncancel=e=>{e.preventDefault();closeDialog()};
 el('close').onclick=closeDialog;
-el('zh').onclick=()=>openDialog(el('intro').innerHTML);
+el('zh').onclick=()=>{
+    openDialog(el('intro').innerHTML);
+    el('zh-paths').innerHTML=paths.map(d=>`<p><a class="textlink" data-path href="#papers?${esc(d.filters)}">${esc(d.zh)} ↘</a></p>`).join('');
+};
+
 el('filters').onsubmit=e=>e.preventDefault();
 el('filters').oninput=e=>{
     if (e.target.id==='basis') updateYears(el('year').value);
@@ -225,6 +370,23 @@ el('more').onclick=()=>{
 el('kind').onchange=()=>{showResources();save('resources')};
 document.addEventListener('click',event=>{
     const target=event.target;
+    const id=target.dataset.pick || target.dataset.remove;
+    if (id) return togglePick(id,target);
+    if (target.dataset.pair) {
+        picks=target.dataset.pair.split(',');
+        syncPicks();
+        el('compare').focus({preventScroll:true});
+        return compare();
+    }
+    const drop=target.dataset.drop;
+    if (drop) {
+        if (isCheck(drop)) el(drop).checked=false;
+        else el(drop).value=defaults[drop];
+        if (drop==='basis') updateYears('');
+        filter();
+        (el(drop).offsetWidth ? el(drop) : el('expand')).focus();
+        return;
+    }
     const button=target.closest('[data-id]');
     if (button) {
         const section=button.closest('section').id;
@@ -238,17 +400,19 @@ document.addEventListener('click',event=>{
     if (a && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
         event.preventDefault();
         const section=a.hash.slice(1).split('?')[0];
-        if (a.hasAttribute('data-area')) {
-            history.pushState(null,'',a.hash);
-            restore();
-            el('area').focus({preventScroll:true});
+        if (a.hasAttribute('data-area') || a.hasAttribute('data-path')) {
+            startSearch(a.hash);
+            if (a.hasAttribute('data-area') && el('area').offsetWidth) el('area').focus({preventScroll:true});
         } else {
             save(section,'',true);
             if (section==='papers') el('query').focus({preventScroll:true});
         }
         el(section).scrollIntoView();
+        remember();
     }
 });
+history.scrollRestoration='manual';
 window.addEventListener('popstate',()=>restore());
+window.addEventListener('pagehide',remember);
 showMap('');
 restore(true);

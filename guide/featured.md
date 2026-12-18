@@ -4,9 +4,97 @@
 
 Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.
 
-16 unique papers.
+23 unique papers.
 
-### [SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models](https://arxiv.org/abs/2606.00773)
+### arXiv 2612.02811
+
+**[Trust-Aware Safe Manipulator Control in Robot-To-Human Handovers](https://arxiv.org/abs/2612.02811)**
+
+Ariana Spalter, Maria Charitidou, John S. Baras, Laura M. Hiatt
+
+arXiv 2026-12-01 · Venue unverified
+
+Uses a model of perceived danger and performance to modulate motion conservatism during object transfer.
+
+[Physical interaction](07.md) · handover · trust · human–robot interaction · HRI
+
+Human interaction · Human interaction · Action filtering · Formal · Hardware · Simulation · Two Kinova3 arms, one teleoperated · [Full Text](https://arxiv.org/html/2612.02811v1)
+
+**Evidence** — Theorem 2, equations 21–22, Figure 1b and Table I (v1)
+
+**Conditions** — Theorem 2 requires initialization in the inner set of Eq. 22, the low-level tracking bound, the specified trust weights, continuous QP feasibility and the barrier gradient bound. Human motion must permit that feasibility.
+
+[Version review](versions.md#arxiv-261202811)
+
+**Whose trust changed during the handover?**
+
+A controller may allow a faster approach than a collaborator would prefer. The paper asks how a trust variable could change the separation margin.
+
+Trust-aware TRIK adapts the barrier using modeled performance and perceived danger. Theorem 2 relates the kinematic command to tracking by the arm.
+
+In Table I, average completion time falls between TRIK and speed and separation monitoring. The trust values are computed from the model.
+
+**Evidence limits** — The collaborator controlled a second arm. A change in computed trust cannot establish how a human recipient actually felt.
+
+### arXiv 2606.13203
+
+**[Embedding ISO 10218 Safety Compliance in Robots via Control Barrier Functions for Human-Robot Collaboration](https://arxiv.org/abs/2606.13203)**
+
+Federico Parma, Cesare Tonola, Nicola Pedrocchi, Manuel Beschi
+
+arXiv 2026-06-11 · Venue unverified
+
+Predicts minimum separation during braking and compares speed scaling with filtering a nominal tracking controller.
+
+[Physical interaction](07.md) · [Control & verification](06.md) · human–robot collaboration · separation monitoring · CBF · HRC · HRI
+
+Human interaction · Barrier functions · Human interaction · Action filtering · Empirical · Hardware · Simulation · UR10e with ZED 2 and Inxpect X-300 · [Full Text](https://arxiv.org/html/2606.13203v1)
+
+**Evidence** — Sections V-A, V-C–D and Figure 4 (v1)
+
+[Version review](versions.md#arxiv-260613203)
+
+**Did the robot maintain separation while braking?**
+
+The minimum separation may occur after braking starts. A controller must anticipate where the person will be during the stop.
+
+The paper compares a constrained tracking controller and task scaling with an industrial baseline, using predicted separation during braking.
+
+Figure 4 includes intervals of negative barrier value while the end effector still approaches the person. The simulated productivity comparison in Section V-C measures a different outcome.
+
+**Evidence limits** — The prediction uses constant human acceleration and a buffer. Corrective motion can begin after the margin is lost. Compliance requires separate assessment.
+
+### arXiv 2606.07193
+
+**[Shield-Loco: Shielding Locomotion Policies with Predictive Safety Filtering](https://arxiv.org/abs/2606.07193)**
+
+Aditya Shirwatkar, Sebastian Sanokowski, Shishir Kolathaya, Aaron Johnson, Majid Khadiv
+
+arXiv 2026-06-05 · Venue unverified
+
+Searches for safer sequences of footholds when a physics rollout predicts collision along the nominal sequence.
+
+[Physical interaction](07.md) · [Control & verification](06.md) · Shield-Loco · locomotion · safety filter
+
+Locomotion · Runtime monitoring · Action filtering · Empirical · Hardware · Simulation · Unitree Go2 and MuJoCo · BSD-3-Clause · [Full Text](https://arxiv.org/html/2606.07193v1) · [Code](https://github.com/Atarilab/ShieldLoco)
+
+**Evidence** — Sections 4.1–4.2, Figure 5 and Section 5 (v1)
+
+[Version review](versions.md#arxiv-260607193)
+
+**Can the robot change its next foothold in time?**
+
+A locomotion policy can follow a command yet step on clutter. Stopping the whole gait may be unnecessary.
+
+Shield-Loco simulates candidate contact sequences and replaces the nominal targets when it predicts a collision.
+
+Figure 5 shows a Go2 stepping into a gap and steering around a box. Check the hardware keyframes separately from the simulated violation rates.
+
+**Evidence limits** — The hardware used a tethered optimizer on an external PC. A local search can miss a safe sequence or return an unsafe one.
+
+### arXiv 2606.00773
+
+**[SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models](https://arxiv.org/abs/2606.00773)**
 
 Jialiang Fan, Weizhe Xu, Zijun Wang, Oleg Sokolsky, Insup Lee, Fanxin Kong
 
@@ -16,7 +104,7 @@ Separates the frequency of unsafe episodes from the depth of the worst violation
 
 [Evaluation](08.md) · [Model safety](02.md) · SafeVLA-Bench · VLA · violation severity
 
-Manipulation · Foundation models · Benchmarking · Empirical · Simulation · LIBERO and RoboCasa-365 · [Project](https://safevla.org) · [Full Text](https://arxiv.org/html/2606.00773v3)
+Manipulation · Foundation models · Benchmarking · Evaluation · Empirical · Simulation · LIBERO and RoboCasa-365 · [Project](https://safevla.org) · [Full Text](https://arxiv.org/html/2606.00773v3)
 
 **Evidence** — Tables 2–3 and Appendix A.6 (v3)
 
@@ -30,7 +118,65 @@ The LIBERO comparison uses 200 rollouts per model per suite. The authors report 
 
 **Evidence limits** — The rates reflect the chosen thresholds and simulated tasks. They should not be converted into physical injury probabilities or compared across suites without checking which clauses were active.
 
-### [Safe Autonomous Environmental Contact for Soft Robots using Control Barrier Functions](https://arxiv.org/abs/2504.14755)
+### arXiv 2605.12386
+
+**[SafeManip: A Property-Driven Benchmark for Temporal Safety Evaluation in Robotic Manipulation](https://arxiv.org/abs/2605.12386)**
+
+Chengyue Huang, Khang Vo Huynh, Mellon M. Zhang, Sebastian Elbaum, Zsolt Kira, Lu Feng
+
+arXiv 2026-05-12 · Venue unverified
+
+Measures violations per triggered obligation so successful final states cannot conceal unsafe action sequencing.
+
+[Evaluation](08.md) · [Physical interaction](07.md) · SafeManip · LTLf · manipulation · VLA
+
+Manipulation · Foundation models · Benchmarking · Temporal logic · Evaluation · Empirical · Simulation · RoboCasa365 and LIBERO · [Full Text](https://arxiv.org/html/2605.12386v3) · [Project](https://hvkhcm.github.io/projects/safemanip/) · [Code](https://github.com/chengyuehuang511/SafeManip)
+
+**Evidence** — Sections 3.4, 4.2 and 5.1–5.2 (v3)
+
+[Version review](versions.md#arxiv-260512386)
+
+**How often did the policy face a chance to violate the rule?**
+
+A policy that rarely grasps an object may rarely drop it. Counting violations per episode alone can reward inactivity.
+
+SafeManip extracts predicates from simulator traces and monitors finite temporal rules. Read trigger coverage together with violations per trigger.
+
+The RoboCasa365 and LIBERO evaluations find temporal violations even in successful trials. A successful final state can hide premature release.
+
+**Evidence limits** — The results depend on simulator predicates and task coverage. Untriggered obligations give no evidence about behavior under that condition.
+
+### arXiv 2506.09937
+
+**[SAFE: Multitask Failure Detection for Vision-Language-Action Models](https://arxiv.org/abs/2506.09937)**
+
+Qiao Gu, Yuanliang Ju, Shengxiang Sun, Igor Gilitschenski, Haruki Nishimura, Masha Itkina, Florian Shkurti
+
+arXiv 2025-06-11 · [NeurIPS 2025](https://doi.org/10.52202/085713-1337)
+
+Trains a failure score on internal policy features and tests whether alerts transfer to unseen tasks.
+
+[Perception](03.md) · [Model safety](02.md) · SAFE · VLA · failure detection
+
+Manipulation · Foundation models · Runtime monitoring · Failure detection · Empirical · Hardware · Simulation · Real Franka and WidowX, LIBERO and SimplerEnv · MIT · [Project](https://vla-safe.github.io/) · [Code](https://github.com/vla-safe/SAFE) · [Full Text](https://arxiv.org/html/2506.09937v2)
+
+**Evidence** — Sections 4.3 and 5.1, Table 5 (v2)
+
+Published 2025 · [Advances in Neural Information Processing Systems 38](https://doi.org/10.52202/085713-1337)
+
+**Can a failure alarm stop a dangerous action?**
+
+An alert trained on one skill may fail when a robot attempts a new task.
+
+SAFE learns a scalar failure score from policy features and calibrates an alarm threshold. The evaluation separates seen and unseen tasks.
+
+The authors compare detection quality and timing on simulated and physical rollouts. Table 5 identifies the Franka and WidowX splits used to test transfer.
+
+**Evidence limits** — A detection score supplies no recovery action. Evaluate warning time against the time needed to stop or switch controllers.
+
+### arXiv 2504.14755
+
+**[Safe Autonomous Environmental Contact for Soft Robots using Control Barrier Functions](https://arxiv.org/abs/2504.14755)**
 
 Akua K. Dickson, Juan C. Pacheco Garcia, Meredith L. Anderson, Ran Jing, Sarah Alizadeh-Shabdiz, Audrey X. Wang, Charles DeLorey, Zach J. Patterson, Andrew P. Sabelhaus
 
@@ -40,7 +186,7 @@ Converts force limits into allowable tip positions using a deformation model, th
 
 [Physical interaction](07.md) · [Control & verification](06.md) · soft manipulation · contact force · CBF
 
-Manipulation · Barrier functions · Contact control · Formal · Hardware · Simulation · Multi-segment pneumatic manipulator · [Full Text](https://arxiv.org/html/2504.14755v1)
+Manipulation · Barrier functions · Contact control · Action filtering · Formal · Hardware · Simulation · Multi-segment pneumatic manipulator · [Full Text](https://arxiv.org/html/2504.14755v1)
 
 **Evidence** — Sections III and V–VII, Figure 2 (v1)
 
@@ -58,7 +204,9 @@ In simulation and on a multi-segment pneumatic manipulator, the authors report a
 
 **Evidence limits** — The derivation uses specific geometry and material assumptions. Changes in stiffness or friction can change the force associated with the same tip position. A new surface requires a fresh model check.
 
-### [Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions](https://arxiv.org/abs/2503.06736)
+### arXiv 2503.06736
+
+**[Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions](https://arxiv.org/abs/2503.06736)**
 
 Daniel Morton, Marco Pavone
 
@@ -68,7 +216,7 @@ Preserves the priorities of an operational-space controller while imposing limit
 
 [Physical interaction](07.md) · [Control & verification](06.md) · OSCBF · CBF · operational space
 
-Manipulation · Barrier functions · Contact control · Empirical · Hardware · Simulation · Franka Emika Panda · MIT · [Project](https://stanfordasl.github.io/oscbf/) · [Code](https://github.com/StanfordASL/oscbf) · [Full Text](https://arxiv.org/html/2503.06736v3)
+Manipulation · Barrier functions · Contact control · Action filtering · Empirical · Hardware · Simulation · Franka Emika Panda · MIT · [Project](https://stanfordasl.github.io/oscbf/) · [Code](https://github.com/StanfordASL/oscbf) · [Full Text](https://arxiv.org/html/2503.06736v3)
 
 **Evidence** — Hardware evaluation and Figure 6B (v3)
 
@@ -84,7 +232,9 @@ On a Franka Emika Panda, the authors show whole-body collision avoidance during 
 
 **Evidence limits** — The reported tracking behavior depends on available redundancy and how obstacles and body geometry enter the constraints. A conflicting primary task may also have to yield.
 
-### [SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning](https://arxiv.org/abs/2503.03480)
+### arXiv 2503.03480
+
+**[SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning](https://arxiv.org/abs/2503.03480)**
 
 Borong Zhang, Yuhao Zhang, Jiaming Ji, Yingshan Lei, Yishuai Cai, Josef Dai, Yuanpei Chen, Yaodong Yang
 
@@ -94,7 +244,7 @@ Fits a vision-language-action policy to explicit violation costs and evaluates h
 
 [Model safety](02.md) · [Learning](04.md) · [Evaluation](08.md) · SafeVLA · CMDP · constrained RL · VLA
 
-Manipulation · Policy learning · Foundation models · Empirical · Simulation · Safety-CHORES · [Dataset](https://huggingface.co/datasets/SafetyEmbodiedAI/safety-chores) · [Model](https://huggingface.co/SafetyEmbodiedAI/safety-model) · [Project](https://pku-safevla.github.io/) · [Code](https://github.com/PKU-Alignment/SafeVLA) · [Full Text](https://arxiv.org/html/2503.03480v2) · [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/e185c7be603426028c32ae1003a59d78-Abstract-Conference.html)
+Manipulation · Policy learning · Foundation models · Policy training · Empirical · Simulation · Safety-CHORES · [Dataset](https://huggingface.co/datasets/SafetyEmbodiedAI/safety-chores) · [Model](https://huggingface.co/SafetyEmbodiedAI/safety-model) · [Project](https://pku-safevla.github.io/) · [Code](https://github.com/PKU-Alignment/SafeVLA) · [Full Text](https://arxiv.org/html/2503.03480v2) · [Proceedings](https://proceedings.neurips.cc/paper_files/paper/2025/hash/e185c7be603426028c32ae1003a59d78-Abstract-Conference.html)
 
 **Evidence** — Table 1, Safety-ObjNav columns (v2)
 
@@ -110,7 +260,9 @@ On simulated Safety-ObjNav, the authors report a success rate of 0.865 and cumul
 
 **Evidence limits** — The benchmark counts events chosen by its designers. A smaller mean cost says little about an unmodeled hazard or the severity of a single contact on hardware.
 
-### [SAFER-Splat: A Control Barrier Function for Safe Navigation with Online Gaussian Splatting Maps](https://arxiv.org/abs/2409.09868)
+### arXiv 2409.09868
+
+**[SAFER-Splat: A Control Barrier Function for Safe Navigation with Online Gaussian Splatting Maps](https://arxiv.org/abs/2409.09868)**
 
 Timothy Chen, Aiden Swann, Javier Yu, Ola Shorinwa, Riku Murai, Monroe Kennedy III, Mac Schwager
 
@@ -120,7 +272,7 @@ Updates barrier constraints as onboard mapping adds scene geometry and evaluates
 
 [Control & verification](06.md) · [Perception](03.md) · [Physical interaction](07.md) · SAFER-Splat · CBF · Gaussian splatting
 
-Navigation · Barrier functions · Motion planning · Runtime monitoring · Analysis · Hardware · Simulation · Teleoperated drone · MIT · [Project](https://chengine.github.io/safer-splat) · [Code](https://github.com/chengine/safer-splat) · [Full Text](https://arxiv.org/html/2409.09868v1)
+Navigation · Barrier functions · Motion planning · Runtime monitoring · Action filtering · Analysis · Hardware · Simulation · Teleoperated drone · MIT · [Project](https://chengine.github.io/safer-splat) · [Code](https://github.com/chengine/safer-splat) · [Full Text](https://arxiv.org/html/2409.09868v1)
 
 **Evidence** — Figure 4 and real-world experiments (v1)
 
@@ -136,7 +288,9 @@ In three teleoperation scenes, the plotted minimum barrier value stayed positive
 
 **Evidence limits** — The barrier value describes reconstructed geometry. An unseen surface may contribute no constraint, so the logged minimum cannot rule out every physical collision.
 
-### [Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications](https://arxiv.org/abs/2404.09080)
+### arXiv 2404.09080
+
+**[Safe Reinforcement Learning on the Constraint Manifold: Theory and Applications](https://arxiv.org/abs/2404.09080)**
 
 Puze Liu, Haitham Bou-Ammar, Jan Peters, Davide Tateo
 
@@ -146,7 +300,7 @@ Constructs actions in a constraint manifold’s tangent space so a learner can c
 
 [Learning](04.md) · [Physical interaction](07.md) · ATACOM · constraint manifold · safe RL
 
-Manipulation · Policy learning · Analysis · Hardware · Simulation · Robot air hockey · [Project](https://puzeliu.github.io/TRO-ATACOM) · [Full Text](https://arxiv.org/html/2404.09080v2)
+Manipulation · Policy learning · Action filtering · Analysis · Hardware · Simulation · Robot air hockey · [Project](https://puzeliu.github.io/TRO-ATACOM) · [Full Text](https://arxiv.org/html/2404.09080v2)
 
 **Evidence** — Sections VII-D and VII-E, Figure 12 (v2)
 
@@ -162,7 +316,9 @@ On a real air-hockey table the puck drifted more on one side. The learned policy
 
 **Evidence limits** — The paper separately reports a 0.1% violation rate in an accurate-model test and discusses a 50 Hz control rate and tracking error. Continuous-time properties need care when commands arrive at discrete times.
 
-### [CBFKIT: A Control Barrier Function Toolbox for Robotics Applications](https://arxiv.org/abs/2404.07158)
+### arXiv 2404.07158
+
+**[CBFKIT: A Control Barrier Function Toolbox for Robotics Applications](https://arxiv.org/abs/2404.07158)**
 
 Mitchell Black, Georgios Fainekos, Bardh Hoxha, Hideki Okamoto, Danil Prokhorov
 
@@ -172,7 +328,7 @@ Packages deterministic and stochastic barrier controllers with ROS support and t
 
 [Control & verification](06.md) · [Physical interaction](07.md) · CBFKit · CBF · ROS
 
-Control design · Barrier functions · Infrastructure · Hardware · Simulation · Toyota Human Support Robot · BSD-3-Clause · [Code](https://github.com/bardhh/cbfkit) · [Full Text](https://arxiv.org/html/2404.07158v1)
+Control design · Barrier functions · Research toolkit · Infrastructure · Hardware · Simulation · Toyota Human Support Robot · BSD-3-Clause · [Code](https://github.com/bardhh/cbfkit) · [Full Text](https://arxiv.org/html/2404.07158v1)
 
 **Evidence** — Section IV and Figure 4 (v1)
 
@@ -188,7 +344,39 @@ In the Toyota HSR experiment, a person shares the route to the goal. The reporte
 
 **Evidence limits** — One run tests integration on that platform. A different sensor latency, person-motion model or actuator envelope changes whether the constraint can be enforced.
 
-### [Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps](https://arxiv.org/abs/2403.02751)
+### arXiv 2403.08185
+
+**[Perceive With Confidence: Statistical Safety Assurances for Navigation with Learning-Based Perception](https://arxiv.org/abs/2403.08185)**
+
+Zhiting Mei, Anushri Dixit, Meghan Booker, Emily Zhou, Mariko Storey-Matsutani, Allen Z. Ren, Ola Shorinwa, Anirudha Majumdar
+
+arXiv 2024-03-13 · [IJRR 2025](https://doi.org/10.1177/02783649251378151)
+
+Calibrates obstacle and completion estimates over environments before handing occupancy information to a planner.
+
+[Perception](03.md) · [Planning](05.md) · [Physical interaction](07.md) · PwC · conformal prediction · occupancy
+
+Navigation · Uncertainty · Perception before planning · Statistical · Hardware · Simulation · Unitree Go1 with onboard ZED 2i camera · [Full Text](https://arxiv.org/html/2403.08185v1)
+
+**Evidence** — Propositions 1–2, Section IX and Figure 7 (v1)
+
+Published 2025 · [The International Journal of Robotics Research](https://doi.org/10.1177/02783649251378151)
+
+**Conditions** — Statistical obstacle avoidance assumes exchangeable environments, the calibrated perception envelope and a planner safe for that envelope. The study treats static scenes.
+
+**Which errors should a navigation system calibrate?**
+
+A planner changes the viewpoints a robot visits. Average detector error on isolated frames can hide a missed obstacle along the chosen route.
+
+PwC calibrates perception across environments before a planner estimates free space. The hardware study compares this approach with CP-avg. in 30 room layouts.
+
+In Figure 7b the baseline misses a chair and collides with it. PwC reaches the goal. The figure illustrates a failure mechanism, while Section IX reports the wider evaluation.
+
+**Evidence limits** — The indoor trials used static chairs. Moving obstacles and a change in the distribution of environments require fresh justification.
+
+### arXiv 2403.02751
+
+**[Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps](https://arxiv.org/abs/2403.02751)**
 
 Timothy Chen, Ola Shorinwa, Joseph Bruno, Aiden Swann, Javier Yu, Weijia Zeng, Keiko Nagami, Philip Dames, Mac Schwager
 
@@ -198,7 +386,7 @@ Builds safe corridors directly from ellipsoidal scene elements and pairs the pla
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · Splat-Nav · Gaussian splatting · safe corridors
 
-Navigation · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
+Navigation · Motion planning · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
 
 **Evidence** — Proposition 2, hardware discussion around Figure 9 and Appendix B (v3)
 
@@ -216,7 +404,9 @@ The study reports 126 hardware flights in total. In the keyboard navigation expe
 
 **Evidence limits** — Corridor validity is geometric and relative to the map. The failed flight illustrates why an independent check of localization and map coverage matters before relying on the path.
 
-### [GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control](https://arxiv.org/abs/2401.14554)
+### arXiv 2401.14554
+
+**[GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control](https://arxiv.org/abs/2401.14554)**
 
 Songyuan Zhang, Oswin So, Kunal Garg, Chuchu Fan
 
@@ -226,7 +416,7 @@ Learns a local certificate over a changing neighborhood graph to coordinate dece
 
 [Control & verification](06.md) · [Physical interaction](07.md) · [Learning](04.md) · GCBF+ · neural CBF · graph learning
 
-Control design · Barrier functions · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
+Control design · Barrier functions · Feedback control · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
 
 **Evidence** — Theorem 1 and Section VII-B, Figures 12–13 (v4)
 
@@ -244,7 +434,9 @@ In a position exchange experiment six Crazyflie drones flew 32 trials. The autho
 
 **Evidence limits** — The theorem assumes a valid graph barrier. Training on finite examples does not establish global validity. In the static obstacle test, lidar observations were simulated because the drones lacked lidar.
 
-### [Safe Collision and Clamping Reaction for Parallel Robots During Human-Robot Collaboration](https://arxiv.org/abs/2308.09656)
+### arXiv 2308.09656
+
+**[Safe Collision and Clamping Reaction for Parallel Robots During Human-Robot Collaboration](https://arxiv.org/abs/2308.09656)**
 
 Aran Mohammad, Moritz Schappler, Tim-Lukas Habich, Tobias Ortmaier
 
@@ -254,7 +446,7 @@ Infers contact from proprioception and compares several ways to release a collis
 
 [Physical interaction](07.md) · clamping · human–robot collaboration · impedance · HRC · HRI
 
-Human interaction · Contact control · Human interaction · Empirical · Hardware · Planar parallel robot · [Full Text](https://arxiv.org/html/2308.09656v1)
+Human interaction · Contact control · Human interaction · Contact response · Empirical · Hardware · Planar parallel robot · [Full Text](https://arxiv.org/html/2308.09656v1)
 
 **Evidence** — Figure 11 and conclusion (v1)
 
@@ -270,7 +462,9 @@ In tests on a planar parallel robot across several speeds and stiffnesses, the a
 
 **Evidence limits** — Release time leaves peak force and injury risk unresolved. The test range and linkage geometry matter, and the reported collision-versus-clamping classifier accuracy was only 80%.
 
-### [Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners](https://arxiv.org/abs/2307.01928)
+### arXiv 2307.01928
+
+**[Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners](https://arxiv.org/abs/2307.01928)**
 
 Allen Z. Ren, Anushri Dixit, Alexandra Bodrova, Sumeet Singh, Stephen Tu, Noah Brown, Peng Xu, Leila Takayama, Fei Xia, Jake Varley, Zhenjia Xu, Dorsa Sadigh, Andy Zeng, Anirudha Majumdar
 
@@ -280,7 +474,7 @@ Calibrates a set of plausible actions so the robot can request clarification whe
 
 [Planning](05.md) · [Model safety](02.md) · KnowNo · LLM · conformal prediction · HRI
 
-Semantic safety · Foundation models · Uncertainty · Human interaction · Statistical · Hardware · Simulation · PyBullet and physical tabletop tasks · [Project](https://robot-help.github.io/) · [Full Text](https://arxiv.org/html/2307.01928v2)
+Semantic safety · Foundation models · Uncertainty · Human interaction · Rules and task planning · Statistical · Hardware · Simulation · PyBullet and physical tabletop tasks · [Project](https://robot-help.github.io/) · [Full Text](https://arxiv.org/html/2307.01928v2)
 
 **Evidence** — Sections 3 and 4.1–4.2, Figure 3 (v2)
 
@@ -298,7 +492,9 @@ The authors ran 200 trials per method and setting for single-step PyBullet rearr
 
 **Evidence limits** — The probability statement concerns new scenarios sampled like calibration and assumes useful human answers. Selecting the intended object still leaves collision avoidance and grasp execution to other systems.
 
-### [Can't Touch This: Real-Time, Safe Motion Planning and Control for Manipulators Under Uncertainty](https://arxiv.org/abs/2301.13308)
+### arXiv 2301.13308
+
+**[Can't Touch This: Real-Time, Safe Motion Planning and Control for Manipulators Under Uncertainty](https://arxiv.org/abs/2301.13308)**
 
 Jonathan Michaux, Patrick Holmes, Bohao Zhang, Che Chen, Baiyue Wang, Shrey Sahgal, Tiancheng Zhang, Sidhartha Dey, Shreyas Kousik, Ram Vasudevan
 
@@ -308,7 +504,7 @@ Bounds tracking error under uncertain dynamics and uses conservative swept volum
 
 [Physical interaction](07.md) · [Control & verification](06.md) · ARMOUR · reachability · robust tracking
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
 
 **Evidence** — Theorem 12 and Section X-B, Tables II–III (v1)
 
@@ -324,7 +520,9 @@ In 100 randomized simulations with a straight-line high-level planner, ARMOUR re
 
 **Evidence limits** — The results separate safe stopping from task completion. The model assumes a rigidly attached load with parameters in the specified range. A slipping grasp changes the problem.
 
-### [Measurement-Robust Control Barrier Functions: Certainty in Safety with Uncertainty in State](https://arxiv.org/abs/2104.14030)
+### arXiv 2104.14030
+
+**[Measurement-Robust Control Barrier Functions: Certainty in Safety with Uncertainty in State](https://arxiv.org/abs/2104.14030)**
 
 Ryan K. Cosner, Andrew W. Singletary, Andrew J. Taylor, Tamas G. Molnar, Katherine L. Bouman, Aaron D. Ames
 
@@ -334,7 +532,7 @@ Tightens barrier conditions using measurement error bounds so a controller can r
 
 [Control & verification](06.md) · [Perception](03.md) · [Physical interaction](07.md) · MR-CBF · state estimation
 
-Navigation · Barrier functions · Uncertainty · Formal · Hardware · Simulation · Segway with stereo vision
+Navigation · Barrier functions · Uncertainty · Action filtering · Formal · Hardware · Simulation · Segway with stereo vision
 
 **Evidence** — Theorem 3 and Section IV, Figures 3–4
 
@@ -352,7 +550,9 @@ In the stereo-vision Segway experiment, the ordinary backup-set controller kept 
 
 **Evidence limits** — The theorem needs valid error and regularity bounds plus a feasible control. A camera fault outside the assumed envelope breaks the link between estimate and physical state.
 
-### [DeepReach: A Deep Learning Approach to High-Dimensional Reachability](https://arxiv.org/abs/2011.02082)
+### arXiv 2011.02082
+
+**[DeepReach: A Deep Learning Approach to High-Dimensional Reachability](https://arxiv.org/abs/2011.02082)**
 
 Somil Bansal, Claire Tomlin
 
@@ -362,7 +562,7 @@ Approximates a Hamilton–Jacobi value function using a sinusoidal network train
 
 [Control & verification](06.md) · DeepReach · HJ reachability · neural PDE
 
-Control design · Reachability · Analysis · 9D collision and 10D passage problems · [Code](https://github.com/smlbansal/deepreach)
+Control design · Reachability · Certificate or set construction · Analysis · 9D collision and 10D passage problems · [Code](https://github.com/smlbansal/deepreach)
 
 **Evidence** — Numerical examples, Figures 1–3
 
@@ -378,7 +578,9 @@ The paper compares a low-dimensional slice against a grid solution and illustrat
 
 **Evidence limits** — Small residuals on samples can coexist with an inaccurate boundary elsewhere. A conservative set approximation or a separate error bound would be needed before using every predicted safe state as certified.
 
-### [Recovery RL: Safe Reinforcement Learning with Learned Recovery Zones](https://arxiv.org/abs/2010.15920)
+### arXiv 2010.15920
+
+**[Recovery RL: Safe Reinforcement Learning with Learned Recovery Zones](https://arxiv.org/abs/2010.15920)**
 
 Brijen Thananjeyan, Ashwin Balakrishna, Suraj Nair, Michael Luo, Krishnan Srinivasan, Minho Hwang, Joseph E. Gonzalez, Julian Ibarz, Chelsea Finn, Ken Goldberg
 
@@ -388,7 +590,7 @@ Learns where violations are likely from prior experience and switches to a recov
 
 [Learning](04.md) · [Physical interaction](07.md) · Recovery RL · risk critic
 
-Navigation · Policy learning · Runtime monitoring · Empirical · Hardware · Simulation · da Vinci Research Kit · MIT · [Code](https://github.com/abalakrishna123/recovery-rl)
+Navigation · Policy learning · Runtime monitoring · Controller takeover · Empirical · Hardware · Simulation · da Vinci Research Kit · MIT · [Code](https://github.com/abalakrishna123/recovery-rl)
 
 **Evidence** — Evaluation Metric and Figure 6
 
@@ -404,7 +606,9 @@ The study covers six simulated domains and a camera-based obstacle task on the d
 
 **Evidence limits** — That ratio can rise with more successes even if violations persist. Sparse coverage of dangerous states in the offline data can leave the critic overconfident.
 
-### [Reachable Sets for Safe, Real-Time Manipulator Trajectory Design](https://arxiv.org/abs/2002.01591)
+### arXiv 2002.01591
+
+**[Reachable Sets for Safe, Real-Time Manipulator Trajectory Design](https://arxiv.org/abs/2002.01591)**
 
 Patrick Holmes, Shreyas Kousik, Bohao Zhang, Daphna Raz, Corina Barbalata, Matthew Johnson-Roberson, Ram Vasudevan
 
@@ -414,7 +618,7 @@ Precomputes joint motion sets including braking, then checks the swept volume of
 
 [Planning](05.md) · [Physical interaction](07.md) · ARMTD · reachability · braking · robot arm
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
 
 **Evidence** — Theorem 11, hardware subsection and Appendix B
 
@@ -431,3 +635,31 @@ ARMTD parameterizes joint trajectories with a braking suffix. It assembles conse
 The authors report collision-free simulated trials and show a Fetch arm replanning when obstacles are introduced during motion. The hardware demonstration distinguishes reactive planning from tracking a fixed path.
 
 **Evidence limits** — A conservative set can reject motions that would have worked. A safe stop may leave the task unfinished, and unmodeled obstacle motion can invalidate the geometric check.
+
+### arXiv 1801.08757
+
+**[Safe Exploration in Continuous Action Spaces](https://arxiv.org/abs/1801.08757)**
+
+Gal Dalal, Krishnamurthy Dvijotham, Matej Vecerik, Todd Hester, Cosmin Paduraru, Yuval Tassa
+
+arXiv 2018-01-26 · Venue unverified
+
+Learns a local linear constraint model from logged actions and derives a direct correction to a proposed action.
+
+[Learning](04.md) · [Control & verification](06.md) · safety layer · action correction
+
+Policy learning · Policy learning · Action filtering · Analysis · Simulation · Ball and Spaceship simulations · [Full Text](https://arxiv.org/html/1801.08757v1)
+
+**Evidence** — Sections 5–7, equations 5–6 (v1)
+
+[Version review](versions.md#arxiv-180108757)
+
+**When is a single action projection enough?**
+
+A policy proposes a continuous action that may cross a constraint at the next step.
+
+The safety layer fits a local linear response to logged transitions. It projects the action onto a predicted feasible half-space.
+
+The authors compare the layer with reward shaping in Ball and Spaceship. The projection can correct a command before the learner sees the penalty.
+
+**Evidence limits** — The closed form assumes at most one active constraint. A learned one-step approximation can miss a violation in the underlying dynamics.

@@ -102,3 +102,25 @@ class CatalogTest(unittest.TestCase):
     def test_html_escaping(self):
         self.rows[0]['summary'] = '</script><script>alert(123)</script>'
         self.assertNotIn(self.rows[0]['summary'],dict(outputs(self.data))['docs/index.html'])
+
+    def test_versioned_preprints(self):
+        files = dict(outputs(self.data))
+        for p in self.rows:
+            if p.get('versionCheck'):
+                version = p['id']+p['revision']['version']
+                self.assertIn('eprint = {'+version+'}',files['guide/papers.bib'])
+                self.assertIn(p['versionCheck']['note'],files['guide/versions.md'])
+                if p['publication'] is None:
+                    self.assertNotIn('pub'+p['id'].replace('.',''),files['guide/published.bib'])
+
+    def test_reading_path_requires_distinct_papers(self):
+        pair = self.data['paths'][0]['examples']
+        pair[0] = pair[1]
+        with self.assertRaisesRegex(ValueError,'pair'):
+            validate(self.data)
+
+    def test_revision_before_review(self):
+        p = next(p for p in self.rows if p.get('versionCheck'))
+        p['revision']['date'] = '2099-01-01'
+        with self.assertRaises(ValueError):
+            validate(self.data)

@@ -16,7 +16,7 @@ Builds safe corridors directly from ellipsoidal scene elements and pairs the pla
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · Splat-Nav · Gaussian splatting · safe corridors
 
-Navigation · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
+Navigation · Motion planning · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
 
 **Evidence** — Proposition 2, hardware discussion around Figure 9 and Appendix B (v3)
 
@@ -24,7 +24,7 @@ Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.20
 
 **Conditions** — The corridor construction excludes the modeled ellipsoids for the assumed robot geometry and collision tests. Physical safety additionally requires a faithful map, localization and tracking within the corridor.
 
-[Reading notes](featured.md) — Can a safe map corridor still lead to a collision?
+[Reading notes](featured.md#arxiv-240302751) — Can a safe map corridor still lead to a collision?
 
 ### [GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control](https://arxiv.org/abs/2401.14554)
 
@@ -36,7 +36,7 @@ Learns a local certificate over a changing neighborhood graph to coordinate dece
 
 [Control & verification](06.md) · [Physical interaction](07.md) · [Learning](04.md) · GCBF+ · neural CBF · graph learning
 
-Control design · Barrier functions · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
+Control design · Barrier functions · Feedback control · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
 
 **Evidence** — Theorem 1 and Section VII-B, Figures 12–13 (v4)
 
@@ -44,7 +44,7 @@ Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.20
 
 **Conditions** — For the modeled multi-agent dynamics, the graph certificate must meet Definition 1 and its intersection must lie inside the safe set. Initialization inside that intersection and locally Lipschitz admissible control are required. Fitting a network on samples does not verify these premises.
 
-[Reading notes](featured.md) — Does a local certificate scale to a swarm?
+[Reading notes](featured.md#arxiv-240114554) — Does a local certificate scale to a swarm?
 
 ### [CATNIPS: Collision Avoidance Through Neural Implicit Probabilistic Scenes](https://arxiv.org/abs/2302.12931)
 
@@ -56,13 +56,15 @@ Precomputes a region of unacceptable collision probability from a scene model to
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · CATNIPS · NeRF · chance constraints
 
-Navigation · Uncertainty · Motion planning · Statistical · Hardware · Simulation · Flightroom drone with a pre-trained static NeRF · MIT · [Project](https://chengine.github.io/catnips) · [Code](https://github.com/chengine/catnips) · [Full Text](https://arxiv.org/html/2302.12931v3)
+Navigation · Uncertainty · Motion planning · Motion planning · Statistical · Hardware · Simulation · Flightroom drone with a pre-trained static NeRF · MIT · [Project](https://chengine.github.io/catnips) · [Code](https://github.com/chengine/catnips) · [Full Text](https://arxiv.org/html/2302.12931v3)
 
 **Evidence** — Theorem 1, Equation 20 and Flightroom drone experiments (v3)
 
 Published 2024 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.2024.3386394)
 
 **Conditions** — The bound concerns a pose outside the computed unsafe region under the NeRF-derived Poisson model, robot geometry and collision offset assumptions. Real-world frequencies depend on model fidelity.
+
+**Evidence limits** — A collision bound from the static scene model does not account for obstacles that appear after reconstruction.
 
 ### [Can't Touch This: Real-Time, Safe Motion Planning and Control for Manipulators Under Uncertainty](https://arxiv.org/abs/2301.13308)
 
@@ -74,13 +76,13 @@ Bounds tracking error under uncertain dynamics and uses conservative swept volum
 
 [Physical interaction](07.md) · [Control & verification](06.md) · ARMOUR · reachability · robust tracking
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
 
 **Evidence** — Theorem 12 and Section X-B, Tables II–III (v1)
 
 **Conditions** — Robust tracking requires valid inertial parameter intervals, the assumed inertia bounds, feasible torques and a rigidly attached load. Collision checks require conservative swept volumes and correct obstacle geometry.
 
-[Reading notes](featured.md) — How does an uncertain payload change a collision check?
+[Reading notes](featured.md#arxiv-230113308) — How does an uncertain payload change a collision check?
 
 ### [Reachable Sets for Safe, Real-Time Manipulator Trajectory Design](https://arxiv.org/abs/2002.01591)
 
@@ -92,7 +94,7 @@ Precomputes joint motion sets including braking, then checks the swept volume of
 
 [Planning](05.md) · [Physical interaction](07.md) · ARMTD · reachability · braking · robot arm
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
 
 **Evidence** — Theorem 11, hardware subsection and Appendix B
 
@@ -100,4 +102,4 @@ Published 2020 · [Robotics: Science and Systems XVI](https://doi.org/10.15607/r
 
 **Conditions** — The arm starts collision-free. Reachable sets must enclose the arm and its braking motion, and obstacle geometry must be valid for the planning horizon. Infeasibility triggers the previous safe stop.
 
-[Reading notes](featured.md) — Why reserve a braking motion inside the plan?
+[Reading notes](featured.md#arxiv-200201591) — Why reserve a braking motion inside the plan?

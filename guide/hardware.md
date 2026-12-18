@@ -16,9 +16,15 @@ Uses a model of perceived danger and performance to modulate motion conservatism
 
 [Physical interaction](07.md) · handover · trust · human–robot interaction · HRI
 
-Human interaction · Human interaction · Analysis · Hardware · Simulation · Robot-to-human handover
+Human interaction · Human interaction · Action filtering · Formal · Hardware · Simulation · Two Kinova3 arms, one teleoperated · [Full Text](https://arxiv.org/html/2612.02811v1)
 
-**Evidence** — Abstract, simulated and physical handovers
+**Evidence** — Theorem 2, equations 21–22, Figure 1b and Table I (v1)
+
+**Conditions** — Theorem 2 requires initialization in the inner set of Eq. 22, the low-level tracking bound, the specified trust weights, continuous QP feasibility and the barrier gradient bound. Human motion must permit that feasibility.
+
+[Version review](versions.md#arxiv-261202811)
+
+[Reading notes](featured.md#arxiv-261202811) — Whose trust changed during the handover?
 
 ### [ProTrav: Probabilistic Traversability with Elevation Uncertainty Propagation for Risk-aware Off-road Navigation](https://arxiv.org/abs/2610.30839)
 
@@ -30,7 +36,7 @@ Propagates uncertain terrain elevation into a distribution over traversal cost a
 
 [Perception](03.md) · [Planning](05.md) · ProTrav · terrain uncertainty · MPPI
 
-Navigation · Predictive control · Uncertainty · Empirical · Hardware · Simulation · Off-road robot
+Navigation · Predictive control · Uncertainty · Motion planning · Empirical · Hardware · Simulation · Off-road robot
 
 **Evidence** — Abstract
 
@@ -44,7 +50,7 @@ Uses uncertainty in tactile contact estimates to constrain grasp adjustments whe
 
 [Physical interaction](07.md) · [Control & verification](06.md) · tactile sensing · MPC · grasping
 
-Manipulation · Predictive control · Contact control · Analysis · Hardware · AgileX Piper with a tactile gripper
+Manipulation · Predictive control · Contact control · Contact response · Analysis · Hardware · AgileX Piper with a tactile gripper
 
 **Evidence** — Theorem 1 and experimental setup, Figure 5 (v1)
 
@@ -58,7 +64,7 @@ Maintains a graph of observed object relations so a planner can reconsider risky
 
 [Model safety](02.md) · [Planning](05.md) · SafeMem · graph memory · LLM · VLM
 
-Semantic safety · Foundation models · Task planning · Empirical · Hardware · IS-Bench and Franka Panda
+Semantic safety · Foundation models · Task planning · Rules and task planning · Empirical · Hardware · IS-Bench and Franka Panda
 
 **Evidence** — Section 5.4 and Appendix B.2.2 (v1)
 
@@ -72,7 +78,7 @@ Restricts the policy distribution to locally screened configuration-space region
 
 [Physical interaction](07.md) · [Control & verification](06.md) · X-Safe · action masking · collision avoidance
 
-Manipulation · Runtime monitoring · Analysis · Hardware · Simulation · Franka Panda and UFactory xArm7
+Manipulation · Runtime monitoring · Action filtering · Analysis · Hardware · Simulation · Franka Panda and UFactory xArm7
 
 **Evidence** — Propositions 1–2 and Sections V-A and V-B, Table II (v2)
 
@@ -86,9 +92,13 @@ Predicts minimum separation during braking and compares speed scaling with filte
 
 [Physical interaction](07.md) · [Control & verification](06.md) · human–robot collaboration · separation monitoring · CBF · HRC · HRI
 
-Human interaction · Barrier functions · Human interaction · Empirical · Hardware · Simulation · UR10e
+Human interaction · Barrier functions · Human interaction · Action filtering · Empirical · Hardware · Simulation · UR10e with ZED 2 and Inxpect X-300 · [Full Text](https://arxiv.org/html/2606.13203v1)
 
-**Evidence** — Abstract, UR10e comparison with industrial monitoring
+**Evidence** — Sections V-A, V-C–D and Figure 4 (v1)
+
+[Version review](versions.md#arxiv-260613203)
+
+[Reading notes](featured.md#arxiv-260613203) — Did the robot maintain separation while braking?
 
 ### [Shield-Loco: Shielding Locomotion Policies with Predictive Safety Filtering](https://arxiv.org/abs/2606.07193)
 
@@ -100,9 +110,13 @@ Searches for safer sequences of footholds when a physics rollout predicts collis
 
 [Physical interaction](07.md) · [Control & verification](06.md) · Shield-Loco · locomotion · safety filter
 
-Locomotion · Runtime monitoring · Empirical · Hardware · Simulation · Quadruped
+Locomotion · Runtime monitoring · Action filtering · Empirical · Hardware · Simulation · Unitree Go2 and MuJoCo · BSD-3-Clause · [Full Text](https://arxiv.org/html/2606.07193v1) · [Code](https://github.com/Atarilab/ShieldLoco)
 
-**Evidence** — Abstract, cluttered environment evaluation
+**Evidence** — Sections 4.1–4.2, Figure 5 and Section 5 (v1)
+
+[Version review](versions.md#arxiv-260607193)
+
+[Reading notes](featured.md#arxiv-260607193) — Can the robot change its next foothold in time?
 
 ### [A Feasibility-Enhanced Control Barrier Function Method for Multi-UAV Collision Avoidance](https://arxiv.org/abs/2603.13103)
 
@@ -114,9 +128,13 @@ Studies when pairwise avoidance constraints conflict and tests a decentralized m
 
 [Physical interaction](07.md) · [Control & verification](06.md) · multi-UAV · CBF-QP · feasibility
 
-Navigation · Barrier functions · Analysis · Hardware · Simulation · Multiple UAVs
+Navigation · Barrier functions · Action filtering · Analysis · Hardware · Simulation · Crazyswarm with NOKOV tracking, 4–8 UAVs · [Full Text](https://arxiv.org/html/2603.13103v1)
 
-**Evidence** — Abstract, delay simulations and real-world experiments
+**Evidence** — Theorem 1 and Sections IV-D–E (v1)
+
+**Evidence limits** — The sign condition concerns internal constraint compatibility. Input limits and estimation error still matter. The delay sweep is simulated.
+
+[Version review](versions.md#arxiv-260313103)
 
 ### [Deep Learning-based Robust Autonomous Navigation of Aerial Robots in Dense Forests](https://arxiv.org/abs/2512.17553)
 
@@ -128,7 +146,7 @@ Tests a learned navigation system in forests with different vegetation densities
 
 [Physical interaction](07.md) · [Perception](03.md) · aerial navigation · obstacle avoidance
 
-Navigation · Motion planning · Empirical · Hardware · Custom quadrotor
+Navigation · Motion planning · Motion planning · Empirical · Hardware · Custom quadrotor
 
 **Evidence** — Abstract
 
@@ -142,7 +160,7 @@ Screens actions inferred from a human demonstration with simulated safety critic
 
 [Physical interaction](07.md) · [Learning](04.md) · SafeMimic · imitation learning · grasping
 
-Manipulation · Policy learning · Contact control · Empirical · Hardware · Simulation · PAL Robotics TIAGo++ · [Full Text](https://arxiv.org/html/2506.15847v1)
+Manipulation · Policy learning · Contact control · Action filtering · Empirical · Hardware · Simulation · PAL Robotics TIAGo++ · [Full Text](https://arxiv.org/html/2506.15847v1)
 
 **Evidence** — TIAGo++ experimental setup (v1)
 
@@ -158,11 +176,13 @@ Trains a failure score on internal policy features and tests whether alerts tran
 
 [Perception](03.md) · [Model safety](02.md) · SAFE · VLA · failure detection
 
-Manipulation · Foundation models · Runtime monitoring · Empirical · Hardware · Simulation · OpenVLA, π₀ and π₀-FAST · MIT · [Project](https://vla-safe.github.io/) · [Code](https://github.com/vla-safe/SAFE)
+Manipulation · Foundation models · Runtime monitoring · Failure detection · Empirical · Hardware · Simulation · Real Franka and WidowX, LIBERO and SimplerEnv · MIT · [Project](https://vla-safe.github.io/) · [Code](https://github.com/vla-safe/SAFE) · [Full Text](https://arxiv.org/html/2506.09937v2)
 
-**Evidence** — Abstract and real-world failure detection experiments
+**Evidence** — Sections 4.3 and 5.1, Table 5 (v2)
 
 Published 2025 · [Advances in Neural Information Processing Systems 38](https://doi.org/10.52202/085713-1337)
+
+[Reading notes](featured.md#arxiv-250609937) — Can a failure alarm stop a dangerous action?
 
 ### [Proactive Hierarchical Control Barrier Function-Based Safety Prioritization in Close Human-Robot Interaction Scenarios](https://arxiv.org/abs/2505.16055)
 
@@ -174,7 +194,7 @@ Uses human body tracking to prioritize barrier constraints when a robot cannot m
 
 [Physical interaction](07.md) · [Control & verification](06.md) · HRI · HRC · CBF · pose estimation · human–robot collaboration
 
-Human interaction · Barrier functions · Human interaction · Empirical · Hardware · Franka Research 3 and ZED2i
+Human interaction · Barrier functions · Human interaction · Action filtering · Empirical · Hardware · Franka Research 3 and ZED2i
 
 **Evidence** — Hardware setup and Figure 6
 
@@ -188,9 +208,9 @@ Reconstructs plausible states and chooses a control compatible with uncertainty 
 
 [Control & verification](06.md) · [Physical interaction](07.md) · secure safety filter · CBF · state reconstruction
 
-Control design · Barrier functions · Uncertainty · Runtime monitoring · Empirical · Hardware · Simulation · Drone and software-in-the-loop simulation
+Control design · Barrier functions · Uncertainty · Runtime monitoring · Action filtering · Empirical · Hardware · Simulation · Holybro X500 quadrotor and software-in-the-loop simulation · [Full Text](https://arxiv.org/html/2505.06845v1)
 
-**Evidence** — Abstract, drone hardware validation
+**Evidence** — Sections V-A–B, Figure 6 (v1)
 
 Published 2025 · [2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/iros60139.2025.11247729)
 
@@ -204,7 +224,7 @@ Converts force limits into allowable tip positions using a deformation model, th
 
 [Physical interaction](07.md) · [Control & verification](06.md) · soft manipulation · contact force · CBF
 
-Manipulation · Barrier functions · Contact control · Formal · Hardware · Simulation · Multi-segment pneumatic manipulator · [Full Text](https://arxiv.org/html/2504.14755v1)
+Manipulation · Barrier functions · Contact control · Action filtering · Formal · Hardware · Simulation · Multi-segment pneumatic manipulator · [Full Text](https://arxiv.org/html/2504.14755v1)
 
 **Evidence** — Sections III and V–VII, Figure 2 (v1)
 
@@ -212,7 +232,7 @@ Published 2025 · [IEEE Robotics and Automation Letters](https://doi.org/10.1109
 
 **Conditions** — The force implication relies on known surface geometry and deformation response, safe initialization and feasible tip-set invariance under the assumed model.
 
-[Reading notes](featured.md) — Can a position constraint bound contact force?
+[Reading notes](featured.md#arxiv-250414755) — Can a position constraint bound contact force?
 
 ### [Safety Aware Task Planning via Large Language Models in Robotics](https://arxiv.org/abs/2503.15707)
 
@@ -224,7 +244,7 @@ Introduces feedback at several stages of language-based task planning and links 
 
 [Model safety](02.md) · [Planning](05.md) · [Control & verification](06.md) · SAFER · LLM · CBF · HRI
 
-Semantic safety · Barrier functions · Foundation models · Human interaction · Task planning · Empirical · Hardware · Two robot arms and a human
+Semantic safety · Barrier functions · Foundation models · Human interaction · Task planning · Rules and task planning · Empirical · Hardware · Two robot arms and a human
 
 **Evidence** — Hardware experiment with two robot arms and a human
 
@@ -240,9 +260,9 @@ Generates temporal logic through code and grounds it in a semantic map to plan p
 
 [Planning](05.md) · [Model safety](02.md) · LTLCodeGen · temporal logic · LLM
 
-Navigation · Foundation models · Temporal logic · Empirical · Hardware · Simulation · Mobile robot
+Navigation · Foundation models · Temporal logic · Rules and task planning · Empirical · Hardware · Simulation · Mobile robot · [Full Text](https://arxiv.org/html/2503.07902v2)
 
-**Evidence** — Abstract
+**Evidence** — Section V-C (v2)
 
 Published 2025 · [2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/iros60139.2025.11246351)
 
@@ -256,13 +276,13 @@ Preserves the priorities of an operational-space controller while imposing limit
 
 [Physical interaction](07.md) · [Control & verification](06.md) · OSCBF · CBF · operational space
 
-Manipulation · Barrier functions · Contact control · Empirical · Hardware · Simulation · Franka Emika Panda · MIT · [Project](https://stanfordasl.github.io/oscbf/) · [Code](https://github.com/StanfordASL/oscbf) · [Full Text](https://arxiv.org/html/2503.06736v3)
+Manipulation · Barrier functions · Contact control · Action filtering · Empirical · Hardware · Simulation · Franka Emika Panda · MIT · [Project](https://stanfordasl.github.io/oscbf/) · [Code](https://github.com/StanfordASL/oscbf) · [Full Text](https://arxiv.org/html/2503.06736v3)
 
 **Evidence** — Hardware evaluation and Figure 6B (v3)
 
 Published 2025 · [2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/iros60139.2025.11246389)
 
-[Reading notes](featured.md) — Which task should yield when a robot arm approaches a limit?
+[Reading notes](featured.md#arxiv-250306736) — Which task should yield when a robot arm approaches a limit?
 
 ### [Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress](https://arxiv.org/abs/2410.04640)
 
@@ -274,9 +294,9 @@ Pairs a quick action-consistency test with a visual check for policies that act 
 
 [Perception](03.md) · [Model safety](02.md) · [Physical interaction](07.md) · Sentinel · VLM · diffusion policy
 
-Manipulation · Foundation models · Empirical · Hardware · Simulation · Mobile manipulation · MIT · [Code](https://github.com/agiachris/sentinel)
+Manipulation · Foundation models · Failure detection · Empirical · Hardware · Simulation · Kinova Gen3 on a mobile base with a ZED 2 · MIT · [Code](https://github.com/agiachris/sentinel) · [Full Text](https://arxiv.org/html/2410.04640v2)
 
-**Evidence** — Abstract and real-world mobile manipulation evaluation
+**Evidence** — Sections 4–6 and Appendix B.1.2 (v2)
 
 Published 2025 · [Conference on Robot Learning](https://proceedings.mlr.press/v270/agia25a.html)
 
@@ -290,13 +310,13 @@ Updates barrier constraints as onboard mapping adds scene geometry and evaluates
 
 [Control & verification](06.md) · [Perception](03.md) · [Physical interaction](07.md) · SAFER-Splat · CBF · Gaussian splatting
 
-Navigation · Barrier functions · Motion planning · Runtime monitoring · Analysis · Hardware · Simulation · Teleoperated drone · MIT · [Project](https://chengine.github.io/safer-splat) · [Code](https://github.com/chengine/safer-splat) · [Full Text](https://arxiv.org/html/2409.09868v1)
+Navigation · Barrier functions · Motion planning · Runtime monitoring · Action filtering · Analysis · Hardware · Simulation · Teleoperated drone · MIT · [Project](https://chengine.github.io/safer-splat) · [Code](https://github.com/chengine/safer-splat) · [Full Text](https://arxiv.org/html/2409.09868v1)
 
 **Evidence** — Figure 4 and real-world experiments (v1)
 
 Published 2025 · [2025 IEEE International Conference on Robotics and Automation (ICRA)](https://doi.org/10.1109/icra55743.2025.11128723)
 
-[Reading notes](featured.md) — Can a safety filter work while its map is still growing?
+[Reading notes](featured.md#arxiv-240909868) — Can a safety filter work while its map is still growing?
 
 ### [Gameplay Filters: Robust Zero-Shot Safety through Adversarial Imagination](https://arxiv.org/abs/2405.00846)
 
@@ -308,7 +328,7 @@ Rolls out a safety strategy against a learned disturbance policy to decide when 
 
 [Control & verification](06.md) · [Physical interaction](07.md) · gameplay filter · adversarial training
 
-Locomotion · Runtime monitoring · Empirical · Hardware · Simulation · Spirit S40 and Unitree Go2 quadrupeds · MIT · [Demo](https://saferobotics.org/research/gameplay-filter) · [Code](https://github.com/SafeRoboticsLab/Gameplay-Filters)
+Locomotion · Runtime monitoring · Controller takeover · Empirical · Hardware · Simulation · Spirit S40 and Unitree Go2 quadrupeds · MIT · [Demo](https://saferobotics.org/research/gameplay-filter) · [Code](https://github.com/SafeRoboticsLab/Gameplay-Filters)
 
 **Evidence** — Physical tugging tests on Spirit S40 and Unitree Go2
 
@@ -324,13 +344,13 @@ Constructs actions in a constraint manifold’s tangent space so a learner can c
 
 [Learning](04.md) · [Physical interaction](07.md) · ATACOM · constraint manifold · safe RL
 
-Manipulation · Policy learning · Analysis · Hardware · Simulation · Robot air hockey · [Project](https://puzeliu.github.io/TRO-ATACOM) · [Full Text](https://arxiv.org/html/2404.09080v2)
+Manipulation · Policy learning · Action filtering · Analysis · Hardware · Simulation · Robot air hockey · [Project](https://puzeliu.github.io/TRO-ATACOM) · [Full Text](https://arxiv.org/html/2404.09080v2)
 
 **Evidence** — Sections VII-D and VII-E, Figure 12 (v2)
 
 Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.2025.3567477)
 
-[Reading notes](featured.md) — What changes when safe actions are built into the policy interface?
+[Reading notes](featured.md#arxiv-240409080) — What changes when safe actions are built into the policy interface?
 
 ### [CBFKIT: A Control Barrier Function Toolbox for Robotics Applications](https://arxiv.org/abs/2404.07158)
 
@@ -342,13 +362,13 @@ Packages deterministic and stochastic barrier controllers with ROS support and t
 
 [Control & verification](06.md) · [Physical interaction](07.md) · CBFKit · CBF · ROS
 
-Control design · Barrier functions · Infrastructure · Hardware · Simulation · Toyota Human Support Robot · BSD-3-Clause · [Code](https://github.com/bardhh/cbfkit) · [Full Text](https://arxiv.org/html/2404.07158v1)
+Control design · Barrier functions · Research toolkit · Infrastructure · Hardware · Simulation · Toyota Human Support Robot · BSD-3-Clause · [Code](https://github.com/bardhh/cbfkit) · [Full Text](https://arxiv.org/html/2404.07158v1)
 
 **Evidence** — Section IV and Figure 4 (v1)
 
 Published 2024 · [2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/IROS58592.2024.10801431)
 
-[Reading notes](featured.md) — What does a hardware demonstration validate in a safety toolbox?
+[Reading notes](featured.md#arxiv-240407158) — What does a hardware demonstration validate in a safety toolbox?
 
 ### [Perceive With Confidence: Statistical Safety Assurances for Navigation with Learning-Based Perception](https://arxiv.org/abs/2403.08185)
 
@@ -360,13 +380,15 @@ Calibrates obstacle and completion estimates over environments before handing oc
 
 [Perception](03.md) · [Planning](05.md) · [Physical interaction](07.md) · PwC · conformal prediction · occupancy
 
-Navigation · Uncertainty · Statistical · Hardware · Simulation · Indoor quadruped · [Full Text](https://arxiv.org/html/2403.08185v1)
+Navigation · Uncertainty · Perception before planning · Statistical · Hardware · Simulation · Unitree Go1 with onboard ZED 2i camera · [Full Text](https://arxiv.org/html/2403.08185v1)
 
-**Evidence** — Propositions 1–2 and indoor hardware evaluation (v1)
+**Evidence** — Propositions 1–2, Section IX and Figure 7 (v1)
 
 Published 2025 · [The International Journal of Robotics Research](https://doi.org/10.1177/02783649251378151)
 
 **Conditions** — Statistical obstacle avoidance assumes exchangeable environments, the calibrated perception envelope and a planner safe for that envelope. The study treats static scenes.
+
+[Reading notes](featured.md#arxiv-240308185) — Which errors should a navigation system calibrate?
 
 ### [Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps](https://arxiv.org/abs/2403.02751)
 
@@ -378,7 +400,7 @@ Builds safe corridors directly from ellipsoidal scene elements and pairs the pla
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · Splat-Nav · Gaussian splatting · safe corridors
 
-Navigation · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
+Navigation · Motion planning · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
 
 **Evidence** — Proposition 2, hardware discussion around Figure 9 and Appendix B (v3)
 
@@ -386,7 +408,7 @@ Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.20
 
 **Conditions** — The corridor construction excludes the modeled ellipsoids for the assumed robot geometry and collision tests. Physical safety additionally requires a faithful map, localization and tracking within the corridor.
 
-[Reading notes](featured.md) — Can a safe map corridor still lead to a collision?
+[Reading notes](featured.md#arxiv-240302751) — Can a safe map corridor still lead to a collision?
 
 ### [GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control](https://arxiv.org/abs/2401.14554)
 
@@ -398,7 +420,7 @@ Learns a local certificate over a changing neighborhood graph to coordinate dece
 
 [Control & verification](06.md) · [Physical interaction](07.md) · [Learning](04.md) · GCBF+ · neural CBF · graph learning
 
-Control design · Barrier functions · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
+Control design · Barrier functions · Feedback control · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
 
 **Evidence** — Theorem 1 and Section VII-B, Figures 12–13 (v4)
 
@@ -406,7 +428,7 @@ Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.20
 
 **Conditions** — For the modeled multi-agent dynamics, the graph certificate must meet Definition 1 and its intersection must lie inside the safe set. Initialization inside that intersection and locally Lipschitz admissible control are required. Fitting a network on samples does not verify these premises.
 
-[Reading notes](featured.md) — Does a local certificate scale to a swarm?
+[Reading notes](featured.md#arxiv-240114554) — Does a local certificate scale to a swarm?
 
 ### [Plug in the Safety Chip: Enforcing Constraints for LLM-driven Robot Agents](https://arxiv.org/abs/2309.09919)
 
@@ -418,9 +440,9 @@ Turns prohibitions into temporal constraints that a planner can query to discard
 
 [Planning](05.md) · [Model safety](02.md) · safety chip · LTL · LLM
 
-Semantic safety · Foundation models · Runtime monitoring · Task planning · Temporal logic · Empirical · Hardware · Simulation · VirtualHome and physical robot
+Semantic safety · Foundation models · Runtime monitoring · Task planning · Temporal logic · Rules and task planning · Empirical · Hardware · Simulation · VirtualHome and Boston Dynamics Spot · [Full Text](https://arxiv.org/html/2309.09919v3)
 
-**Evidence** — Abstract, VirtualHome and physical robot experiments
+**Evidence** — Section V and Table II (v3)
 
 Published 2024 · [2024 IEEE International Conference on Robotics and Automation (ICRA)](https://doi.org/10.1109/icra57147.2024.10611447)
 
@@ -434,13 +456,13 @@ Infers contact from proprioception and compares several ways to release a collis
 
 [Physical interaction](07.md) · clamping · human–robot collaboration · impedance · HRC · HRI
 
-Human interaction · Contact control · Human interaction · Empirical · Hardware · Planar parallel robot · [Full Text](https://arxiv.org/html/2308.09656v1)
+Human interaction · Contact control · Human interaction · Contact response · Empirical · Hardware · Planar parallel robot · [Full Text](https://arxiv.org/html/2308.09656v1)
 
 **Evidence** — Figure 11 and conclusion (v1)
 
 Published 2023 · [2023 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/iros55552.2023.10341581)
 
-[Reading notes](featured.md) — How quickly does a robot release contact?
+[Reading notes](featured.md#arxiv-230809656) — How quickly does a robot release contact?
 
 ### [Robots That Ask For Help: Uncertainty Alignment for Large Language Model Planners](https://arxiv.org/abs/2307.01928)
 
@@ -452,7 +474,7 @@ Calibrates a set of plausible actions so the robot can request clarification whe
 
 [Planning](05.md) · [Model safety](02.md) · KnowNo · LLM · conformal prediction · HRI
 
-Semantic safety · Foundation models · Uncertainty · Human interaction · Statistical · Hardware · Simulation · PyBullet and physical tabletop tasks · [Project](https://robot-help.github.io/) · [Full Text](https://arxiv.org/html/2307.01928v2)
+Semantic safety · Foundation models · Uncertainty · Human interaction · Rules and task planning · Statistical · Hardware · Simulation · PyBullet and physical tabletop tasks · [Project](https://robot-help.github.io/) · [Full Text](https://arxiv.org/html/2307.01928v2)
 
 **Evidence** — Sections 3 and 4.1–4.2, Figure 3 (v2)
 
@@ -460,7 +482,7 @@ Published 2023 · [Conference on Robot Learning](https://proceedings.mlr.press/v
 
 **Conditions** — Marginal plan success under the paper’s scenario distribution, calibration protocol and correct human disambiguation. Physical execution can still fail.
 
-[Reading notes](featured.md) — When is a question worth asking?
+[Reading notes](featured.md#arxiv-230701928) — When is a question worth asking?
 
 ### [CATNIPS: Collision Avoidance Through Neural Implicit Probabilistic Scenes](https://arxiv.org/abs/2302.12931)
 
@@ -472,13 +494,15 @@ Precomputes a region of unacceptable collision probability from a scene model to
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · CATNIPS · NeRF · chance constraints
 
-Navigation · Uncertainty · Motion planning · Statistical · Hardware · Simulation · Flightroom drone with a pre-trained static NeRF · MIT · [Project](https://chengine.github.io/catnips) · [Code](https://github.com/chengine/catnips) · [Full Text](https://arxiv.org/html/2302.12931v3)
+Navigation · Uncertainty · Motion planning · Motion planning · Statistical · Hardware · Simulation · Flightroom drone with a pre-trained static NeRF · MIT · [Project](https://chengine.github.io/catnips) · [Code](https://github.com/chengine/catnips) · [Full Text](https://arxiv.org/html/2302.12931v3)
 
 **Evidence** — Theorem 1, Equation 20 and Flightroom drone experiments (v3)
 
 Published 2024 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.2024.3386394)
 
 **Conditions** — The bound concerns a pose outside the computed unsafe region under the NeRF-derived Poisson model, robot geometry and collision offset assumptions. Real-world frequencies depend on model fidelity.
+
+**Evidence limits** — A collision bound from the static scene model does not account for obstacles that appear after reconstruction.
 
 ### [Can't Touch This: Real-Time, Safe Motion Planning and Control for Manipulators Under Uncertainty](https://arxiv.org/abs/2301.13308)
 
@@ -490,13 +514,13 @@ Bounds tracking error under uncertain dynamics and uses conservative swept volum
 
 [Physical interaction](07.md) · [Control & verification](06.md) · ARMOUR · reachability · robust tracking
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
 
 **Evidence** — Theorem 12 and Section X-B, Tables II–III (v1)
 
 **Conditions** — Robust tracking requires valid inertial parameter intervals, the assumed inertia bounds, feasible torques and a rigidly attached load. Collision checks require conservative swept volumes and correct obstacle geometry.
 
-[Reading notes](featured.md) — How does an uncertain payload change a collision check?
+[Reading notes](featured.md#arxiv-230113308) — How does an uncertain payload change a collision check?
 
 ### [Safe Reinforcement Learning for Legged Locomotion](https://arxiv.org/abs/2203.02638)
 
@@ -508,7 +532,7 @@ Compares fall frequency and task reward for four locomotion skills, separating s
 
 [Physical interaction](07.md) · [Learning](04.md) · safe RL · locomotion · falls
 
-Locomotion · Policy learning · Empirical · Hardware · Simulation · Quadruped
+Locomotion · Policy learning · Policy training · Empirical · Hardware · Simulation · Quadruped
 
 **Evidence** — Real-world Experiments, Figure 5
 
@@ -524,7 +548,7 @@ Coordinates surface alignment, normal force and tangential velocity and studies 
 
 [Physical interaction](07.md) · [Control & verification](06.md) · passivity · HRI · force control
 
-Human interaction · Contact control · Human interaction · Analysis · Hardware · Simulation · Redundant manipulator and wrist force sensor
+Human interaction · Contact control · Human interaction · Contact response · Analysis · Hardware · Simulation · Redundant manipulator and wrist force sensor
 
 **Evidence** — Experimental Results, surface alignment and contact experiments
 
@@ -540,7 +564,7 @@ Tightens barrier conditions using measurement error bounds so a controller can r
 
 [Control & verification](06.md) · [Perception](03.md) · [Physical interaction](07.md) · MR-CBF · state estimation
 
-Navigation · Barrier functions · Uncertainty · Formal · Hardware · Simulation · Segway with stereo vision
+Navigation · Barrier functions · Uncertainty · Action filtering · Formal · Hardware · Simulation · Segway with stereo vision
 
 **Evidence** — Theorem 3 and Section IV, Figures 3–4
 
@@ -548,7 +572,7 @@ Published 2021 · [2021 IEEE/RSJ International Conference on Intelligent Robots 
 
 **Conditions** — Forward invariance requires a certified initial state, valid estimation error and Lipschitz bounds, modeled dynamics and feasible robust barrier enforcement.
 
-[Reading notes](featured.md) — Which state stays behind the boundary?
+[Reading notes](featured.md#arxiv-210414030) — Which state stays behind the boundary?
 
 ### [Autonomous Flights in Dynamic Environments with Onboard Vision](https://arxiv.org/abs/2103.05870)
 
@@ -560,7 +584,7 @@ Combines moving ellipsoids and a static occupancy grid to replan flight when the
 
 [Physical interaction](07.md) · [Perception](03.md) · dynamic obstacles · kinodynamic planning
 
-Navigation · Motion planning · Empirical · Hardware · Onboard-vision quadrotor
+Navigation · Motion planning · Motion planning · Empirical · Hardware · Onboard-vision quadrotor
 
 **Evidence** — Real-World Experiments and benchmark comparisons
 
@@ -576,7 +600,7 @@ Maintains a reachable escape maneuver while planning a lane exchange with anothe
 
 [Physical interaction](07.md) · [Planning](05.md) · HJ reachability · interaction · avoidance
 
-Human interaction · Reachability · Motion planning · Empirical · Hardware · Full-scale steer-by-wire vehicle
+Human interaction · Reachability · Motion planning · Motion planning · Empirical · Hardware · Full-scale steer-by-wire vehicle
 
 **Evidence** — X1 experimental vehicle platform, Figure 8
 
@@ -592,13 +616,13 @@ Learns where violations are likely from prior experience and switches to a recov
 
 [Learning](04.md) · [Physical interaction](07.md) · Recovery RL · risk critic
 
-Navigation · Policy learning · Runtime monitoring · Empirical · Hardware · Simulation · da Vinci Research Kit · MIT · [Code](https://github.com/abalakrishna123/recovery-rl)
+Navigation · Policy learning · Runtime monitoring · Controller takeover · Empirical · Hardware · Simulation · da Vinci Research Kit · MIT · [Code](https://github.com/abalakrishna123/recovery-rl)
 
 **Evidence** — Evaluation Metric and Figure 6
 
 Published 2021 · [IEEE Robotics and Automation Letters](https://doi.org/10.1109/lra.2021.3070252)
 
-[Reading notes](featured.md) — When should a learner give up control?
+[Reading notes](featured.md#arxiv-201015920) — When should a learner give up control?
 
 ### [Robust Safety-Critical Control for Dynamic Robotics](https://arxiv.org/abs/2005.07284)
 
@@ -610,7 +634,7 @@ Studies uncertainty in feedback constraints for footholds and contact forces. Pr
 
 [Control & verification](06.md) · [Physical interaction](07.md) · robust CBF · Lyapunov · contact force
 
-Control design · Certificates · Contact control · Barrier functions · Analysis · Hardware · Spring-cart hardware and a planar biped model
+Control design · Certificates · Contact control · Barrier functions · Feedback control · Analysis · Hardware · Spring-cart hardware and a planar biped model
 
 **Evidence** — Experimental Results on Spring-Cart System, Figure 7
 
@@ -626,7 +650,7 @@ Pairs multi-task data collection with constrained learning to reduce manual inte
 
 [Physical interaction](07.md) · [Learning](04.md) · real-world RL · locomotion · autonomous training
 
-Locomotion · Policy learning · Empirical · Hardware · Minitaur
+Locomotion · Policy learning · Policy training · Empirical · Hardware · Minitaur
 
 **Evidence** — Appendix on experiment details, Figure 6
 
@@ -642,7 +666,7 @@ Precomputes joint motion sets including braking, then checks the swept volume of
 
 [Planning](05.md) · [Physical interaction](07.md) · ARMTD · reachability · braking · robot arm
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
 
 **Evidence** — Theorem 11, hardware subsection and Appendix B
 
@@ -650,7 +674,7 @@ Published 2020 · [Robotics: Science and Systems XVI](https://doi.org/10.15607/r
 
 **Conditions** — The arm starts collision-free. Reachable sets must enclose the arm and its braking motion, and obstacle geometry must be valid for the planning horizon. Infeasibility triggers the previous safe stop.
 
-[Reading notes](featured.md) — Why reserve a braking motion inside the plan?
+[Reading notes](featured.md#arxiv-200201591) — Why reserve a braking motion inside the plan?
 
 ### [FASTER: Fast and Safe Trajectory Planner for Navigation in Unknown Environments](https://arxiv.org/abs/2001.04420)
 
@@ -662,7 +686,7 @@ Plans through unknown space while reserving a stopping alternative in already ob
 
 [Planning](05.md) · [Physical interaction](07.md) · FASTER · backup trajectory · MIQP
 
-Navigation · Motion planning · Empirical · Hardware · Simulation · UAV and skid-steer ground robot · BSD-3-Clause · [Code](https://github.com/mit-acl/faster)
+Navigation · Motion planning · Motion planning · Empirical · Hardware · Simulation · UAV and skid-steer ground robot · BSD-3-Clause · [Code](https://github.com/mit-acl/faster)
 
 **Evidence** — Abstract, hardware tests with UAV and ground robot
 
@@ -676,10 +700,12 @@ Adjusts nominal controls using pairwise safety constraints that account for diff
 
 [Physical interaction](07.md) · [Control & verification](06.md) · barrier certificates · collision avoidance · CBF
 
-Navigation · Barrier functions · Certificates · Formal · Hardware · Simulation · Magellan Pro and three Khepera III robots
+Navigation · Barrier functions · Certificates · Action filtering · Formal · Hardware · Simulation · Magellan Pro and three Khepera III robots
 
 **Evidence** — Pairwise constraints in Equations 8–10 and multi-robot experiments
 
 Published 2016 · [2016 American Control Conference (ACC)](https://doi.org/10.1109/acc.2016.7526486)
 
 **Conditions** — Collision avoidance requires initial membership in the safe set, valid acceleration limits and simultaneous enforcement of the pairwise barrier constraints under the modeled dynamics.
+
+**Evidence limits** — Pairwise conditions must be satisfied together. A robot with weaker brakes than modeled can exhaust the assumed margin.

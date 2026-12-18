@@ -7,7 +7,7 @@ import re
 import time
 import urllib.request
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,6 +53,18 @@ def external(url, papers):
                 return url, 'OK', title[:160]
         except Exception as exc:
             reason = str(exc)
+    if url.startswith('https://openreview.net/forum?id='):
+        match = next((p for p in papers.values() if p.get('versionCheck',{}).get('forum') == url),None)
+        if match:
+            params = urlencode({'term': match['title'], 'source':'all', 'limit':5})
+            try:
+                with urllib.request.urlopen('https://api2.openreview.net/notes/search?'+params,timeout=18) as response:
+                    for note in json.load(response)['notes']:
+                        c = note['content']
+                        if note['id']==url.split('id=')[1] and c.get('title',{}).get('value')==match['title']:
+                            return url, 'METADATA', reason+' | '+c['venueid']['value']
+            except Exception as exc:
+                reason += ' | OpenReview: '+str(exc)
     if url.startswith('https://doi.org/'):
         _, status, note = external(url.replace('doi.org/', 'api.crossref.org/works/'), {})
         if status == 'OK':
@@ -68,6 +80,8 @@ def check():
     catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))
     urls = set(re.findall(r'https://[^"]+', json.dumps(catalog, ensure_ascii=False)))
     total = 0
+    for bib in ROOT.glob('guide/*.bib'):
+        urls.update(re.findall(r'url = \{(https://[^}]+)\}', bib.read_text(encoding='utf-8')))
     for file in [*ROOT.glob('*.md'), *ROOT.glob('guide/*.md')]:
         for link in re.findall(r'\]\(([^)]+)\)', file.read_text(encoding='utf-8')):
             if link.startswith('https://'):
@@ -76,6 +90,10 @@ def check():
             target = (file.parent / urlsplit(link).path).resolve()
             if not target.is_relative_to(ROOT) or not target.is_file():
                 raise ValueError(f'Broken link in {file.name} to {link}')
+            if urlsplit(link).fragment and target.suffix=='.md':
+                headings = re.findall('^#+ (.+)$',target.read_text(encoding='utf-8'),re.M)
+                if urlsplit(link).fragment not in {h.lower().replace(' ','-').replace('.','') for h in headings}:
+                    raise ValueError(f'Broken anchor in {file.name} to {link}')
             total += 1
     print(f'{total} local links valid, {len(urls)} distinct external URLs')
     if args.external:

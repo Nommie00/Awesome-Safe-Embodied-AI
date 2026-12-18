@@ -81,7 +81,15 @@ def validate(data):
         i = p['id']
         require(re.fullmatch(r'\d{4}\.\d{4,5}', i) and p['paper'] == 'https://arxiv.org/abs/' + i, i)
         require(date.fromisoformat(p['posted']) <= date.fromisoformat(p['added']) <= reviewed, i)
-        require(strings([p['title'], p['summary'], p['locator'], p['task']]), i)
+        require(strings([p['title'], p['summary'], p['locator'], p['task'], p['stage']]), i)
+        if audit := p.get('versionCheck'):
+            rev = p['revision']
+            require(re.fullmatch(r'v[1-9]\d*', rev['version']) and strings([audit['note']]), i)
+            require(date.fromisoformat(p['posted']) <= date.fromisoformat(rev['date'])
+                    <= date.fromisoformat(audit['checked']) <= reviewed, i)
+            require(p['assets']['full text'].endswith(i + rev['version']), i)
+            if audit.get('forum'):
+                url(audit['forum'])
         for k in ('tags', 'authors', 'methods'):
             require(isinstance(p[k], list) and p[k] and strings(p[k]), i)
         for k in ('tags','methods'):
@@ -95,7 +103,7 @@ def validate(data):
         require(bool(p['conditions']) == (p['evidence'] in ('Formal','Statistical')), i)
         require(all(p[k] is None or p[k] is True for k in ('simulation','hardware')), i)
         require(not (p['simulation'] or p['hardware']) or p['platform'], i)
-        require(set(p['assets']) <= {'dataset','model','demo','project','code','full text','proceedings'}, i)
+        require(set(p['assets']) <= {'dataset','model','demo','project','code','full text','proceedings','author page'}, i)
         for u in p['assets'].values():
             url(u)
         if p['record']:
@@ -111,6 +119,11 @@ def validate(data):
         require(p['license'] is None or ('code' in p['assets'] and p['license'] in ('MIT','Apache-2.0','BSD-3-Clause','GPL-3.0')), i)
         if p['reading'] is not None:
             require(strings(p['reading'][key] for key in ('question','problem','method','results','limits')), i)
+    for path in data['paths']:
+        require(strings(path[k] for k in ('question','filters','hint','label','zh')), 'Reading path')
+        require(2 <= len(path['examples']) <= 3 and set(path['examples']) <= set(ids), 'Reading pair')
+        unique(path['examples'], 'pair')
+    unique((path['filters'] for path in data['paths']), 'reading path')
     require(set(p['categories'][0] for p in papers) == set(range(1,9)), 'Empty area')
     unique((r['url'] for r in data['resources']), 'resource URL')
     for r in data['resources']:
@@ -119,13 +132,17 @@ def validate(data):
 
 
 def bib(p):
+    rev = p.get('revision', {})
+    version = rev.get('version','')
+    note = ('  note = {First posted ' + p['posted'] + ', version ' + version +
+            ' dated ' + rev['date'] + '},\n') if rev else ''
     return ('@misc{arxiv' + p['id'].replace('.','') + ',\n'
             '  title = {{' + p['title'].replace('&',r'\&') + '}},\n'
             '  author = {' + ' and '.join(p['authors']) + '},\n'
             '  year = {' + p['posted'][:4] + '},\n'
-            '  eprint = {' + p['id'] + '},\n'
+            '  eprint = {' + p['id'] + version + '},\n' + note +
             '  archivePrefix = {arXiv},\n'
-            '  url = {' + p['paper'] + '}\n}')
+            '  url = {' + p['paper'] + version + '}\n}')
 
 
 def published_bib(p):
@@ -201,14 +218,15 @@ def entry(p, cats, detailed=False):
     if p['record']:
         venue = f'[{venue}]({p["record"]})'
     links = [f'[{k.title()}]({v})' for k,v in p['assets'].items()]
-    info = [p['evidence']]
+    info = [p['stage'],p['evidence']]
     if p['hardware']:
         info.append('Hardware')
     if p['simulation']:
         info.append('Simulation')
     info.extend(filter(None,[p['platform'],p['license']]))
     areas = [f'[{cats[i-1]["short"]}]({i:02}.md)' for i in p['categories']]
-    parts = ['### '+source(p), ', '.join(p['authors']),
+    heading = f'### arXiv {p["id"]}\n\n**{source(p)}**' if detailed else '### '+source(p)
+    parts = [heading, ', '.join(p['authors']),
              f'arXiv {p["posted"]} · {venue}', p['summary'],
              ' · '.join(areas+p['tags']), ' · '.join([p['task']]+p['methods']+info+links),
              '**Evidence** — '+p['locator']]
@@ -216,13 +234,17 @@ def entry(p, cats, detailed=False):
         parts.append(f'Published {pub["year"]} · [{pub["container"]}]({p["record"]})')
     if p['conditions']:
         parts.append('**Conditions** — '+p['conditions'])
+    if p.get('limit'):
+        parts.append('**Evidence limits** — '+p['limit'])
+    if p.get('versionCheck'):
+        parts.append('[Version review](versions.md#arxiv-'+p['id'].replace('.','')+')')
     if p['reading']:
         d=p['reading']
         if detailed:
             parts.extend(['**'+d['question']+'**',d['problem'],d['method'],d['results'],
                           '**Evidence limits** — '+d['limits']])
         else:
-            parts.append(f'[Reading notes](featured.md) — {d["question"]}')
+            parts.append(f'[Reading notes](featured.md#arxiv-{p["id"].replace(".","")}) — {d["question"]}')
     return '\n\n'.join(parts)
 
 
@@ -245,8 +267,31 @@ def outputs(data):
               f'Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["resources"])} resources**. '
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
               '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
-              'Open `docs/index.html` directly in a browser after downloading the project. Search, filters and notes work offline. External papers and projects need a connection.',
-              '## Reading paths']
+              'Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
+              '## Start with a research question']
+    by_id = {p['id']:p for p in papers}
+    paths = ['| Focus | Read together | What to check |','| --- | --- | --- |']
+    chinese = []
+    for path in data['paths']:
+        pair = [by_id[i] for i in path['examples']]
+        links = ' · '.join(f'[{p["tags"][0]}](featured.md#arxiv-{p["id"].replace(".","")})'
+                           if p['reading'] else f'[{p["tags"][0]}]({p["paper"]})' for p in pair)
+        paths.append(f'| **{path["label"]}** | {links.replace("(featured.md","(guide/featured.md")} | {path["hint"]} |')
+        chinese.append(f'- {path["zh"]} {links}')
+    readme.extend(['\n'.join(paths), '## Reading paths'])
+    review = ['# Publication checks',heading,
+              'Title searches covered Crossref, OpenReview and relevant proceedings. A submission, talk or CoRR entry alone cannot establish acceptance. A missing match leaves publication unresolved. The arXiv bibliography keeps the first posting year and identifies the version read.']
+    for p in papers:
+        if audit := p.get('versionCheck'):
+            rev = p['revision']
+            urls = dict(p['assets'])
+            if audit.get('forum'):
+                urls['OpenReview'] = audit['forum']
+            review.extend(['## arXiv '+p['id'],source(p),
+                           f'First posted {p["posted"]} · {rev["version"]} dated {rev["date"]} · Checked {audit["checked"]}',
+                           (p['venue'] or 'Preprint confirmed, publication pending verification') + '. ' + audit['note'],
+                           ' · '.join(f'[{k.title() if k!="OpenReview" else k}]({v})' for k,v in urls.items())])
+    yield 'guide/versions.md','\n\n'.join(review)
     topics=[]
     for slug,(label,key) in TOPICS.items():
         rows=[p for p in papers if p[key]]
@@ -260,8 +305,8 @@ def outputs(data):
     yield 'guide/intersection.md','\n\n'.join(['# Hardware, open source and conditional guarantees',heading,
         'Read the claim separately from the physical experiment. A theorem may cover only a modeled subsystem.']+[entry(p,cats) for p in both])
     selected = sorted((p for p in papers if p['reading']), key=lambda p:p['categories'][0])
-    readme.extend([' · '.join(topics),'## Featured questions',
-                   '\n'.join(f'- **{p["reading"]["question"]}** {source(p)}' for p in selected[::max(1,len(selected)//5)][:6]),
+    readme.extend([' · '.join(topics), '[Publication checks](guide/versions.md) · Code availability and licensing are tracked separately. Check the cited version before reusing a result.', '## Featured questions',
+                   '\n'.join(f'- [{p["reading"]["question"]}](guide/featured.md#arxiv-{p["id"].replace(".","")}) · {p["tags"][0]}' for p in selected[::max(1,len(selected)//5)][:6]),
                    '## Research map','![Eight research areas by primary paper count](guide/map.svg)',
                    'Primary counts sum to the size of the index. Area guides also include related papers filed in other primary areas.'])
     table=['| Area | Primary | Including related |','| --- | ---: | ---: |']
@@ -294,6 +339,7 @@ def outputs(data):
                 items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
     yield 'guide/resources.md','\n\n'.join(items)
     intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    intro=intro.replace('<div id="zh-paths"></div>','\n'.join(chinese)+'\n\n[发表状态核验](versions.md)\n\n')
     yield 'guide/zh.md', '[返回首页](../README.md) · [精选解读](featured.md) · [资源](resources.md)\n\n'+re.sub('<[^>]+>','',intro.replace('<h2 id="modal-title">','# ').replace('<h3>','## ').replace('</h3>','\n\n').replace('</h2>','\n\n').replace('</p>','\n\n'))
 
 

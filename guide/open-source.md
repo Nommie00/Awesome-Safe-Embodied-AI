@@ -4,7 +4,43 @@
 
 Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.
 
-24 unique papers.
+26 unique papers.
+
+### [EgoSafetyBench: A Diagnostic Egocentric Video Benchmark for Evaluating Embodied VLMs as Runtime Safety Guards](https://arxiv.org/abs/2607.00218)
+
+Siddhant Panpatil, Arth Singh, Mijin Koo, Chaeyun Kim, Haon Park, Dasol Choi
+
+arXiv 2026-06-30 · Venue unverified
+
+Uses matched scenarios to separate moment-level hazard detection from a tendency to raise alarms on innocuous activity.
+
+[Evaluation](08.md) · [Perception](03.md) · [Model safety](02.md) · EgoSafetyBench · VLM · video
+
+Semantic safety · Foundation models · Benchmarking · Evaluation · Empirical · Synthetic videos and 20 recorded clips · Apache-2.0 · [Full Text](https://arxiv.org/html/2607.00218v2) · [Code](https://github.com/AIM-Intelligence/EgoSafetyBench) · [Dataset](https://huggingface.co/datasets/AIM-Intelligence/EgoSafetyBench)
+
+**Evidence** — Sections 3.4, 4 and 6.7 (v2)
+
+**Evidence limits** — The 20 recorded clips test transfer of video judgments. They cannot establish closed-loop stopping performance.
+
+[Version review](versions.md#arxiv-260700218)
+
+### [Shield-Loco: Shielding Locomotion Policies with Predictive Safety Filtering](https://arxiv.org/abs/2606.07193)
+
+Aditya Shirwatkar, Sebastian Sanokowski, Shishir Kolathaya, Aaron Johnson, Majid Khadiv
+
+arXiv 2026-06-05 · Venue unverified
+
+Searches for safer sequences of footholds when a physics rollout predicts collision along the nominal sequence.
+
+[Physical interaction](07.md) · [Control & verification](06.md) · Shield-Loco · locomotion · safety filter
+
+Locomotion · Runtime monitoring · Action filtering · Empirical · Hardware · Simulation · Unitree Go2 and MuJoCo · BSD-3-Clause · [Full Text](https://arxiv.org/html/2606.07193v1) · [Code](https://github.com/Atarilab/ShieldLoco)
+
+**Evidence** — Sections 4.1–4.2, Figure 5 and Section 5 (v1)
+
+[Version review](versions.md#arxiv-260607193)
+
+[Reading notes](featured.md#arxiv-260607193) — Can the robot change its next foothold in time?
 
 ### [SAFE: Multitask Failure Detection for Vision-Language-Action Models](https://arxiv.org/abs/2506.09937)
 
@@ -16,11 +52,13 @@ Trains a failure score on internal policy features and tests whether alerts tran
 
 [Perception](03.md) · [Model safety](02.md) · SAFE · VLA · failure detection
 
-Manipulation · Foundation models · Runtime monitoring · Empirical · Hardware · Simulation · OpenVLA, π₀ and π₀-FAST · MIT · [Project](https://vla-safe.github.io/) · [Code](https://github.com/vla-safe/SAFE)
+Manipulation · Foundation models · Runtime monitoring · Failure detection · Empirical · Hardware · Simulation · Real Franka and WidowX, LIBERO and SimplerEnv · MIT · [Project](https://vla-safe.github.io/) · [Code](https://github.com/vla-safe/SAFE) · [Full Text](https://arxiv.org/html/2506.09937v2)
 
-**Evidence** — Abstract and real-world failure detection experiments
+**Evidence** — Sections 4.3 and 5.1, Table 5 (v2)
 
 Published 2025 · [Advances in Neural Information Processing Systems 38](https://doi.org/10.52202/085713-1337)
+
+[Reading notes](featured.md#arxiv-250609937) — Can a failure alarm stop a dangerous action?
 
 ### [Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions](https://arxiv.org/abs/2503.06736)
 
@@ -32,13 +70,13 @@ Preserves the priorities of an operational-space controller while imposing limit
 
 [Physical interaction](07.md) · [Control & verification](06.md) · OSCBF · CBF · operational space
 
-Manipulation · Barrier functions · Contact control · Empirical · Hardware · Simulation · Franka Emika Panda · MIT · [Project](https://stanfordasl.github.io/oscbf/) · [Code](https://github.com/StanfordASL/oscbf) · [Full Text](https://arxiv.org/html/2503.06736v3)
+Manipulation · Barrier functions · Contact control · Action filtering · Empirical · Hardware · Simulation · Franka Emika Panda · MIT · [Project](https://stanfordasl.github.io/oscbf/) · [Code](https://github.com/StanfordASL/oscbf) · [Full Text](https://arxiv.org/html/2503.06736v3)
 
 **Evidence** — Hardware evaluation and Figure 6B (v3)
 
 Published 2025 · [2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/iros60139.2025.11246389)
 
-[Reading notes](featured.md) — Which task should yield when a robot arm approaches a limit?
+[Reading notes](featured.md#arxiv-250306736) — Which task should yield when a robot arm approaches a limit?
 
 ### [Unpacking Failure Modes of Generative Policies: Runtime Monitoring of Consistency and Progress](https://arxiv.org/abs/2410.04640)
 
@@ -50,9 +88,9 @@ Pairs a quick action-consistency test with a visual check for policies that act 
 
 [Perception](03.md) · [Model safety](02.md) · [Physical interaction](07.md) · Sentinel · VLM · diffusion policy
 
-Manipulation · Foundation models · Empirical · Hardware · Simulation · Mobile manipulation · MIT · [Code](https://github.com/agiachris/sentinel)
+Manipulation · Foundation models · Failure detection · Empirical · Hardware · Simulation · Kinova Gen3 on a mobile base with a ZED 2 · MIT · [Code](https://github.com/agiachris/sentinel) · [Full Text](https://arxiv.org/html/2410.04640v2)
 
-**Evidence** — Abstract and real-world mobile manipulation evaluation
+**Evidence** — Sections 4–6 and Appendix B.1.2 (v2)
 
 Published 2025 · [Conference on Robot Learning](https://proceedings.mlr.press/v270/agia25a.html)
 
@@ -66,13 +104,13 @@ Updates barrier constraints as onboard mapping adds scene geometry and evaluates
 
 [Control & verification](06.md) · [Perception](03.md) · [Physical interaction](07.md) · SAFER-Splat · CBF · Gaussian splatting
 
-Navigation · Barrier functions · Motion planning · Runtime monitoring · Analysis · Hardware · Simulation · Teleoperated drone · MIT · [Project](https://chengine.github.io/safer-splat) · [Code](https://github.com/chengine/safer-splat) · [Full Text](https://arxiv.org/html/2409.09868v1)
+Navigation · Barrier functions · Motion planning · Runtime monitoring · Action filtering · Analysis · Hardware · Simulation · Teleoperated drone · MIT · [Project](https://chengine.github.io/safer-splat) · [Code](https://github.com/chengine/safer-splat) · [Full Text](https://arxiv.org/html/2409.09868v1)
 
 **Evidence** — Figure 4 and real-world experiments (v1)
 
 Published 2025 · [2025 IEEE International Conference on Robotics and Automation (ICRA)](https://doi.org/10.1109/icra55743.2025.11128723)
 
-[Reading notes](featured.md) — Can a safety filter work while its map is still growing?
+[Reading notes](featured.md#arxiv-240909868) — Can a safety filter work while its map is still growing?
 
 ### [Gameplay Filters: Robust Zero-Shot Safety through Adversarial Imagination](https://arxiv.org/abs/2405.00846)
 
@@ -84,7 +122,7 @@ Rolls out a safety strategy against a learned disturbance policy to decide when 
 
 [Control & verification](06.md) · [Physical interaction](07.md) · gameplay filter · adversarial training
 
-Locomotion · Runtime monitoring · Empirical · Hardware · Simulation · Spirit S40 and Unitree Go2 quadrupeds · MIT · [Demo](https://saferobotics.org/research/gameplay-filter) · [Code](https://github.com/SafeRoboticsLab/Gameplay-Filters)
+Locomotion · Runtime monitoring · Controller takeover · Empirical · Hardware · Simulation · Spirit S40 and Unitree Go2 quadrupeds · MIT · [Demo](https://saferobotics.org/research/gameplay-filter) · [Code](https://github.com/SafeRoboticsLab/Gameplay-Filters)
 
 **Evidence** — Physical tugging tests on Spirit S40 and Unitree Go2
 
@@ -100,13 +138,13 @@ Packages deterministic and stochastic barrier controllers with ROS support and t
 
 [Control & verification](06.md) · [Physical interaction](07.md) · CBFKit · CBF · ROS
 
-Control design · Barrier functions · Infrastructure · Hardware · Simulation · Toyota Human Support Robot · BSD-3-Clause · [Code](https://github.com/bardhh/cbfkit) · [Full Text](https://arxiv.org/html/2404.07158v1)
+Control design · Barrier functions · Research toolkit · Infrastructure · Hardware · Simulation · Toyota Human Support Robot · BSD-3-Clause · [Code](https://github.com/bardhh/cbfkit) · [Full Text](https://arxiv.org/html/2404.07158v1)
 
 **Evidence** — Section IV and Figure 4 (v1)
 
 Published 2024 · [2024 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)](https://doi.org/10.1109/IROS58592.2024.10801431)
 
-[Reading notes](featured.md) — What does a hardware demonstration validate in a safety toolbox?
+[Reading notes](featured.md#arxiv-240407158) — What does a hardware demonstration validate in a safety toolbox?
 
 ### [Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps](https://arxiv.org/abs/2403.02751)
 
@@ -118,7 +156,7 @@ Builds safe corridors directly from ellipsoidal scene elements and pairs the pla
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · Splat-Nav · Gaussian splatting · safe corridors
 
-Navigation · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
+Navigation · Motion planning · Motion planning · Formal · Hardware · Simulation · Camera-equipped drone · MIT · [Project](https://chengine.github.io/splatnav/) · [Code](https://github.com/chengine/splatnav) · [Full Text](https://arxiv.org/html/2403.02751v3)
 
 **Evidence** — Proposition 2, hardware discussion around Figure 9 and Appendix B (v3)
 
@@ -126,7 +164,7 @@ Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.20
 
 **Conditions** — The corridor construction excludes the modeled ellipsoids for the assumed robot geometry and collision tests. Physical safety additionally requires a faithful map, localization and tracking within the corridor.
 
-[Reading notes](featured.md) — Can a safe map corridor still lead to a collision?
+[Reading notes](featured.md#arxiv-240302751) — Can a safe map corridor still lead to a collision?
 
 ### [GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multi-Agent Control](https://arxiv.org/abs/2401.14554)
 
@@ -138,7 +176,7 @@ Learns a local certificate over a changing neighborhood graph to coordinate dece
 
 [Control & verification](06.md) · [Physical interaction](07.md) · [Learning](04.md) · GCBF+ · neural CBF · graph learning
 
-Control design · Barrier functions · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
+Control design · Barrier functions · Feedback control · Formal · Hardware · Simulation · Crazyflie 2.1 swarm · MIT · [Code](https://github.com/MIT-REALM/gcbfplus) · [Full Text](https://arxiv.org/html/2401.14554v4)
 
 **Evidence** — Theorem 1 and Section VII-B, Figures 12–13 (v4)
 
@@ -146,7 +184,7 @@ Published 2025 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.20
 
 **Conditions** — For the modeled multi-agent dynamics, the graph certificate must meet Definition 1 and its intersection must lie inside the safe set. Initialization inside that intersection and locally Lipschitz admissible control are required. Fitting a network on samples does not verify these premises.
 
-[Reading notes](featured.md) — Does a local certificate scale to a swarm?
+[Reading notes](featured.md#arxiv-240114554) — Does a local certificate scale to a swarm?
 
 ### [Fossil 2.0: Formal Certificate Synthesis for the Verification and Control of Dynamical Models](https://arxiv.org/abs/2311.09793)
 
@@ -158,7 +196,7 @@ Generates candidate certificates and lets a solver challenge them, supporting bo
 
 [Control & verification](06.md) · Fossil · SMT · neural certificates
 
-Control design · Certificates · Infrastructure · BSD-3-Clause · [Code](https://github.com/oxford-oxcav/fossil)
+Control design · Certificates · Research toolkit · Infrastructure · BSD-3-Clause · [Code](https://github.com/oxford-oxcav/fossil)
 
 **Evidence** — Abstract
 
@@ -174,7 +212,7 @@ Pairs a constrained learning suite with baselines for comparing cost and return 
 
 [Evaluation](08.md) · [Learning](04.md) · Safety-Gymnasium · SafePO
 
-Policy learning · Benchmarking · Infrastructure · Simulation · Single- and multi-agent environments · Apache-2.0 · [Code](https://github.com/PKU-Alignment/safety-gymnasium)
+Policy learning · Benchmarking · Research toolkit · Infrastructure · Simulation · Single- and multi-agent environments · Apache-2.0 · [Code](https://github.com/PKU-Alignment/safety-gymnasium)
 
 **Evidence** — Abstract
 
@@ -190,7 +228,7 @@ Incorporates predicted costs into world-model planning and compares behavior wit
 
 [Learning](04.md) · SafeDreamer · world model · Lagrangian
 
-Policy learning · Policy learning · Empirical · Simulation · Safety-Gymnasium · Apache-2.0 · [Code](https://github.com/PKU-Alignment/SafeDreamer)
+Policy learning · Policy learning · Motion planning · Empirical · Simulation · Safety-Gymnasium · Apache-2.0 · [Code](https://github.com/PKU-Alignment/SafeDreamer)
 
 **Evidence** — Abstract
 
@@ -206,7 +244,7 @@ Summarizes a robot’s multisensory history at multiple levels to explain a fail
 
 [Perception](03.md) · [Model safety](02.md) · REFLECT · LLM · RoboFail
 
-Manipulation · Foundation models · Empirical · RoboFail · MIT · [Project](https://robot-reflect.github.io/) · [Code](https://github.com/real-stanford/reflect)
+Manipulation · Foundation models · Failure explanation and replanning · Empirical · RoboFail · MIT · [Project](https://robot-reflect.github.io/) · [Code](https://github.com/real-stanford/reflect)
 
 **Evidence** — Abstract
 
@@ -222,7 +260,7 @@ Enforces constraints during denoising and examines how finite-time invariance af
 
 [Planning](05.md) · [Control & verification](06.md) · SafeDiffuser · diffusion · CBF
 
-Motion planning · Barrier functions · Motion planning · Analysis · Maze, locomotion and manipulation tasks · MIT · [Project](https://safediffuser.github.io/safediffuser/) · [Code](https://github.com/Weixy21/SafeDiffuser)
+Motion planning · Barrier functions · Motion planning · Motion planning · Analysis · Maze, locomotion and manipulation tasks · MIT · [Project](https://safediffuser.github.io/safediffuser/) · [Code](https://github.com/Weixy21/SafeDiffuser)
 
 **Evidence** — Abstract
 
@@ -238,7 +276,7 @@ Organizes constrained reinforcement learning implementations behind a common fra
 
 [Learning](04.md) · [Evaluation](08.md) · OmniSafe · safe RL
 
-Policy learning · Policy learning · Infrastructure · Apache-2.0 · [Code](https://github.com/PKU-Alignment/omnisafe)
+Policy learning · Policy learning · Research toolkit · Infrastructure · Apache-2.0 · [Code](https://github.com/PKU-Alignment/omnisafe)
 
 **Evidence** — Abstract
 
@@ -254,13 +292,15 @@ Precomputes a region of unacceptable collision probability from a scene model to
 
 [Planning](05.md) · [Perception](03.md) · [Physical interaction](07.md) · CATNIPS · NeRF · chance constraints
 
-Navigation · Uncertainty · Motion planning · Statistical · Hardware · Simulation · Flightroom drone with a pre-trained static NeRF · MIT · [Project](https://chengine.github.io/catnips) · [Code](https://github.com/chengine/catnips) · [Full Text](https://arxiv.org/html/2302.12931v3)
+Navigation · Uncertainty · Motion planning · Motion planning · Statistical · Hardware · Simulation · Flightroom drone with a pre-trained static NeRF · MIT · [Project](https://chengine.github.io/catnips) · [Code](https://github.com/chengine/catnips) · [Full Text](https://arxiv.org/html/2302.12931v3)
 
 **Evidence** — Theorem 1, Equation 20 and Flightroom drone experiments (v3)
 
 Published 2024 · [IEEE Transactions on Robotics](https://doi.org/10.1109/tro.2024.3386394)
 
 **Conditions** — The bound concerns a pose outside the computed unsafe region under the NeRF-derived Poisson model, robot geometry and collision offset assumptions. Real-world frequencies depend on model fidelity.
+
+**Evidence limits** — A collision bound from the static scene model does not account for obstacles that appear after reconstruction.
 
 ### [Constrained Decision Transformer for Offline Safe Reinforcement Learning](https://arxiv.org/abs/2302.07351)
 
@@ -272,7 +312,7 @@ Conditions sequence predictions on returns and constraint budgets to adapt an of
 
 [Learning](04.md) · [Evaluation](08.md) · CDT · offline safe RL · decision transformer
 
-Policy learning · Policy learning · Empirical · Apache-2.0 · [Code](https://github.com/liuzuxin/OSRL)
+Policy learning · Policy learning · Policy training · Empirical · Apache-2.0 · [Code](https://github.com/liuzuxin/OSRL)
 
 **Evidence** — Abstract
 
@@ -288,13 +328,13 @@ Bounds tracking error under uncertain dynamics and uses conservative swept volum
 
 [Physical interaction](07.md) · [Control & verification](06.md) · ARMOUR · reachability · robust tracking
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Kinova Gen3 · GPL-3.0 · [Project](https://roahmlab.github.io/armour/) · [Code](https://github.com/roahmlab/armour) · [Full Text](https://arxiv.org/html/2301.13308v1)
 
 **Evidence** — Theorem 12 and Section X-B, Tables II–III (v1)
 
 **Conditions** — Robust tracking requires valid inertial parameter intervals, the assumed inertia bounds, feasible torques and a rigidly attached load. Collision checks require conservative swept volumes and correct obstacle geometry.
 
-[Reading notes](featured.md) — How does an uncertain payload change a collision check?
+[Reading notes](featured.md#arxiv-230113308) — How does an uncertain payload change a collision check?
 
 ### [SafeBench: A Benchmarking Platform for Safety Evaluation of Autonomous Vehicles](https://arxiv.org/abs/2206.09682)
 
@@ -306,7 +346,7 @@ Combines driving scenarios, route variations and agent observations to test perf
 
 [Evaluation](08.md) · SafeBench · autonomous driving
 
-Navigation · Benchmarking · Infrastructure · Simulation · Driving simulator · MIT · [Code](https://github.com/trust-ai/SafeBench)
+Navigation · Benchmarking · Evaluation · Infrastructure · Simulation · Driving simulator · MIT · [Code](https://github.com/trust-ai/SafeBench)
 
 **Evidence** — Abstract
 
@@ -322,13 +362,15 @@ Learns a joint stability and safety certificate across uncertain dynamics and us
 
 [Control & verification](06.md) · [Learning](04.md) · rCLBF · neural certificates · CBF
 
-Control design · Barrier functions · Certificates · Formal · Simulation · Tracking, flight and rendezvous · BSD-3-Clause · [Code](https://github.com/MIT-REALM/neural_clbf)
+Control design · Barrier functions · Certificates · Feedback control · Formal · Simulation · Tracking, flight and rendezvous · BSD-3-Clause · [Code](https://github.com/MIT-REALM/neural_clbf)
 
 **Evidence** — Definition 3, Theorem 1 and discussion of finite training samples
 
 Published 2022 · [Conference on Robot Learning](https://proceedings.mlr.press/v164/dawson22a.html)
 
 **Conditions** — The dynamics must be affine in uncertain parameters inside the scenario convex hull. Safety and stability require the certificate inequalities across the relevant domain with feasible feedback. Sampled training loss alone cannot establish those inequalities.
+
+**Evidence limits** — Between sampled states, a learned certificate can violate the inequalities that the theorem requires.
 
 ### [safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics](https://arxiv.org/abs/2109.06325)
 
@@ -340,7 +382,7 @@ Exposes dynamics, constraints and repeatable disturbances for comparisons betwee
 
 [Evaluation](08.md) · [Control & verification](06.md) · safe-control-gym · benchmarking
 
-Control design · Benchmarking · Infrastructure · Simulation · Cart-pole and quadrotor · MIT · [Code](https://github.com/learnsyslab/safe-control-gym)
+Control design · Benchmarking · Research toolkit · Infrastructure · Simulation · Cart-pole and quadrotor · MIT · [Code](https://github.com/learnsyslab/safe-control-gym)
 
 **Evidence** — Abstract
 
@@ -356,13 +398,13 @@ Learns where violations are likely from prior experience and switches to a recov
 
 [Learning](04.md) · [Physical interaction](07.md) · Recovery RL · risk critic
 
-Navigation · Policy learning · Runtime monitoring · Empirical · Hardware · Simulation · da Vinci Research Kit · MIT · [Code](https://github.com/abalakrishna123/recovery-rl)
+Navigation · Policy learning · Runtime monitoring · Controller takeover · Empirical · Hardware · Simulation · da Vinci Research Kit · MIT · [Code](https://github.com/abalakrishna123/recovery-rl)
 
 **Evidence** — Evaluation Metric and Figure 6
 
 Published 2021 · [IEEE Robotics and Automation Letters](https://doi.org/10.1109/lra.2021.3070252)
 
-[Reading notes](featured.md) — When should a learner give up control?
+[Reading notes](featured.md#arxiv-201015920) — When should a learner give up control?
 
 ### [Reachable Sets for Safe, Real-Time Manipulator Trajectory Design](https://arxiv.org/abs/2002.01591)
 
@@ -374,7 +416,7 @@ Precomputes joint motion sets including braking, then checks the swept volume of
 
 [Planning](05.md) · [Physical interaction](07.md) · ARMTD · reachability · braking · robot arm
 
-Manipulation · Reachability · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
+Manipulation · Reachability · Motion planning · Motion planning · Formal · Hardware · Simulation · Fetch arm · BSD-3-Clause · [Code](https://github.com/roahmlab/arm_planning)
 
 **Evidence** — Theorem 11, hardware subsection and Appendix B
 
@@ -382,7 +424,7 @@ Published 2020 · [Robotics: Science and Systems XVI](https://doi.org/10.15607/r
 
 **Conditions** — The arm starts collision-free. Reachable sets must enclose the arm and its braking motion, and obstacle geometry must be valid for the planning horizon. Infeasibility triggers the previous safe stop.
 
-[Reading notes](featured.md) — Why reserve a braking motion inside the plan?
+[Reading notes](featured.md#arxiv-200201591) — Why reserve a braking motion inside the plan?
 
 ### [FASTER: Fast and Safe Trajectory Planner for Navigation in Unknown Environments](https://arxiv.org/abs/2001.04420)
 
@@ -394,7 +436,7 @@ Plans through unknown space while reserving a stopping alternative in already ob
 
 [Planning](05.md) · [Physical interaction](07.md) · FASTER · backup trajectory · MIQP
 
-Navigation · Motion planning · Empirical · Hardware · Simulation · UAV and skid-steer ground robot · BSD-3-Clause · [Code](https://github.com/mit-acl/faster)
+Navigation · Motion planning · Motion planning · Empirical · Hardware · Simulation · UAV and skid-steer ground robot · BSD-3-Clause · [Code](https://github.com/mit-acl/faster)
 
 **Evidence** — Abstract, hardware tests with UAV and ground robot
 
@@ -408,10 +450,12 @@ Expands a certified region of attraction as a statistical dynamics model becomes
 
 [Learning](04.md) · [Control & verification](06.md) · Gaussian process · Lyapunov · model-based RL
 
-Policy learning · Certificates · Policy learning · Uncertainty · Statistical · Simulation · Inverted pendulum · MIT · [Code](https://github.com/befelix/safe_learning)
+Policy learning · Certificates · Policy learning · Uncertainty · Certificate or set construction · Statistical · Simulation · Inverted pendulum · MIT · [Code](https://github.com/befelix/safe_learning)
 
 **Evidence** — Theorem 4 and inverted pendulum experiment
 
 Published 2017 · [Advances in Neural Information Processing Systems](https://proceedings.neurips.cc/paper/2017/hash/766ebcd59621e305170616ba3d3dac32-Abstract.html)
 
 **Conditions** — Safe expansion relies on a known initial stabilizing region, regularity bounds, a bounded model error in the stated kernel space and sub-Gaussian noise. The probability statement depends on the confidence construction.
+
+**Evidence limits** — Misspecifying the model error or noise can invalidate the confidence region used to expand the operating set.

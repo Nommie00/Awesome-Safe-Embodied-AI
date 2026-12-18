@@ -29,6 +29,9 @@ Edit [data/catalog.json](data/catalog.json). Generated Markdown and the standalo
 - `simulation` and `hardware` accept true or null. Record `platform` for positive flags. Training in a simulator counts as simulation. Null and absent assets mean unverified, never a claim of absence.
 - `assets` maps verified link types to HTTPS URLs. `license` records an identified code license checked against the linked repository metadata. The current open-source filter recognizes MIT, Apache-2.0, BSD-3-Clause and GPL-3.0. Check upstream details before reuse.
 - `locator` identifies the evidence in the linked paper. Use precise sections, figures or named experiments wherever possible. `reading` holds an optional question, problem, method, results and limits. `resources` contains independent official links with optional paper IDs. Keep source and asset labels aligned with the version described.
+- `stage` identifies the primary intervention or research focus. The action filter groups action filtering and controller takeover. Keep detection, training and benchmark evaluation separate. Use `limit` for a short caveat on a paper without a full reading note.
+- In `paths`, specify a filter query and two or three distinct example IDs that actually match it. The website and both reading guides use these examples. Check the example pair in the browser after changing tags.
+- For a version check, pin the full text and record `revision.version`, `revision.date`, `versionCheck.checked`, a source-specific note and any OpenReview forum. Keep the date of the first arXiv submission and use the reviewed byline. A submission, public article or rejection record cannot supply an accepted venue.
 
 ## Checks
 
@@ -42,10 +45,10 @@ python tools/check_links.py --external
 
 The last command needs internet access. Check that the arXiv metadata comparison passes and inspect the returned titles. Browser checks should cover direct file opening, a nested HTTP path, keyboard navigation, combined filters, empty results, reset, paper details, citation fallback and resource links.
 
-The audit returns a nonzero exit status for any URL without a direct page check. METADATA means the DOI was confirmed through Crossref while the landing page could not be confirmed. Investigate UNVERIFIED entries manually. Check for generic homepages or browser challenges even among successful responses.
+The audit returns a nonzero exit status for any URL without a direct page check. METADATA indicates a Crossref DOI match or an OpenReview forum and title match when the landing page could not be confirmed. Investigate UNVERIFIED entries manually. Check for generic homepages or browser challenges even among successful responses.
 
 For navigation tests, open a paper from a filtered list, reload, then use Back and Forward. The share action on a local file copies only a fragment such as `#papers?paper=2403.02751`. On HTTP it copies a complete URL under the current base path. A shared paper link omits the search query.
 
-Run [the browser checks](tests/browser.js) in the developer console of a fresh local preview. They exercise the map, filters, search, pagination, each detail dialog, resource types and citation text. Repeat at desktop and mobile widths. Test clipboard permissions and browser history separately.
+Run [the browser checks](tests/browser.js) and then [comparison checks](tests/comparison.js) in the developer console of a fresh local preview. They exercise the map, filters, search, pagination, each detail dialog, resource types, citation text, comparison selection and history. Repeat at desktop and mobile widths for both file and nested HTTP URLs. Clipboard tests replace the interface temporarily to exercise success and denial without changing the system clipboard. Verify refresh separately.
 
 The index does not redistribute articles or grant a project license. Keep all third-party credits and conditions with their sources.

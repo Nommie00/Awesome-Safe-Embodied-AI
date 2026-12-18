@@ -8,20 +8,31 @@ Explore **100 unique papers** across **8 areas** and **25 resources**. The empha
 
 [Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
 
-Open `docs/index.html` directly in a browser after downloading the project. Search, filters and notes work offline. External papers and projects need a connection.
+Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.
+
+## Start with a research question
+
+| Focus | Read together | What to check |
+| --- | --- | --- |
+| **Control** | [safety layer](guide/featured.md#arxiv-180108757) · [OSCBF](guide/featured.md#arxiv-250306736) | Compare a one-step correction with a whole-arm filter. Which constraint can force the requested motion to change? |
+| **Deployment** | [SAFE](guide/featured.md#arxiv-250609937) · [Shield-Loco](guide/featured.md#arxiv-260607193) | Compare a failure alarm with a foothold correction. Check what runs on the robot and what runs offboard. |
+| **Guarantees** | [MR-CBF](guide/featured.md#arxiv-210414030) · [PwC](guide/featured.md#arxiv-240308185) | Compare a bounded measurement error with a calibrated perception envelope. Which assumption could fail in a new scene? |
+| **VLA** | [SafeVLA](guide/featured.md#arxiv-250303480) · [SafeManip](guide/featured.md#arxiv-260512386) | Compare cost per episode with violations per triggered obligation. Check how often the policy faced each hazard. |
 
 ## Reading paths
 
-[Reading notes (16)](guide/featured.md) · [Hardware trials (41)](guide/hardware.md) · [Open source (24)](guide/open-source.md) · [Conditional guarantees (17)](guide/guarantees.md) · [Hardware + open source + guarantees (5)](guide/intersection.md)
+[Reading notes (23)](guide/featured.md) · [Hardware trials (41)](guide/hardware.md) · [Open source (26)](guide/open-source.md) · [Conditional guarantees (18)](guide/guarantees.md) · [Hardware + open source + guarantees (5)](guide/intersection.md)
+
+[Publication checks](guide/versions.md) · Code availability and licensing are tracked separately. Check the cited version before reusing a result.
 
 ## Featured questions
 
-- **Why count violations separately from success?** [SafeVLA: Towards Safety Alignment of Vision-Language-Action Model via Constrained Learning](https://arxiv.org/abs/2503.03480)
-- **Can a safe map corridor still lead to a collision?** [Splat-Nav: Safe Real-Time Robot Navigation in Gaussian Splatting Maps](https://arxiv.org/abs/2403.02751)
-- **Can a safety filter work while its map is still growing?** [SAFER-Splat: A Control Barrier Function for Safe Navigation with Online Gaussian Splatting Maps](https://arxiv.org/abs/2409.09868)
-- **Which state stays behind the boundary?** [Measurement-Robust Control Barrier Functions: Certainty in Safety with Uncertainty in State](https://arxiv.org/abs/2104.14030)
-- **Which task should yield when a robot arm approaches a limit?** [Safe, Task-Consistent Manipulation with Operational Space Control Barrier Functions](https://arxiv.org/abs/2503.06736)
-- **How often is a completed manipulation unsafe?** [SafeVLA-Bench: A Benchmark for the Success-Safety Gap in Vision-Language-Action Models](https://arxiv.org/abs/2606.00773)
+- [Why count violations separately from success?](guide/featured.md#arxiv-250303480) · SafeVLA
+- [When should a learner give up control?](guide/featured.md#arxiv-201015920) · Recovery RL
+- [Why reserve a braking motion inside the plan?](guide/featured.md#arxiv-200201591) · ARMTD
+- [Which state stays behind the boundary?](guide/featured.md#arxiv-210414030) · MR-CBF
+- [Can the robot change its next foothold in time?](guide/featured.md#arxiv-260607193) · Shield-Loco
+- [How does an uncertain payload change a collision check?](guide/featured.md#arxiv-230113308) · ARMOUR
 
 ## Research map
 

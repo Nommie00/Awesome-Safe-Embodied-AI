@@ -1,0 +1,106 @@
+// Run in a fresh tab. Exercises browser history and simulates clipboard access.
+(async()=>{
+    const initial=location.href, before=scrollY;
+    const prior=Object.getOwnPropertyDescriptor(navigator,'clipboard');
+    const root=initial.split('#')[0], base=location.protocol==='file:'?'':root;
+    let checks=0, copied='';
+    const assert=(x,msg)=>{if (!x) throw Error(msg+' '+location.hash); checks++};
+    const click=selector=>document.querySelector(selector).click();
+    const navigate=fn=>new Promise((resolve,reject)=>{
+        const timeout=setTimeout(()=>reject(Error('No history event')),2000);
+        addEventListener('popstate',()=>{clearTimeout(timeout);resolve()},{once:true});
+        fn();
+    });
+    const search=value=>{
+        el('query').value=value;
+        el('query').dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    const deep=hash=>{
+        history.replaceState(null,'',hash);
+        restore(true);
+    };
+    try {
+        Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async s=>{copied=s}}});
+        deep('#top');
+        el('term').value='VLA';
+        el('quick').requestSubmit();
+        assert(el('query').value==='VLA' && !!el('pair'),'quick search');
+        click('#copyFilters');
+        assert(copied===base+'#papers?query=VLA','filter share');
+        click('#active button');
+        assert(!el('query').value && el('results').children.length===8,'drop filter');
+        click('.entry .pick');
+        assert(el('compare').disabled && picks.length===1,'first pick');
+        click('#more');
+        click('.entry:nth-child(9) .pick');
+        assert(!el('compare').disabled && picks.length===2,'next page');
+        const pair=[...picks];
+        search('no_result_987654');
+        assert(!!el('again') && !el('basket').hidden,'empty selection retention');
+        click('#again');
+        await Promise.resolve();
+        assert(el('results').children.length===8 && picks.length===2,'reset');
+        search('CBF');
+        click('.entry .pick[aria-pressed=false]');
+        assert(picks.length===3 && document.querySelector('.entry .pick:disabled'),'limit');
+        el('results').scrollIntoView();
+        const y=scrollY;
+        click('#compare');
+        assert(el('modal').open && el('batch').textContent.split('@misc').length===4,'three citations');
+        assert(el('modal').scrollWidth<=el('modal').clientWidth+1,'mobile matrix');
+        click('[data-copy=pairLink]');
+        assert(copied===base+'#papers?compare='+picks.join(','),'comparison share');
+        click('.titles [role=columnheader]:last-child button');
+        assert(el('modal').open && String(picks)===String(pair),'remove third');
+        await navigate(()=>history.back());
+        assert(!el('modal').open && scrollY===y && el('query').value==='CBF','back to list');
+        await navigate(()=>history.forward());
+        assert(el('modal').open && String(picks)===String(pair),'forward to comparison');
+        await navigate(()=>click('.titles button'));
+        assert(!el('modal').open && picks.length===1,'dismiss after second removal');
+        click('#clearPicks');
+        assert(el('basket').hidden && !location.hash.includes('pick='),'clear');
+        search('');
+        click('#more');
+        const ninth=document.querySelector('.entry:nth-child(9) h3 button');
+        ninth.focus();
+        ninth.scrollIntoView({block:'center'});
+        const top=scrollY;
+        ninth.click();
+        click('#detail .pick');
+        assert(picks[0]===ninth.dataset.id,'select via detail');
+        click('[data-copy=anchor]');
+        assert(copied===base+'#papers?paper='+ninth.dataset.id,'paper share');
+        click('[data-copy=bib]');
+        assert(copied===el('bib').textContent,'citation copy');
+        navigator.clipboard.writeText=async()=>{throw Error('denied')};
+        await copyText(document.querySelector('[data-copy=anchor]'),'anchor');
+        assert(String(getSelection())===el('anchor').textContent,'copy fallback');
+        await navigate(()=>click('#close'));
+        assert(scrollY===top && el('results').children.length===16 && ninth===document.activeElement,'detail position and focus');
+        deep('#papers?compare='+pair.join(',')+',unknown,'+pair[0]);
+        assert(picks.length===2 && el('modal').open && !!el('batch'),'sanitize deep link');
+        click('#close');
+        assert(!el('modal').open,'direct close');
+        click('#picks button');
+        assert(picks.length===1,'remove via tray');
+        click('#clearPicks');
+        deep('#papers?paper='+pair[0]);
+        assert(el('modal-title').textContent===byId.get(pair[0]).title,'detail deep link');
+        click('#close');
+        click('#zh');
+        click('#zh-paths a');
+        assert(el('action').checked && !!el('pair') && !el('modal').open,'Chinese reading path');
+        click('#pair');
+        assert(picks.length===2 && !!el('batch'),'compare suggested papers');
+        await navigate(()=>click('#close'));
+        click('#clearPicks');
+        assert(document.documentElement.scrollWidth<=innerWidth,'page width');
+        return [location.protocol,innerWidth,checks,'comparison checks passed'].join(' ');
+    } finally {
+        if(prior) Object.defineProperty(navigator,'clipboard',prior);
+        else delete navigator.clipboard;
+        deep(initial);
+        scrollTo(0,before);
+    }
+})()
