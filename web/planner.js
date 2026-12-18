@@ -222,7 +222,7 @@ const planner=(()=>{
             '<div class="plan-actions">'+btn('lang',t('中文','English'),'zh')+btn('collapse',t('Collapse ↑','收起 ↑'))+'</div></div>'+
             '<p class="plan-hint">'+t('Works offline. Save a JSON file before closing or reloading to continue later.',
                 '全程离线。关闭或刷新前请保存 JSON 草稿，下次导入即可继续。')+'</p>'+
-            '<div class="plan-actions">'+btn('example',t('Try a grasping example','载入抓取示例'))+btn('new',t('Start over','新建'))+
+            '<div class="plan-actions">'+btn('novelty',t('Check novelty','检索与验证新颖性'))+btn('example',t('Try a grasping example','载入抓取示例'))+btn('new',t('Start over','新建'))+
             btn('json',t('Save draft','保存草稿'))+btn('import',t('Open draft','导入草稿'))+(undo?btn('undo',t('Undo replacement','撤销替换')):'')+
             '<input type="file" hidden id="plan-file" accept=".json,application/json"></div><div id="plan-status" role="status"></div>'+
             '<div class="plan-steps">'+steps.map((s,i)=>'<button data-step="'+i+'" aria-pressed="'+(i===step)+'">0'+(i+1)+' · '+name(s)+'</button>').join('')+
@@ -323,6 +323,7 @@ const planner=(()=>{
             status(selected().length===n?t('No new picks or no free roles.','没有新增论文或没有空位。'):
                 t('Added in selection order. Check the assigned roles.','按选择顺序填入空位，请核对用途。'));
         }else if(action==='lang')open(!zh);
+        else if(action==='novelty')novelty.fromPlan(zh,d,questions()[0],selected());
         else if(action==='example'){replace(sample());status(t('Illustrative draft. Check each source before using it.','这是演示草稿，使用前请逐篇核查。'));}
         else if(action==='new')replace(blank());
         else if(action==='undo'&&undo){d=undo.data;step=undo.step;zh=undo.zh;undo=null;open();}
@@ -341,6 +342,15 @@ const planner=(()=>{
         replace(draft,cn);
         status(t('Question loaded. Verify source roles and add your resources. Undo restores the previous draft.',
             '已载入选题。请核对文献用途并补充个人资源。撤销替换可恢复上一份草稿。'));
+    },appendReview(text,cn){
+        const current=d.outside.trim();
+        const outside=current.endsWith(text)?current:[current,text].filter(Boolean).join('\n\n');
+        if(outside.length>2000)return false;
+        const existing=Object.values(d).some(v=>v.trim());
+        replace({...d,outside},existing?zh:cn,1);
+        status(t('Review added to search notes. Undo restores the previous draft.','核对结果已加入库外检索记录，可撤销恢复上一份草稿。'));
+        root.querySelector('[data-field=outside]').focus({preventScroll:true});
+        return true;
     },useBenchmark(name,cn){
         // Keep the language of a plan already in progress.
         const existing=Object.values(d).some(value=>value.trim());

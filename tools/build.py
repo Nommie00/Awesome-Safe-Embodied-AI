@@ -258,8 +258,8 @@ def website(data, counts, citation, index_bib, feed):
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css') + '\n' + read('gaps.css'),
-                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','evidence.js','gaps.js','synthesis.js')), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css') + '\n' + read('evidence.css') + '\n' + read('gaps.css') + '\n' + read('novelty.css'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','evidence.js','gaps.js','novelty.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), INDEXBIB=escape(index_bib), REPO=REPO, SITE=SITE, RELEASE=data['released'], CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -376,6 +376,10 @@ def outputs(data):
               f'[Explore research questions]({SITE}#gaps) · [研究空白与选题]({SITE}#gaps?lang=zh) · [Example for logs]({SITE}#gaps?idea=warning&lang=zh)',
               'Filter by task, method and available resources. Inspect which records support each observation and which qualify it. Each proposed question has two or three reading leads, a pilot, a measurable outcome and a result that would weaken the hypothesis. Open it in the planner to adapt and export it.',
               'Coverage counts describe the curated sample. They cannot establish novelty. Check recent title and abstract matches and search outside this index. Dynamic pairs match a paper without confirmed hardware evidence to one with hardware evidence in the same task and at least one shared method. Preference goes to shared guarantees, the same system category, the same intervention, then more shared methods. Ties use arXiv identifiers. Recommendations use [editable bilingual questions](data/questions.json) and local matching rules.',
+              '## Novelty search and verification',
+              f'[Search for prior work]({SITE}#novelty) · [新颖性检索与验证]({SITE}#novelty?lang=zh) · [Example · 故障预警]({SITE}#novelty?idea=warning&lang=zh)',
+              'Search the curated library and recent arXiv feed locally. Expand the search with an explicit Crossref request or add sources manually. Inspect the original papers and record how the task, method and evaluation compare. Save the search log and evidence as Markdown or reopen the JSON file later.',
+              'Only the query is sent when you choose Crossref. External search links also carry the query. Private notes stay in browser memory until you export them. Search coverage is limited. Neither keyword overlap nor an empty result establishes novelty.',
               '## Design your own research path',
               'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
               'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '
@@ -468,6 +472,7 @@ def outputs(data):
     intro=intro.replace('<button class="textlink" id="open-citation">引用本项目</button>', '[引用本项目](../README.md#citation)')
     intro=intro.replace('<button class="textlink" id="open-boards">评测基准与榜单</button>', '[评测基准与榜单](benchmarks-zh.md)')
     intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')
+    intro=intro.replace('<button class="textlink" id="open-novelty">新颖性检索与验证</button>', f'[新颖性检索与验证]({SITE}#novelty?lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-gaps">研究空白与选题</button>', f'[研究空白与选题]({SITE}#gaps?lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-matrix">安全证据矩阵</button>', f'[安全证据矩阵]({SITE}#research?topic=matrix&lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')

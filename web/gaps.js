@@ -187,6 +187,7 @@ const gaps=(()=>{
         return '<article id="gap-detail" tabindex="-1"><div class="label">'+esc(taskName(q.task)+' · '+local(modes[q.mode]))+'</div>'+
             '<h3>'+esc(local(q.question))+'</h3><p>'+esc(local(q.delta))+'</p><small>'+esc(why)+'</small>'+
             '<div class="gap-actions">'+button('use',t('Adapt in my planner','带入我的研究计划'),'solid')+
+            button('novelty',t('Check novelty','检索与验证新颖性'),'outline')+
             '<button class="textlink" data-copy="gap-link">'+t(offline?'Copy offline anchor':'Copy link',offline?'复制离线锚点':'复制选题链接')+
             '</button><span role="status"></span><code hidden id="gap-link">'+esc(url)+'</code></div>'+
             '<div id="gap-confirm" hidden></div><dl>'+
@@ -250,6 +251,7 @@ const gaps=(()=>{
             el('gap-detail').scrollIntoView({block:'start'});remember();return;
         }
         const id=e.target.id;
+        if(id==='gap-novelty')novelty.start(zh,activeQuestion);
         if(id==='gap-lang'){zh=!zh;refresh('lang')}
         if(id==='gap-close'){
             body.hidden=true;el('gap-intro').hidden=false;
@@ -277,5 +279,5 @@ const gaps=(()=>{
     };
     el('gap-en').onclick=()=>open(false);
     el('gap-cn').onclick=()=>open(true);
-    return {open,restore,params};
+    return {open,restore,params,current:()=>activeQuestion};
 })();

@@ -283,6 +283,7 @@ function restore(initial=false, keepSelection=false) {
     const [section,query]=parts();
     const params=new URLSearchParams(query);
     if (section==='gaps') gaps.restore(params);
+    if (section==='novelty') novelty.restore(params);
     if (section==='daily') daily.restore(params);
     if (section==='benchmarks') boards.restore(params);
     const p=byId.get(params.get('paper'));
@@ -424,6 +425,7 @@ el('zh').onclick=()=>{
         planner.open(true);
         el('planner').querySelector('[aria-pressed=true]').focus({preventScroll:true});
     };
+    el('open-novelty').onclick=()=>novelty.start(true);
     el('open-gaps').onclick=()=>gaps.open(true);
     el('open-matrix').onclick=()=>{
         showResearch('matrix',1);

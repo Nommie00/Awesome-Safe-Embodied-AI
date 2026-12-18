@@ -108,8 +108,11 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(embedded['papers']),len(self.rows))
         self.assertEqual(embedded['resources'],self.data['resources'])
         self.assertNotRegex(page,r'<script[^>]*src=|<link rel="stylesheet"|@import')
-        self.assertEqual(page.count('fetch('), 1)
-        self.assertIn("credentials:'omit'", page)
+        # Benchmark sync and user-triggered Crossref queries are the only network clients.
+        self.assertEqual(page.count('fetch('), 2)
+        self.assertEqual(page.count("credentials:'omit'"), 2)
+        self.assertEqual(page.count("referrerPolicy:'no-referrer'"), 2)
+        self.assertIn("case 'nv-crossref':webSearch()", page)
         anchors = set(re.findall(r'href="#([\w-]+)"',page))
         self.assertLessEqual(anchors,set(re.findall(r'id="([\w-]+)"',page)))
         for p in embedded['papers']:

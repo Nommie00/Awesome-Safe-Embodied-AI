@@ -4,7 +4,7 @@
 
 **[Explore the website](https://nommie00.github.io/Awesome-Safe-Embodied-AI/)** · [Benchmarks](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#benchmarks) · [Research planner](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)
 
-v0.10 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
+v0.11 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
 
 Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
@@ -55,6 +55,14 @@ Select two or three papers with **+ Compare**. Check assumptions, trial settings
 Filter by task, method and available resources. Inspect which records support each observation and which qualify it. Each proposed question has two or three reading leads, a pilot, a measurable outcome and a result that would weaken the hypothesis. Open it in the planner to adapt and export it.
 
 Coverage counts describe the curated sample. They cannot establish novelty. Check recent title and abstract matches and search outside this index. Dynamic pairs match a paper without confirmed hardware evidence to one with hardware evidence in the same task and at least one shared method. Preference goes to shared guarantees, the same system category, the same intervention, then more shared methods. Ties use arXiv identifiers. Recommendations use [editable bilingual questions](data/questions.json) and local matching rules.
+
+## Novelty search and verification
+
+[Search for prior work](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#novelty) · [新颖性检索与验证](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#novelty?lang=zh) · [Example · 故障预警](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#novelty?idea=warning&lang=zh)
+
+Search the curated library and recent arXiv feed locally. Expand the search with an explicit Crossref request or add sources manually. Inspect the original papers and record how the task, method and evaluation compare. Save the search log and evidence as Markdown or reopen the JSON file later.
+
+Only the query is sent when you choose Crossref. External search links also carry the query. Private notes stay in browser memory until you export them. Search coverage is limited. Neither keyword overlap nor an empty result establishes novelty.
 
 ## Design your own research path
 
@@ -154,7 +162,7 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.
 
-Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.10). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.10
+Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.11). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.11
 
 [Citation metadata](CITATION.cff) · [Download BibTeX](https://nommie00.github.io/Awesome-Safe-Embodied-AI/citation.bib)
 
@@ -163,9 +171,9 @@ Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.10). GitHub. https://githu
   author = {Duan, Yue},
   title = {Awesome Safe Embodied {AI}},
   year = {2026},
-  version = {0.10},
+  version = {0.11},
   howpublished = {GitHub research index},
-  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.10}
+  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.11}
 }
 ```
 
