@@ -7,22 +7,10 @@ const boards=(()=>{
     const translate={Capability:'能力',Safety:'安全',Simulation:'仿真','Sim + real':'仿真与真机',
         Offline:'离线判断',Leaderboard:'官方榜单','Study results':'研究结果',Archive:'历史榜单'};
     const label=x=>t(x,translate[x]);
-    const summaries={
-        robotwin:['Co-training · top 5 by mean (%)','联合训练 · 按平均成功率取前五（%）'],
-        safevla:['LIBERO · top 5 by safety (%)','LIBERO · 按安全率取前五（%）'],
-        robocasa:['Multi-task · top 5 by overall score','多任务 · 按总分取前五']
-    };
-    const notes={
-        robotwin:['Mean of standard and randomized success. Check individual submissions for extra inputs and training data.',
-            '均值取标准与随机场景成功率的算术平均。请核对各方法的额外输入与训练数据。'],
-        safevla:['Ordered by safety over four suites. Read SR and SBU alongside safety.',
-            '按四个子集的综合安全率排序，同时核对任务完成率和成功但违规的比例。']
-    };
     function groups(b){
         const packet=updates.state(b.key)?.packet;
         if(!packet)return b.tables;
-        return b.tables.map((g,i)=>({...g,...packet.tables[i],title:summaries[b.key]||
-            [g.title[0]+' · top 5 by score',g.title[1]+' · 按得分取前五'],notes:notes[b.key]||g.notes}));
+        return b.tables.map((g,i)=>({...g,...packet.tables[i]}));
     }
     function table(group,i){
         const headings=group.cols.map(c=>'<th scope="col">'+text(c)+'</th>').join('');

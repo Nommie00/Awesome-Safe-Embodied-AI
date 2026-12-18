@@ -10,10 +10,10 @@ import unicodedata
 from urllib.parse import urlsplit, unquote
 
 if __package__:
-    from .benchmarks import validate_benchmarks, directory as benchmark_directory
+    from .benchmarks import validate_benchmarks, directory as benchmark_directory, summary as board_summary
     from .synthesis import guide, matrix, validate_synthesis
 else:
-    from benchmarks import validate_benchmarks, directory as benchmark_directory
+    from benchmarks import validate_benchmarks, directory as benchmark_directory, summary as board_summary
     from synthesis import guide, matrix, validate_synthesis
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -285,7 +285,9 @@ def outputs(data):
               '## Benchmarks and leaderboards',
               '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
               f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',
-              '[How automatic updates work · 榜单更新说明](guide/updates.md). The browser checks four leaderboards when the section is visible. The downloaded file and Markdown tables retain their dated examples.',
+              'Each row shows the first entry for one protocol. See the linked boards for ties and submission conditions. The RoboDojo rows use the [RoboTwin mirror](https://robotwin-platform.github.io/leaderboard#robodojo).',
+              board_summary(data),
+              '[Update policy · 榜单更新说明](guide/updates.md) · [Sync workflow](.github/workflows/sync-leaderboards.yml). GitHub Actions checks the snapshots daily when enabled. The browser can also check for newer results.',
               '## Design your own research path',
               'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
               'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '

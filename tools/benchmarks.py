@@ -28,6 +28,8 @@ def validate_benchmarks(data, url):
         require(b['paper'] is None or b['paper'] in ids, 'paper')
         checked = date.fromisoformat(b['checked'])
         require(checked <= date.fromisoformat(data['reviewed']), 'review date')
+        synced = date.fromisoformat(b.get('synced', b['checked']))
+        require(synced >= checked and ('synced' not in b or b['kind']=='Leaderboard'), 'sync date')
         for attr in ['home','source']:
             url(b[attr])
         for attr in ['protocol','metric','caveat']:
@@ -36,7 +38,7 @@ def validate_benchmarks(data, url):
             pair(table['title'])
             pair(table['notes'])
             if table['date'] is not None:
-                require(date.fromisoformat(table['date']) <= checked, 'snapshot date')
+                require(date.fromisoformat(table['date']) <= synced, 'snapshot date')
             require(table['cols'] and table['rows'], 'empty table')
             for col in table['cols']:
                 pair(col)
@@ -52,6 +54,21 @@ def validate_benchmarks(data, url):
     require(keys, 'missing entries')
 
 
+def summary(data):
+    lines=['| Board | Track | Leading entry | Metric | Source date |',
+           '| --- | --- | --- | --- | --- |']
+    labels={'robotwin':[('Co-training','Mean success',3,'%')],
+            'safevla':[('LIBERO','Safety',1,'%')],
+            'robocasa':[('Multi-task','Overall',1,'')],
+            'dojo':[('Sim · mirror','Score',1,''),('Real · mirror','Score',1,'')]}
+    for b in data['benchmarks']:
+        for table,(track,metric,col,unit) in zip(b['tables'],labels.get(b['key'],[])):
+            row=table['rows'][0]
+            lines.append(f'| [{b["name"]}]({b["source"]}) | {track} | {row[0]} | '
+                         f'{metric} {row[col]:.2f}{unit} | {table["date"]} |')
+    return '\n'.join(lines)
+
+
 def directory(data, zh=False):
     def t(en,cn):
         return cn if zh else en
@@ -63,7 +80,7 @@ def directory(data, zh=False):
     for b in data['benchmarks']:
         labels = [t(b[k],m[b[k]]) for k,m in [('area',AREAS),('setting',SETTINGS),('kind',TYPES)]]
         parts.extend(['## '+b['name'], ' · '.join(labels[:2])+f' · [{labels[2]}]({b["source"]}) · '
-                      +f'[{t("Project","项目入口")}]({b["home"]}) · '+t('Checked ','核查于 ')+b['checked'],
+                      +f'[{t("Project","项目入口")}]({b["home"]}) · '+t('Guide reviewed ','导读核查于 ')+b['checked'],
                       b['protocol'][zh], '**'+t('Measures','指标')+'** · '+b['metric'][zh],
                       '**'+t('Limit','解读限制')+'** · '+b['caveat'][zh]])
         for table in b['tables']:

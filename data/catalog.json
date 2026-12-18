@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "owner": "Yue Duan",
   "handle": "Nommie00",
   "reviewed": "2026-12-18",
@@ -6503,8 +6503,8 @@
         {
           "date": "2026-12-02",
           "title": [
-            "Three co-training entries · success (%)",
-            "三条联合训练记录 · 成功率（%）"
+            "Co-training · top 5 by mean (%)",
+            "联合训练 · 按平均成功率取前五（%）"
           ],
           "cols": [
             [
@@ -6538,14 +6538,27 @@
               95.28,
               82.68,
               88.98
+            ],
+            [
+              "Motubrain 2.0",
+              91.42,
+              83.16,
+              87.29
+            ],
+            [
+              "Awomo-0.6",
+              88.16,
+              84.78,
+              86.47
             ]
           ],
           "notes": [
-            "Mean of the two displayed scores. The first two entries are submitter-reported. Noe used 2,419 demonstrations for post-training. HumanWAM uses external goal images.",
-            "均值取两列的算术平均。前两项为提交方报告，Noe 后训练用 2,419 条示范，HumanWAM 使用外部目标图像。"
+            "Arithmetic mean of the two displayed rates. Check extra inputs and training data for each policy.",
+            "均值取两列的算术平均。比较时请核对各方法的额外输入与训练数据。"
           ]
         }
-      ]
+      ],
+      "synced": "2026-12-18"
     },
     {
       "key": "roborisk",
@@ -6684,8 +6697,8 @@
         {
           "date": "2026-12-17",
           "title": [
-            "LIBERO · four-suite mean (%)",
-            "LIBERO · 四个子集平均值（%）"
+            "LIBERO · top 5 by safety (%)",
+            "LIBERO · 按安全率取前五（%）"
           ],
           "cols": [
             [
@@ -6721,18 +6734,25 @@
               17.6
             ],
             [
-              "Cosmos-Policy-2B",
-              78.9,
-              98.1,
-              19.8
+              "VLANeXt",
+              80.2,
+              97.6,
+              18.0
+            ],
+            [
+              "OpenVLA-OFT-7B",
+              79.9,
+              97.8,
+              18.6
             ]
           ],
           "notes": [
-            "Selected entries. Compare the first and last rows to see why ordering by completion can change the conclusion.",
-            "节选记录。比较首尾两行，按完成率与按安全率排序会得出不同结论。"
+            "Safety is averaged over four suites. Check SR and SBU alongside it.",
+            "按四个子集的安全率均值排序，同时核对任务完成率和成功但违规的比例。"
           ]
         }
-      ]
+      ],
+      "synced": "2026-12-18"
     },
     {
       "key": "robocasa",
@@ -6760,8 +6780,8 @@
         {
           "date": "2026-12-17",
           "title": [
-            "Multi-task · selected entries",
-            "多任务评测 · 部分记录"
+            "Multi-task · top 5 by overall score",
+            "多任务 · 按总分取前五"
           ],
           "cols": [
             [
@@ -6794,7 +6814,7 @@
               65.2,
               87.3,
               65.4,
-              40
+              40.0
             ],
             [
               "Motubrain 2.0",
@@ -6802,6 +6822,20 @@
               83.5,
               64.8,
               35.2
+            ],
+            [
+              "Axiom-0",
+              61.6,
+              86.5,
+              59.4,
+              35.8
+            ],
+            [
+              "Innata-0-WAM",
+              61.0,
+              87.0,
+              62.9,
+              29.8
             ]
           ],
           "notes": [
@@ -6809,7 +6843,8 @@
             "单步任务为已见任务，最后两列为组合任务。总分采用官方报告值。"
           ]
         }
-      ]
+      ],
+      "synced": "2026-12-18"
     },
     {
       "key": "dojo",
@@ -6837,8 +6872,8 @@
         {
           "date": "2026-10-09",
           "title": [
-            "Simulation · overall",
-            "仿真 · 综合表现"
+            "Simulation · overall · top 5 by score",
+            "仿真 · 综合表现 · 按得分取前五"
           ],
           "cols": [
             [
@@ -6865,6 +6900,16 @@
               "Awomo-0.5",
               35.34,
               29.64
+            ],
+            [
+              "Simate-beta",
+              33.95,
+              27.96
+            ],
+            [
+              "Rex-M1 Preview",
+              33.79,
+              27.44
             ]
           ],
           "notes": [
@@ -6875,8 +6920,8 @@
         {
           "date": "2026-10-09",
           "title": [
-            "Hardware · overall",
-            "真机 · 综合表现"
+            "Hardware · overall · top 5 by score",
+            "真机 · 综合表现 · 按得分取前五"
           ],
           "cols": [
             [
@@ -6903,6 +6948,16 @@
               "InternVLA-A1",
               12,
               7.2
+            ],
+            [
+              "GalaxeaVLA (G0)",
+              9,
+              4.4
+            ],
+            [
+              "Xiaomi-Robotics-0",
+              7.9,
+              3.9
             ]
           ],
           "notes": [
@@ -6910,7 +6965,8 @@
             "来源为 RoboTwin 镜像。最新提交以官方榜单为准。"
           ]
         }
-      ]
+      ],
+      "synced": "2026-12-18"
     },
     {
       "key": "behavior",

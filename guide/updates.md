@@ -30,3 +30,26 @@ The browser requests fixed public URLs without credentials or a referrer. Networ
 网络请求只访问固定的公开数据地址，不附带账户凭据、来源页、搜索词或研究草稿。对方可见常规网络连接信息。本地存储受限时，缓存可能仅在当前页面有效。断网、超时、来源改版、日期回退或成绩异常时保留最近通过校验的数据。无缓存时使用内置快照。校验检查字段、日期、顺序和数值范围，无法代替独立实验复现。
 
 Run `python tests/update_browser.py` with Playwright Chromium to test changes, stale responses, partial failures, cache expiry and offline use against local fixtures. The original offline workflow is covered by `python tests/planner_browser.py`.
+
+## Repository sync · 仓库同步
+
+The [GitHub Actions workflow](../.github/workflows/sync-leaderboards.yml) requests a daily run at 01:23 UTC (09:23 in Beijing). GitHub may delay a run. The workflow belongs on the default branch, with Actions enabled and permission for the workflow token to push to that branch. It also supports **Actions → Sync leaderboards → Run workflow** on the default branch. No personal token is needed. Repository rules may prevent pushes. The workflow never force-pushes.
+
+The job requests the same five feeds as the browser and stores the first five rows per track. It updates the catalog, both benchmark guides, the README summary and the embedded website together. The source date and the date of the last changed snapshot are separate from the editorial review date. A run with no changes creates no commit. A failed board keeps its previous snapshot. Valid boards can update, then the run reports the failures in the job summary. A failed build or test prevents a push.
+
+This workflow updates repository files only. Publishing a live GitHub Pages site requires a separate deployment configuration. [GitHub Pages publishing behavior](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) and [scheduled workflow behavior](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) apply.
+
+工作流放入 GitHub 默认分支并启用 Actions 后，计划每天北京时间 09:23 运行，也可选默认分支手动执行。任务可能延迟。需要允许工作流向默认分支写入。若分支保护或组织策略禁止直接推送，工作流会报告失败，保留仓库原状。
+
+每次核对四个榜单、五条赛道，各取前五。README 展示各赛道首条记录，双语指南与网站保留前五。单个榜单失败时沿用旧成绩，其他榜单通过校验后仍可更新，任务最终会标记失败并在摘要中列出原因。RoboDojo 两条赛道必须同时通过。成绩和来源日期都不变时不会创建提交。论文库和导读的人工核查日期保持独立。仓库更新不会自动部署 GitHub Pages，已经下载的 HTML 文件仍通过浏览器获取新成绩。
+
+### Local checks · 本地核验
+
+Run from the repository root with Python 3.10 or later. The first command previews changes in memory. The second writes valid snapshots. Either returns status 2 if any source failed. The final two commands run offline.
+
+```sh
+python tools/sync_boards.py
+python tools/sync_boards.py --apply
+python tools/build.py --check
+python -m unittest discover -s tests
+```

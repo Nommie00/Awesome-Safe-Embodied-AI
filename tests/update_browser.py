@@ -1,6 +1,7 @@
 """Run directly with Playwright Chromium. Every public request is intercepted."""
 from pathlib import Path
 import json
+from datetime import date
 from playwright.sync_api import sync_playwright, expect
 
 HOME = (Path(__file__).resolve().parents[1]/'docs/index.html').as_uri()
@@ -64,7 +65,12 @@ def run(browser):
         if case=='offline':
             route.abort()
             return
-        route.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*'},body=fixture(req.url,case))
+        body=fixture(req.url,case)
+        today=date.today()
+        for stamp in ['2026-12-02','2026-12-17','2026-10-09']:
+            body=body.replace(stamp,today.isoformat())
+        body=body.replace('12/17/2026',today.strftime('%m/%d/%Y'))
+        route.fulfill(status=200,headers={'Access-Control-Allow-Origin':'*'},body=body)
 
     def packet(key):
         return p.evaluate('(k)=>updates.state(k).packet',key)
@@ -126,7 +132,7 @@ def run(browser):
     p.reload()
     p.click('[data-bench=robotwin]')
     expect(p.locator('#bench-sync')).to_contain_text('内置快照')
-    expect(p.locator('#bench-scores tbody tr')).to_have_count(3)
+    expect(p.locator('#bench-scores tbody tr')).to_have_count(5)
     assert not errors,errors
     p.close()
     print('Update checks passed: live change, cache, expiry, opt-out, offline, validation, paired tracks and privacy.')

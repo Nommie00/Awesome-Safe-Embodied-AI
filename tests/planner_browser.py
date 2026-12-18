@@ -170,7 +170,7 @@ def run(browser, url, width, out):
     page.fill('#bench-term','RoboRisk')
     assert 'No match' in text('#bench-detail')
     click('#bench-clear')
-    page.fill('#bench-term','Noe-0')
+    page.fill('#bench-term',page.evaluate("benchmarks.find(b=>b.key==='robotwin').tables[0].rows[0][0]"))
     assert text('#bench-detail h3')=='RoboTwin 2.0'
     click('#bench-clear')
     click('#zh')

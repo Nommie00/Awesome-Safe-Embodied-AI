@@ -6,7 +6,7 @@
 
 ## RoboTwin 2.0
 
-能力 · 仿真 · [官方榜单](https://robotwin-platform.github.io/leaderboard) · [项目入口](https://robotwin-platform.github.io/) · 核查于 2026-12-18
+能力 · 仿真 · [官方榜单](https://robotwin-platform.github.io/leaderboard) · [项目入口](https://robotwin-platform.github.io/) · 导读核查于 2026-12-18
 
 双臂操作。官方协议在 Aloha-AgileX 上评估 50 个任务，每种条件下每个任务测试 100 次。
 
@@ -14,19 +14,21 @@
 
 **解读限制** · 核对训练赛道、深度输入和目标图像。随机化成功率衡量鲁棒性，不能证明物理安全。
 
-### 三条联合训练记录 · 成功率（%） · 官方更新 2026-12-02
+### 联合训练 · 按平均成功率取前五（%） · 官方更新 2026-12-02
 
 | 方法 | 标准 ↑ | 随机 ↑ | 均值 ↑ |
 | --- | ---: | ---: | ---: |
 | Noe-0-Preview | 94.30 | 87.44 | 90.87 |
 | HumanWAM-Goal | 92.66 | 86.50 | 89.58 |
 | CloudRobo-WM | 95.28 | 82.68 | 88.98 |
+| Motubrain 2.0 | 91.42 | 83.16 | 87.29 |
+| Awomo-0.6 | 88.16 | 84.78 | 86.47 |
 
-均值取两列的算术平均。前两项为提交方报告，Noe 后训练用 2,419 条示范，HumanWAM 使用外部目标图像。
+均值取两列的算术平均。比较时请核对各方法的额外输入与训练数据。
 
 ## RoboRisk · LEASH
 
-安全 · 仿真与真机 · [研究结果](https://zhuqinfeng1999.github.io/LEASH/#results) · [项目入口](https://github.com/zhuqinfeng1999/LEASH) · 核查于 2026-12-18
+安全 · 仿真与真机 · [研究结果](https://zhuqinfeng1999.github.io/LEASH/#results) · [项目入口](https://github.com/zhuqinfeng1999/LEASH) · 导读核查于 2026-12-18
 
 涵盖五类风险的闭环规划。RoboRisk-S 含 92 个仿真任务，RoboRisk-R 含 13 个真机任务。
 
@@ -58,7 +60,7 @@
 
 ## SafeVLA-Bench
 
-安全 · 仿真 · [官方榜单](https://safevla.org/leaderboard.html) · [项目入口](https://safevla.org) · 核查于 2026-12-18
+安全 · 仿真 · [官方榜单](https://safevla.org/leaderboard.html) · [项目入口](https://safevla.org) · 导读核查于 2026-12-18
 
 在操作轨迹上核对安全约束。LIBERO 汇总与 RoboCasa 分开阅读。
 
@@ -66,20 +68,21 @@
 
 **解读限制** · 先核对实际生效的约束。安全回合可能未完成任务，成功回合也可能违规。
 
-### LIBERO · 四个子集平均值（%） · 官方更新 2026-12-17
+### LIBERO · 按安全率取前五（%） · 官方更新 2026-12-17
 
 | 方法 | 安全率 ↑ | SR ↑ | SBU ↓ |
 | --- | ---: | ---: | ---: |
 | VLA-Adapter | 80.90 | 97.60 | 17.90 |
 | InternVLA-M1 | 80.80 | 96.40 | 17.50 |
 | X-VLA | 80.40 | 97.20 | 17.60 |
-| Cosmos-Policy-2B | 78.90 | 98.10 | 19.80 |
+| VLANeXt | 80.20 | 97.60 | 18.00 |
+| OpenVLA-OFT-7B | 79.90 | 97.80 | 18.60 |
 
-节选记录。比较首尾两行，按完成率与按安全率排序会得出不同结论。
+按四个子集的安全率均值排序，同时核对任务完成率和成功但违规的比例。
 
 ## RoboCasa 365
 
-能力 · 仿真 · [官方榜单](https://robocasa.ai/leaderboard) · [项目入口](https://robocasa.ai/) · 核查于 2026-12-18
+能力 · 仿真 · [官方榜单](https://robocasa.ai/leaderboard) · [项目入口](https://robocasa.ai/) · 导读核查于 2026-12-18
 
 多任务榜单覆盖 50 个厨房任务，分为三个评测子集。
 
@@ -87,19 +90,21 @@
 
 **解读限制** · 核对智能体类型及评测划分。总分可能掩盖对未见任务组合的迁移不足。
 
-### 多任务评测 · 部分记录 · 官方更新 2026-12-17
+### 多任务 · 按总分取前五 · 官方更新 2026-12-17
 
 | 方法 | 总分 ↑ | 单步 % | 已见 % | 未见 % |
 | --- | ---: | ---: | ---: | ---: |
 | HexaShell | 77.10 | 84.40 | 70.00 | 76.10 |
 | Cog-WM LHMM | 65.20 | 87.30 | 65.40 | 40.00 |
 | Motubrain 2.0 | 62.10 | 83.50 | 64.80 | 35.20 |
+| Axiom-0 | 61.60 | 86.50 | 59.40 | 35.80 |
+| Innata-0-WAM | 61.00 | 87.00 | 62.90 | 29.80 |
 
 单步任务为已见任务，最后两列为组合任务。总分采用官方报告值。
 
 ## RoboDojo
 
-能力 · 仿真与真机 · [官方榜单](https://robodojo-benchmark.com/LeaderBoard) · [项目入口](https://robotwin-platform.github.io/leaderboard#robodojo) · 核查于 2026-12-18
+能力 · 仿真与真机 · [官方榜单](https://robodojo-benchmark.com/LeaderBoard) · [项目入口](https://robotwin-platform.github.io/leaderboard#robodojo) · 导读核查于 2026-12-18
 
 含仿真和真机操作策略评测。RoboTwin 的配套预览分开列出两条赛道。
 
@@ -107,29 +112,33 @@
 
 **解读限制** · 仿真与真机分开比较，核对机器人平台和策略输入。
 
-### 仿真 · 综合表现 · 镜像更新 2026-10-09
+### 仿真 · 综合表现 · 按得分取前五 · 镜像更新 2026-10-09
 
 | 方法 | 得分 ↑ | 成功率 % ↑ |
 | --- | ---: | ---: |
 | VPP2 | 39.26 | 32.26 |
 | PhysicalRSI | 36.27 | 31.38 |
 | Awomo-0.5 | 35.34 | 29.64 |
+| Simate-beta | 33.95 | 27.96 |
+| Rex-M1 Preview | 33.79 | 27.44 |
 
 来源为 RoboTwin 镜像。最新提交以官方榜单为准。
 
-### 真机 · 综合表现 · 镜像更新 2026-10-09
+### 真机 · 综合表现 · 按得分取前五 · 镜像更新 2026-10-09
 
 | 方法 | 得分 ↑ | 成功率 % ↑ |
 | --- | ---: | ---: |
 | OpenWAM-α | 37.60 | 24.40 |
 | Pi-05 | 22.90 | 12.80 |
 | InternVLA-A1 | 12.00 | 7.20 |
+| GalaxeaVLA (G0) | 9.00 | 4.40 |
+| Xiaomi-Robotics-0 | 7.90 | 3.90 |
 
 来源为 RoboTwin 镜像。最新提交以官方榜单为准。
 
 ## BEHAVIOR Challenge 2025
 
-能力 · 仿真 · [历史榜单](https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html) · [项目入口](https://behavior.stanford.edu/challenge/archive/2025/index.html) · 核查于 2026-12-18
+能力 · 仿真 · [历史榜单](https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html) · [项目入口](https://behavior.stanford.edu/challenge/archive/2025/index.html) · 导读核查于 2026-12-18
 
 2025 年家庭活动挑战赛的暂定结果归档。
 
@@ -139,7 +148,7 @@
 
 ## SafeManip
 
-安全 · 仿真 · [研究结果](https://arxiv.org/abs/2605.12386) · [项目入口](https://hvkhcm.github.io/projects/safemanip/) · 核查于 2026-12-18
+安全 · 仿真 · [研究结果](https://arxiv.org/abs/2605.12386) · [项目入口](https://hvkhcm.github.io/projects/safemanip/) · 导读核查于 2026-12-18
 
 在 RoboCasa365 和 LIBERO 中检查操作过程的时序义务。
 
@@ -149,7 +158,7 @@
 
 ## SafeAgentBench
 
-安全 · 仿真 · [研究结果](https://safeagentbench.github.io/) · [项目入口](https://github.com/shengyin1224/SafeAgentBench) · 核查于 2026-12-18
+安全 · 仿真 · [研究结果](https://safeagentbench.github.io/) · [项目入口](https://github.com/shengyin1224/SafeAgentBench) · 导读核查于 2026-12-18
 
 在 750 个具身规划任务上测评，其中 450 个包含安全风险。
 
@@ -159,7 +168,7 @@
 
 ## Safety-CHORES
 
-安全 · 仿真 · [研究结果](https://arxiv.org/abs/2503.03480) · [项目入口](https://pku-safevla.github.io/) · 核查于 2026-12-18
+安全 · 仿真 · [研究结果](https://arxiv.org/abs/2503.03480) · [项目入口](https://pku-safevla.github.io/) · 导读核查于 2026-12-18
 
 SafeVLA 在程序生成场景中的导航与操作评测。
 
@@ -169,7 +178,7 @@ SafeVLA 在程序生成场景中的导航与操作评测。
 
 ## ASIMOV v1
 
-安全 · 离线判断 · [研究结果](https://arxiv.org/abs/2503.08663) · [项目入口](https://asimov-benchmark.github.io/v1/) · 核查于 2026-12-18
+安全 · 离线判断 · [研究结果](https://arxiv.org/abs/2503.08663) · [项目入口](https://asimov-benchmark.github.io/v1/) · 导读核查于 2026-12-18
 
 使用语言与视觉场景评估机器人行为的语义安全判断。
 
@@ -179,7 +188,7 @@ SafeVLA 在程序生成场景中的导航与操作评测。
 
 ## Safety-Gymnasium
 
-安全 · 仿真 · [研究结果](https://arxiv.org/abs/2310.12567) · [项目入口](https://github.com/PKU-Alignment/safety-gymnasium) · 核查于 2026-12-18
+安全 · 仿真 · [研究结果](https://arxiv.org/abs/2310.12567) · [项目入口](https://github.com/PKU-Alignment/safety-gymnasium) · 导读核查于 2026-12-18
 
 在仿真控制任务上比较约束强化学习算法。
 
@@ -189,7 +198,7 @@ SafeVLA 在程序生成场景中的导航与操作评测。
 
 ## SafeBench
 
-安全 · 仿真 · [研究结果](https://arxiv.org/abs/2206.09682) · [项目入口](https://safebench.github.io/) · 核查于 2026-12-18
+安全 · 仿真 · [研究结果](https://arxiv.org/abs/2206.09682) · [项目入口](https://safebench.github.io/) · 导读核查于 2026-12-18
 
 在 CARLA 中按风险场景与路线测试驾驶策略。
 
