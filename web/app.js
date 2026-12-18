@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const {papers, categories, resources, aliases, paths, synthesis, matrix} = JSON.parse(el('catalog').textContent);
+const {papers, categories, resources, aliases, paths, synthesis, matrix, benchmarks} = JSON.parse(el('catalog').textContent);
 const focusKey = new Map();
 for (const group of synthesis.groups) {
     el('focus').add(new Option(group.name[0],group.key));
@@ -252,6 +252,7 @@ function remember() {
 function save(section, paper='', push=false, compare=false) {
     if (push) remember();
     const params=filterParams();
+    if (section==='benchmarks') boards.params(params);
     if (section==='research') {
         params.set('topic',topic);
         if (language) params.set('lang','zh');
@@ -267,6 +268,7 @@ function save(section, paper='', push=false, compare=false) {
 function restore(initial=false, keepSelection=false) {
     const [section,query]=parts();
     const params=new URLSearchParams(query);
+    if (section==='benchmarks') boards.restore(params);
     const p=byId.get(params.get('paper'));
     if (section==='research') {
         const key=params.get('topic') || synthesis.cases[0].key;
@@ -365,6 +367,14 @@ el('modal').oncancel=e=>{e.preventDefault();closeDialog()};
 el('close').onclick=closeDialog;
 el('zh').onclick=()=>{
     openDialog(el('intro').innerHTML);
+    el('open-boards').onclick=()=>{
+        el('modal').close();
+        boards.restore(new URLSearchParams('lang=zh'));
+        save('benchmarks','',true);
+        el('benchmarks').scrollIntoView();
+        el('bench-term').focus({preventScroll:true});
+        remember();
+    };
     el('open-plan').onclick=()=>{
         el('modal').close();
         planner.open(true);

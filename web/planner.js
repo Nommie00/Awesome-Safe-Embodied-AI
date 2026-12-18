@@ -22,7 +22,7 @@ const planner=(()=>{
     };
     const tasks=[...new Set(papers.map(p=>p.task))].sort();
     const methods=[...new Set(papers.flatMap(p=>p.methods))].sort();
-    const choices={task:tasks,method:methods,mode:Object.keys(mode)};
+    const choices={task:tasks,method:methods,mode:Object.keys(mode),benchmark:benchmarks.map(b=>b.name)};
     const fields={
         task:['Task filter','任务筛选'],method:['Method filter','方法筛选'],mode:['Available evidence','可用验证条件'],
         scene:['Research setting','具体研究场景','Lifting fragile objects','机械臂提起易碎物品'],
@@ -31,6 +31,7 @@ const planner=(()=>{
         variable:['Which condition will you vary first?','首先改变哪个条件？','Tactile sampling rate','触觉采样频率'],
         outside:['Other sources and search notes','库外论文与检索记录','Title, DOI, keywords, date and findings','题名、DOI、关键词、日期与发现'],
         delta:['How does your idea differ from the closest work?','与最接近的工作相比，改变了什么？','Isolate sampling rate at matched lift speeds','配平提起速度，单独研究采样频率'],
+        benchmark:['Evaluation benchmark','评测基准'],
         baseline:['Baseline or original assumption','基线或原假设','Vision only','仅使用视觉'],
         idea:['Your alternative','你的方案或新假设','Vision with tactile history','视觉与触觉历史融合'],
         metric:['Outcome and unit of analysis','主指标与统计单位','Slips per 100 lifts','每百次提起中的滑落次数'],
@@ -123,6 +124,9 @@ const planner=(()=>{
                 p.locator+' · '+p.evidence,clean(d['note'+i])||t('Add your assessment.','待补充个人判断。'));
         });
         row('outside');row('delta');
+        const benchmark=benchmarks.find(b=>b.name===d.benchmark);
+        if(benchmark) items.push('## '+label('benchmark'),'['+benchmark.name+']('+benchmark.source+')',
+            name(benchmark.protocol),name(benchmark.metric),name(benchmark.caveat));
         items.push('## '+t('Linked studies','连续研究问题'));
         stages.forEach((s,i)=>items.push('### '+(i+1)+' · '+name(s),clean(qs[i+1])));
         ['baseline','idea','metric','guard','shift','reject','pilot'].forEach(row);
@@ -180,7 +184,7 @@ const planner=(()=>{
             '<small>'+t('Sorted by matching task, method and evidence tags, then first posting date. Check relevance yourself.',
             '按任务、方法与验证条件的标签重合数排序，同分按首发时间从新到旧。相关性需自行判断。')+'</small>'+
             '<div id="plan-candidates" tabindex="0"></div>'+field('outside',true)+field('delta',true);
-        if(step===2) return '<div class="plan-fields">'+field('baseline')+field('idea')+
+        if(step===2) return '<div class="plan-fields">'+field('benchmark')+'<div id="plan-bench"></div>'+field('baseline')+field('idea')+
             ['metric','guard','shift','reject','pilot'].map(k=>field(k,true)).join('')+'</div>';
         return '<p>'+t('Edit any question to replace the suggestion. Clear the field to restore it.',
             '可独立改写任意问题。清空相应输入框即可恢复自动建议。')+'</p>'+
@@ -190,6 +194,11 @@ const planner=(()=>{
     }
     function preview(){
         const qs=questions(),missing=checks();
+        if(step===2){
+            const b=benchmarks.find(entry=>entry.name===d.benchmark);
+            el('plan-bench').innerHTML=b?'<small>'+esc(name(b.metric))+' '+link(b.source,t('Source','官方来源'))+'</small>':
+                '<small>'+t('Optional. Choose a benchmark for context or specify your own metrics below.','可选。选择评测基准作参考，也可以直接填写自己的指标。')+'</small>';
+        }
         if(step===0) el('plan-tip').textContent=guidance();
         if(step===3) el('plan-output').textContent=markdown();
         const ready=d.scene.trim()&&d.risk.trim()&&d.variable.trim();
@@ -237,6 +246,8 @@ const planner=(()=>{
     }
     function decode(text){
         const file=JSON.parse(text), data=file.data, keys=Object.keys(blank());
+        // Drafts from v0.4 predate the optional benchmark field.
+        if(file.format==='research-path-v1'&&data&&typeof data==='object'&&!Object.hasOwn(data,'benchmark')) data.benchmark='';
         if(file.format!=='research-path-v1'||typeof file.zh!=='boolean'||!data||
             Object.keys(data).length!==keys.length||
             keys.some(k=>typeof data[k]!=='string'||data[k].length>2000)||
@@ -324,5 +335,10 @@ const planner=(()=>{
     });
     el('plan-en').onclick=()=>open(false);
     el('plan-cn').onclick=()=>open(true);
-    return {open};
+    return {open,useBenchmark(name,cn){
+        // Keep the language of a plan already in progress.
+        const existing=Object.values(d).some(value=>value.trim());
+        replace({...d,benchmark:name},existing?zh:cn,2);
+        status(t('Benchmark selected. Existing metrics were preserved.','已选评测基准，保留原有指标。'));
+    }};
 })();

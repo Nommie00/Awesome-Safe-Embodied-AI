@@ -11,6 +11,7 @@ Download the project and open `docs/index.html`. Choose **Build my path** or **�
 | Setting | Which failure can you observe? What can you measure that other evaluations may miss? | 在什么场景能观察到哪种失败？你有哪些独特数据、设备或经验？ |
 | Literature | Identify the closest work, a method to borrow and a case that could expose a limit. Record evidence locations. | 哪篇工作最相似，哪种方法可借用，哪个反例能检验边界？标出原文依据。 |
 | Difference | Search competing terms, related venues and papers citing the closest work. Record search date and overlaps. | 换用同义词，查相关会议和引用最相似工作的论文。写下日期、重合点和待验证的差异。 |
+| [Benchmark](benchmarks.md) | What counts as a trial, a violation and a success? Match the task split, robot, inputs and trial budget. | [选择评测基准](benchmarks-zh.md)。怎样算一次试验、违规或成功？对齐任务划分、平台、输入和试验次数。 |
 | Study 1 | Vary one condition. Where is the failure concentrated? If it never occurs, check sampling and labels first. | 改变一个条件，找出失败集中的区间。若没有观察到失败，先检查采样与标签。 |
 | Study 2 | Compare alternatives under the conditions identified above. Fix the denominator and a competing outcome. | 根据第一步的发现挑选对照条件，统一分母，记录代价或完成率，排除替代解释。 |
 | Study 3 | Repeat the comparison under a new condition. What outcome would make you narrow the claim? | 只改变一个外部条件，复测第二步的结果。什么结果会让你缩小结论范围？ |
@@ -27,6 +28,10 @@ Suppose a gripper drops fragile objects. With synchronized logs, study whether i
 The planner uses editable templates. Search matches catalog terms. Sorting counts overlapping task, method and evidence tags. Logs use the dataset link as a proxy, simulation and hardware use their trial flags, and theory uses conditional guarantees. A tag cannot establish suitability, access or novelty. You can disable filters, add external references, and rewrite the central question and each study separately.
 
 设计器使用可改写的模板。候选论文按任务、方法、验证条件的标签重合数排序。日志以数据集入口为线索，仿真与真机使用对应标签，理论使用条件保证标签。标签不能证明适用性、数据可获得性或创新性。可取消筛选、添加库外文献，独立改写总问题和三个子问题。
+
+In **Benchmarks**, select **Use in my plan** to add the source, protocol and limits to the Markdown export. Your metrics stay editable. Drafts from v0.4 open with the benchmark unset.
+
+在 **评测基准与榜单** 中点 **用于我的研究计划**，导出的 Markdown 会带上来源、评测协议和解读限制。已有指标会保留，可继续编辑。导入 v0.4 草稿时，评测基准默认为空。
 
 Use **Save draft** before reloading or closing. Reopen the JSON file to edit, or export Markdown for discussion. To explore alternatives, save separate JSON files. Drafts stay in memory unless downloaded. Paper links need a network connection.
 

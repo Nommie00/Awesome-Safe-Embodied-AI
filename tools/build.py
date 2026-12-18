@@ -10,8 +10,10 @@ import unicodedata
 from urllib.parse import urlsplit, unquote
 
 if __package__:
+    from .benchmarks import validate_benchmarks, directory as benchmark_directory
     from .synthesis import guide, matrix, validate_synthesis
 else:
+    from benchmarks import validate_benchmarks, directory as benchmark_directory
     from synthesis import guide, matrix, validate_synthesis
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,6 +127,7 @@ def validate(data):
         if p['reading'] is not None:
             require(strings(p['reading'][key] for key in ('question','problem','method','results','limits')), i)
     validate_synthesis(data)
+    validate_benchmarks(data,url)
     for path in data['paths']:
         require(strings(path[k] for k in ('question','filters','hint','label','zh')), 'Reading path')
         require(2 <= len(path['examples']) <= 3 and set(path['examples']) <= set(ids), 'Reading pair')
@@ -187,8 +190,8 @@ def website(data, counts, citation):
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css'),
-                  SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','synthesis.js')), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -263,6 +266,8 @@ def outputs(data):
     citation=f'{data["owner"]} ({data["reviewed"][:4]}). {TITLE}. Version {data["version"]}, local research index. Snapshot {data["reviewed"]}.'
     yield 'docs/index.html', website(data,counts,citation)
     yield 'docs/.nojekyll',''
+    yield 'guide/benchmarks.md', benchmark_directory(data)
+    yield 'guide/benchmarks-zh.md', benchmark_directory(data, True)
     yield 'guide/synthesis.md', guide(data, 0)
     yield 'guide/synthesis-zh.md', guide(data, 1)
     yield 'guide/map.svg', taxonomy(cats,counts)
@@ -277,6 +282,9 @@ def outputs(data):
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
               '[Offline website](docs/index.html) · [中文导读](guide/zh.md) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
               'Download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
+              '## Benchmarks and leaderboards',
+              '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
+              f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',
               '## Design your own research path',
               'Open the offline site and choose **Build my path**. Start with a failure you can measure, '
               'identify the closest work and a competing explanation, then design a first comparison and a transfer test. '
@@ -352,7 +360,7 @@ def outputs(data):
                    'Use `python tools/check_links.py --external` for an optional network audit. Edit [the catalog](data/catalog.json) or `web/` templates and rebuild. The site embeds its assets and supports the `/Awesome-Safe-Embodied-AI/` base path.',
                    '## Citation',citation,f'Cite the version you consulted. The published bibliography has {len(published)} verified records. Its dates and bylines may differ from the {len(papers)} arXiv entries. This preview grants no project license.'])
     yield 'README.md','\n\n'.join(readme)
-    items=['# Resource index','[Index](../README.md) · [Review policy](../CONTRIBUTING.md)',
+    items=['# Resource index','[Index](../README.md) · [Benchmarks](benchmarks.md) · [评测基准与榜单](benchmarks-zh.md) · [Review policy](../CONTRIBUTING.md)',
            'Official project links. Check upstream terms and current versions before use.']
     for kind in sorted({r['kind'] for r in data['resources']}):
         items.append('## '+kind)
@@ -362,6 +370,7 @@ def outputs(data):
                 items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
     yield 'guide/resources.md','\n\n'.join(items)
     intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    intro=intro.replace('<button class="textlink" id="open-boards">评测基准与榜单</button>', '[评测基准与榜单](benchmarks-zh.md)')
     intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')
     intro=intro.replace('<button class="textlink" id="open-research">阅读中文研究导读</button>', '[阅读中文研究导读](synthesis-zh.md)')
     intro=intro.replace('<div id="zh-paths"></div>','\n'.join(chinese)+'\n\n[发表状态核验](versions.md)\n\n')

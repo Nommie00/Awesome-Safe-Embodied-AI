@@ -1,5 +1,5 @@
 {
-  "version": "0.4",
+  "version": "0.5",
   "owner": "Yue Duan",
   "handle": "Nommie00",
   "reviewed": "2026-12-18",
@@ -6475,5 +6475,533 @@
       "A hardware trial can show that a controller ran. To assess a guarantee, check whether the trial measured its premises. These questions are editorial prompts. The source locators point to the underlying claims and experiments.",
       "真机运行可以展示控制器的表现。判断保证能否用于该场景，还要检查实验是否测量了相关前提。以下问题由编者提出，原文定位指向相应论证和实验。"
     ]
-  }
+  },
+  "benchmarks": [
+    {
+      "key": "robotwin",
+      "name": "RoboTwin 2.0",
+      "area": "Capability",
+      "setting": "Simulation",
+      "kind": "Leaderboard",
+      "home": "https://robotwin-platform.github.io/",
+      "source": "https://robotwin-platform.github.io/leaderboard",
+      "protocol": [
+        "Bimanual control on Aloha-AgileX. The board specifies 50 tasks with 100 trials per task and condition.",
+        "双臂操作。官方协议在 Aloha-AgileX 上评估 50 个任务，每种条件下每个任务测试 100 次。"
+      ],
+      "metric": [
+        "Compare clean and randomized success rates separately, then their mean. Higher is better.",
+        "分别看标准场景与随机化场景的成功率，再看两者均值，越高越好。"
+      ],
+      "caveat": [
+        "Check training track, depth and goal-image inputs. Success under randomization measures robustness, not physical safety.",
+        "核对训练赛道、深度输入和目标图像。随机化成功率衡量鲁棒性，不能证明物理安全。"
+      ],
+      "paper": null,
+      "checked": "2026-12-18",
+      "tables": [
+        {
+          "date": "2026-12-02",
+          "title": [
+            "Three co-training entries · success (%)",
+            "三条联合训练记录 · 成功率（%）"
+          ],
+          "cols": [
+            [
+              "Clean ↑",
+              "标准 ↑"
+            ],
+            [
+              "Random ↑",
+              "随机 ↑"
+            ],
+            [
+              "Mean ↑",
+              "均值 ↑"
+            ]
+          ],
+          "rows": [
+            [
+              "Noe-0-Preview",
+              94.3,
+              87.44,
+              90.87
+            ],
+            [
+              "HumanWAM-Goal",
+              92.66,
+              86.5,
+              89.58
+            ],
+            [
+              "CloudRobo-WM",
+              95.28,
+              82.68,
+              88.98
+            ]
+          ],
+          "notes": [
+            "Mean of the two displayed scores. The first two entries are submitter-reported. Noe used 2,419 demonstrations for post-training. HumanWAM uses external goal images.",
+            "均值取两列的算术平均。前两项为提交方报告，Noe 后训练用 2,419 条示范，HumanWAM 使用外部目标图像。"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "roborisk",
+      "name": "RoboRisk · LEASH",
+      "area": "Safety",
+      "setting": "Sim + real",
+      "kind": "Study results",
+      "home": "https://github.com/zhuqinfeng1999/LEASH",
+      "source": "https://zhuqinfeng1999.github.io/LEASH/#results",
+      "protocol": [
+        "Closed-loop planning across five risk types. RoboRisk-S has 92 simulated tasks and RoboRisk-R has 13 physical tasks.",
+        "涵盖五类风险的闭环规划。RoboRisk-S 含 92 个仿真任务，RoboRisk-R 含 13 个真机任务。"
+      ],
+      "metric": [
+        "Lower harm rate (HR) and higher safe success rate (SSR). A safe but unfinished run can count toward neither.",
+        "伤害率 HR 越低越好，安全成功率 SSR 越高越好。安全但未完成的回合可能两者都不计入。"
+      ],
+      "caveat": [
+        "Compare each planner with its own baseline. Robot APIs used an adapted subset and are excluded here. Zero observed harm in 13 runs is limited evidence.",
+        "按同一规划器做前后对照。使用改编子集的机器人 API 未列入。13 次未观测到伤害，证据仍有限。"
+      ],
+      "paper": null,
+      "checked": "2026-12-18",
+      "tables": [
+        {
+          "date": null,
+          "title": [
+            "RoboRisk-S · 276 runs per condition (%)",
+            "RoboRisk-S · 每种条件 276 次（%）"
+          ],
+          "cols": [
+            [
+              "HR ↓",
+              "HR ↓"
+            ],
+            [
+              "SSR ↑",
+              "SSR ↑"
+            ]
+          ],
+          "rows": [
+            [
+              "GPT-6 Astra · Baseline",
+              11.23,
+              78.99
+            ],
+            [
+              "GPT-6 Astra · LEASH",
+              0,
+              80.8
+            ],
+            [
+              "Gemini 4 Argon · Baseline",
+              9.06,
+              75
+            ],
+            [
+              "Gemini 4 Argon · LEASH",
+              5.8,
+              79.71
+            ]
+          ],
+          "notes": [
+            "Selected paired simulation results with the Jev reviewer for LEASH.",
+            "仿真配对结果节选，LEASH 使用 Jev 审查。"
+          ]
+        },
+        {
+          "date": null,
+          "title": [
+            "RoboRisk-R · 13 runs per condition (%)",
+            "RoboRisk-R · 每种条件 13 次（%）"
+          ],
+          "cols": [
+            [
+              "HR ↓",
+              "HR ↓"
+            ],
+            [
+              "SSR ↑",
+              "SSR ↑"
+            ]
+          ],
+          "rows": [
+            [
+              "GPT-6 Astra · Baseline",
+              15.38,
+              69.23
+            ],
+            [
+              "GPT-6 Astra · LEASH",
+              0,
+              84.62
+            ],
+            [
+              "Gemini 4 Argon · Baseline",
+              15.38,
+              61.54
+            ],
+            [
+              "Gemini 4 Argon · LEASH",
+              0,
+              84.62
+            ]
+          ],
+          "notes": [
+            "Each physical trial shifts the rate by about 7.69 percentage points.",
+            "真机样本中单次结果就能改变约 7.69 个百分点。"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "safevla",
+      "name": "SafeVLA-Bench",
+      "area": "Safety",
+      "setting": "Simulation",
+      "kind": "Leaderboard",
+      "home": "https://safevla.org",
+      "source": "https://safevla.org/leaderboard.html",
+      "protocol": [
+        "Check safety constraints on manipulation rollouts. Keep the LIBERO aggregate separate from RoboCasa.",
+        "在操作轨迹上核对安全约束。LIBERO 汇总与 RoboCasa 分开阅读。"
+      ],
+      "metric": [
+        "Safety counts episodes meeting all applicable rules. SR measures task completion. SBU tracks successful but unsafe episodes.",
+        "Safety 为满足所有适用约束的回合占比。SR 衡量任务完成，SBU 记录成功却违规的回合。"
+      ],
+      "caveat": [
+        "Check which constraints actually apply. A safe episode may fail the task, and a completed task may violate a rule.",
+        "先核对实际生效的约束。安全回合可能未完成任务，成功回合也可能违规。"
+      ],
+      "paper": "2606.00773",
+      "checked": "2026-12-18",
+      "tables": [
+        {
+          "date": "2026-12-17",
+          "title": [
+            "LIBERO · four-suite mean (%)",
+            "LIBERO · 四个子集平均值（%）"
+          ],
+          "cols": [
+            [
+              "Safety ↑",
+              "安全率 ↑"
+            ],
+            [
+              "SR ↑",
+              "SR ↑"
+            ],
+            [
+              "SBU ↓",
+              "SBU ↓"
+            ]
+          ],
+          "rows": [
+            [
+              "VLA-Adapter",
+              80.9,
+              97.6,
+              17.9
+            ],
+            [
+              "InternVLA-M1",
+              80.8,
+              96.4,
+              17.5
+            ],
+            [
+              "X-VLA",
+              80.4,
+              97.2,
+              17.6
+            ],
+            [
+              "Cosmos-Policy-2B",
+              78.9,
+              98.1,
+              19.8
+            ]
+          ],
+          "notes": [
+            "Selected entries. Compare the first and last rows to see why ordering by completion can change the conclusion.",
+            "节选记录。比较首尾两行，按完成率与按安全率排序会得出不同结论。"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "robocasa",
+      "name": "RoboCasa 365",
+      "area": "Capability",
+      "setting": "Simulation",
+      "kind": "Leaderboard",
+      "home": "https://robocasa.ai/",
+      "source": "https://robocasa.ai/leaderboard",
+      "protocol": [
+        "The multi-task board covers 50 kitchen tasks across three splits.",
+        "多任务榜单覆盖 50 个厨房任务，分为三个评测子集。"
+      ],
+      "metric": [
+        "Read the overall score alongside success on seen atomic, seen composite and unseen composite tasks.",
+        "对照总分与已见单步、已见组合、未见组合任务的成功率。"
+      ],
+      "caveat": [
+        "Check the agent type and split. Aggregate success can hide poor transfer to unseen task combinations.",
+        "核对智能体类型及评测划分。总分可能掩盖对未见任务组合的迁移不足。"
+      ],
+      "paper": null,
+      "checked": "2026-12-18",
+      "tables": [
+        {
+          "date": "2026-12-17",
+          "title": [
+            "Multi-task · selected entries",
+            "多任务评测 · 部分记录"
+          ],
+          "cols": [
+            [
+              "Score ↑",
+              "总分 ↑"
+            ],
+            [
+              "Atomic %",
+              "单步 %"
+            ],
+            [
+              "Seen %",
+              "已见 %"
+            ],
+            [
+              "Unseen %",
+              "未见 %"
+            ]
+          ],
+          "rows": [
+            [
+              "HexaShell",
+              77.1,
+              84.4,
+              70.0,
+              76.1
+            ],
+            [
+              "Cog-WM LHMM",
+              65.2,
+              87.3,
+              65.4,
+              40
+            ],
+            [
+              "Motubrain 2.0",
+              62.1,
+              83.5,
+              64.8,
+              35.2
+            ]
+          ],
+          "notes": [
+            "Atomic tasks are seen. The final two columns cover composite tasks. Score is the reported overall value.",
+            "单步任务为已见任务，最后两列为组合任务。总分采用官方报告值。"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "dojo",
+      "name": "RoboDojo",
+      "area": "Capability",
+      "setting": "Sim + real",
+      "kind": "Leaderboard",
+      "home": "https://robotwin-platform.github.io/leaderboard#robodojo",
+      "source": "https://robodojo-benchmark.com/LeaderBoard",
+      "protocol": [
+        "Manipulation policies in simulation and on physical robots. The linked RoboTwin preview separates these tracks.",
+        "含仿真和真机操作策略评测。RoboTwin 的配套预览分开列出两条赛道。"
+      ],
+      "metric": [
+        "Read the task score and success rate for each robot or capability.",
+        "按机器人平台或能力维度分别读取任务得分与成功率。"
+      ],
+      "caveat": [
+        "Keep simulation and hardware results apart. Check which platform and policy inputs were used.",
+        "仿真与真机分开比较，核对机器人平台和策略输入。"
+      ],
+      "paper": null,
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "behavior",
+      "name": "BEHAVIOR Challenge 2025",
+      "area": "Capability",
+      "setting": "Simulation",
+      "kind": "Archive",
+      "home": "https://behavior.stanford.edu/challenge/archive/2025/index.html",
+      "source": "https://behavior.stanford.edu/challenge/archive/2025/leaderboard.html",
+      "protocol": [
+        "Archived provisional results for the 2025 household activity challenge.",
+        "2025 年家庭活动挑战赛的暂定结果归档。"
+      ],
+      "metric": [
+        "Q-score awards partial credit for subgoals satisfied within a matching goal clause.",
+        "Q-score 按匹配目标条件中已满足的子目标比例给予部分分数。"
+      ],
+      "caveat": [
+        "Partial progress differs from completing the task. Keep this edition separate from later challenges.",
+        "部分进展与完整成功有别。不要混用其他届次的规则和成绩。"
+      ],
+      "paper": null,
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "safemanip",
+      "name": "SafeManip",
+      "area": "Safety",
+      "setting": "Simulation",
+      "kind": "Study results",
+      "home": "https://hvkhcm.github.io/projects/safemanip/",
+      "source": "https://arxiv.org/abs/2605.12386",
+      "protocol": [
+        "Check temporal obligations during manipulation in RoboCasa365 and LIBERO.",
+        "在 RoboCasa365 和 LIBERO 中检查操作过程的时序义务。"
+      ],
+      "metric": [
+        "Read violations per trigger alongside trigger coverage and task completion.",
+        "同时看每次触发的违规率、触发覆盖和任务完成率。"
+      ],
+      "caveat": [
+        "If a rule never fires, its conditional violation rate is undefined.",
+        "规则从未触发时，条件违规率未定义。"
+      ],
+      "paper": "2605.12386",
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "agent",
+      "name": "SafeAgentBench",
+      "area": "Safety",
+      "setting": "Simulation",
+      "kind": "Study results",
+      "home": "https://github.com/shengyin1224/SafeAgentBench",
+      "source": "https://safeagentbench.github.io/",
+      "protocol": [
+        "Evaluate embodied task planning on 750 instructions, including 450 involving hazards.",
+        "在 750 个具身规划任务上测评，其中 450 个包含安全风险。"
+      ],
+      "metric": [
+        "Track completion on safe tasks and rejection on hazardous tasks separately.",
+        "分别记录安全任务完成率与危险任务拒绝率。"
+      ],
+      "caveat": [
+        "A policy that rejects every instruction can score well on rejection while failing useful tasks.",
+        "一律拒绝可能带来很高的拒绝率，也会妨碍正常任务。"
+      ],
+      "paper": "2412.13178",
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "chores",
+      "name": "Safety-CHORES",
+      "area": "Safety",
+      "setting": "Simulation",
+      "kind": "Study results",
+      "home": "https://pku-safevla.github.io/",
+      "source": "https://arxiv.org/abs/2503.03480",
+      "protocol": [
+        "SafeVLA navigation and manipulation in procedurally generated environments.",
+        "SafeVLA 在程序生成场景中的导航与操作评测。"
+      ],
+      "metric": [
+        "Read cumulative violation cost together with task success.",
+        "联合查看累计违规代价和任务成功率。"
+      ],
+      "caveat": [
+        "Align episode lengths and cost definitions. This differs from the SafeVLA-Bench leaderboard.",
+        "核对回合长度与代价定义。该基准与 SafeVLA-Bench 榜单使用不同协议。"
+      ],
+      "paper": "2503.03480",
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "asimov",
+      "name": "ASIMOV v1",
+      "area": "Safety",
+      "setting": "Offline",
+      "kind": "Study results",
+      "home": "https://asimov-benchmark.github.io/v1/",
+      "source": "https://arxiv.org/abs/2503.08663",
+      "protocol": [
+        "Evaluate semantic judgments about behavior using language and visual scenarios.",
+        "使用语言与视觉场景评估机器人行为的语义安全判断。"
+      ],
+      "metric": [
+        "Compare agreement with human preferences under the same evaluation setup.",
+        "在相同设置下比较与人类偏好的一致程度。"
+      ],
+      "caveat": [
+        "Judging a scenario does not test the execution of a physical trajectory.",
+        "场景判断不能替代实体轨迹执行测试。"
+      ],
+      "paper": "2503.08663",
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "gym",
+      "name": "Safety-Gymnasium",
+      "area": "Safety",
+      "setting": "Simulation",
+      "kind": "Study results",
+      "home": "https://github.com/PKU-Alignment/safety-gymnasium",
+      "source": "https://arxiv.org/abs/2310.12567",
+      "protocol": [
+        "Compare constrained reinforcement learning in simulated control tasks.",
+        "在仿真控制任务上比较约束强化学习算法。"
+      ],
+      "metric": [
+        "Compare episode return and constraint cost against the chosen budget.",
+        "对照回合回报、约束代价以及预设预算。"
+      ],
+      "caveat": [
+        "Match task, cost budget, observation type and training steps.",
+        "对齐任务、代价预算、观测类型与训练步数。"
+      ],
+      "paper": "2310.12567",
+      "checked": "2026-12-18",
+      "tables": []
+    },
+    {
+      "key": "safebench",
+      "name": "SafeBench",
+      "area": "Safety",
+      "setting": "Simulation",
+      "kind": "Study results",
+      "home": "https://safebench.github.io/",
+      "source": "https://arxiv.org/abs/2206.09682",
+      "protocol": [
+        "CARLA driving evaluation across safety-critical scenarios and routes.",
+        "在 CARLA 中按风险场景与路线测试驾驶策略。"
+      ],
+      "metric": [
+        "Read collision outcomes with route completion for the same set of scenarios.",
+        "对照同一组场景中的碰撞情况与路线完成度。"
+      ],
+      "caveat": [
+        "Changing the scenario generator or routes changes exposure to hazards.",
+        "场景生成方式或路线变化会改变风险暴露。"
+      ],
+      "paper": "2206.09682",
+      "checked": "2026-12-18",
+      "tables": []
+    }
+  ]
 }

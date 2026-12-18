@@ -1,6 +1,6 @@
 # Resource index
 
-[Index](../README.md) · [Review policy](../CONTRIBUTING.md)
+[Index](../README.md) · [Benchmarks](benchmarks.md) · [评测基准与榜单](benchmarks-zh.md) · [Review policy](../CONTRIBUTING.md)
 
 Official project links. Check upstream terms and current versions before use.
 

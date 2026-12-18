@@ -1,0 +1,112 @@
+// Navigation stores the selected benchmark, language and filters. Planner text never enters a link.
+const boards=(()=>{
+    const root=el('benchmarks');
+    let zh=false, active=benchmarks[0], filters={term:'',area:'',setting:'',kind:''};
+    const t=(en,cn)=>zh?cn:en;
+    const text=pair=>esc(pair[Number(zh)]);
+    const translate={Capability:'能力',Safety:'安全',Simulation:'仿真','Sim + real':'仿真与真机',
+        Offline:'离线判断',Leaderboard:'官方榜单','Study results':'研究结果',Archive:'历史榜单'};
+    const label=x=>t(x,translate[x]);
+    function table(group){
+        const headings=group.cols.map(c=>'<th scope="col">'+text(c)+'</th>').join('');
+        const rows=group.rows.map(([name,...values])=>'<tr><th scope="row">'+esc(name)+'</th>'+
+            values.map((v,i)=>'<td><span>'+text(group.cols[i])+'</span>'+v.toFixed(2)+'</td>').join('')+'</tr>').join('');
+        const stamp=group.date?t('Updated ','官方更新 ')+group.date:t('Checked ','核查于 ')+active.checked;
+        return '<table><caption>'+text(group.title)+' <small> · '+stamp+'</small></caption><thead><tr><th scope="col">'+
+            t('Method','方法')+'</th>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><small>'+text(group.notes)+'</small>';
+    }
+    function show(b){
+        const pane=el('bench-detail');
+        if(!b){pane.innerHTML='<p>'+t('No match. Clear a filter or try another name.','没有匹配的基准。请清除筛选或换个名称。')+'</p>';return;}
+        pane.innerHTML='<div class="label">'+[b.area,b.setting,b.kind].map(label).join(' · ')+'</div><h3>'+esc(b.name)+'</h3>'+
+            '<p>'+text(b.protocol)+'</p><p><b>'+t('Measures','指标')+'</b> · '+text(b.metric)+'</p>'+
+            '<div class="bench-links">'+link(b.source,t('Open '+b.kind.toLowerCase(),'查看'+label(b.kind)))+
+            link(b.home,b.key==='dojo'?t('Track preview','赛道预览'):t('Project','项目入口'))+
+            (b.paper?trigger(byId.get(b.paper),t('Paper details','论文详情')):'')+
+            '<button id="bench-plan">'+t('Use in my plan →','用于我的研究计划 →')+'</button></div>'+
+            b.tables.map(table).join('')+'<p class="bench-note">'+text(b.caveat)+'</p>'+
+            '<small>'+t('Checked ','核查于 ')+b.checked+' · '+t('Selected official results. Follow the source for updates.','依据项目方资料整理，最新结果请查官方来源。')+'</small>';
+    }
+    function draw(){
+        const q=fmt(filters.term).replaceAll(' ','');
+        const list=benchmarks.filter(b=>
+            (!filters.area||b.area===filters.area)&&(!filters.kind||b.kind===filters.kind)&&
+            (!filters.setting||filters.setting===b.setting||b.setting==='Sim + real'&&filters.setting==='Simulation')&&
+            fmt([b.name,b.area,b.setting,translate[b.area],translate[b.setting],...b.protocol,...b.metric,
+                ...b.tables.flatMap(g=>[...g.title,...g.cols.flat(),...g.rows.map(r=>r[0])])]
+                .join(' ')).replaceAll(' ','').includes(q));
+        if(!list.includes(active)) active=list[0]||null;
+        el('bench-count').textContent=list.length+' / '+benchmarks.length+t(' benchmarks',' 个基准');
+        el('bench-list').innerHTML=list.map(b=>'<button data-bench="'+b.key+'" aria-pressed="'+(active===b)+'">'+esc(b.name)+
+            '<small>'+label(b.area)+' · '+label(b.kind)+'</small></button>').join('');
+        const box=el('bench-list'), selected=box.querySelector('[aria-pressed=true]');
+        if(selected){
+            const delta=selected.getBoundingClientRect().top-box.getBoundingClientRect().top;
+            if(delta<0||delta+selected.offsetHeight>box.clientHeight) box.scrollTop+=delta;
+        }
+        show(active);
+    }
+    function mount(){
+        root.lang=t('en','zh-CN');
+        function options(key,caption,values){
+            return '<select id="bench-'+key+'" aria-label="'+caption+'"><option value="">'+caption+'</option>'+
+                values.map(x=>'<option value="'+x+'"'+(filters[key]===x?' selected':'')+'>'+
+                (x==='Sim + real'?t('Includes hardware','含真机'):label(x))+'</option>').join('')+'</select>';
+        }
+        root.innerHTML='<div class="research-head"><div class="label">04 &nbsp; / &nbsp; '+t('Evaluation guide','评测导航')+'</div>'+
+            '<button class="zh" id="bench-lang">'+t('中文','English')+'</button></div>'+
+            '<h2>'+t('Benchmarks &amp; leaderboards','评测基准与榜单')+'</h2>'+
+            '<p>'+t('Compare task completion and safety separately. Score tables are offline excerpts, valid only within their stated protocol.',
+                '分开看任务完成和安全表现。下列分数为离线节选，只在对应评测协议内比较。')+'</p>'+
+            '<div class="bench-fields"><input id="bench-term" type="search" value="'+esc(filters.term)+'" aria-label="'+
+            t('Search benchmarks','搜索评测基准')+'" placeholder="'+t('Benchmark, model or metric','基准、模型或指标')+'">'+
+            options('area',t('All goals','全部目标'),['Safety','Capability'])+
+            options('setting',t('All settings','全部环境'),['Simulation','Sim + real','Offline'])+
+            options('kind',t('All sources','全部来源'),['Leaderboard','Study results','Archive'])+
+            '<button class="textlink" id="bench-clear">'+t('Reset','重置')+'</button></div>'+
+            '<div class="bench-grid"><div><small id="bench-count" role="status"></small><div id="bench-list"></div></div>'+
+            '<article id="bench-detail" aria-live="polite"></article></div>';
+        draw();
+    }
+    function change(e){
+        const key=e.target.id.slice(6);
+        if(!Object.hasOwn(filters,key))return;
+        filters[key]=e.target.value;
+        draw();
+        save('benchmarks');
+    }
+    root.addEventListener('input',change);
+    root.addEventListener('click',e=>{
+        const b=e.target.closest('[data-bench]');
+        if(b){
+            active=benchmarks.find(item=>item.key===b.dataset.bench);
+            root.querySelectorAll('[data-bench]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+            show(active);
+            if(innerWidth<=760)el('bench-detail').scrollIntoView({block:'start'});
+        }else if(e.target.id==='bench-clear'){
+            filters={term:'',area:'',setting:'',kind:''};active=benchmarks[0];mount();el('bench-term').focus();
+        }else if(e.target.id==='bench-lang'){
+            zh=!zh;mount();el('bench-lang').focus({preventScroll:true});
+        }else if(e.target.id==='bench-plan'){
+            planner.useBenchmark(active.name,zh);
+            return;
+        }else return;
+        save('benchmarks');
+    });
+    mount();
+    return {
+        params(p){
+            if(active)p.set('bench',active.key);
+            if(zh)p.set('lang','zh');
+            for(const [key,value] of Object.entries(filters))if(value)p.set('b_'+key,value);
+        },
+        restore(p){
+            const next={term:p.get('b_term')||''};
+            for(const k of ['area','kind','setting'])next[k]=benchmarks.some(b=>b[k]===p.get('b_'+k))?p.get('b_'+k):'';
+            const current=benchmarks.find(b=>b.key===p.get('bench'))||benchmarks[0];
+            const cn=p.get('lang')==='zh';
+            if(cn===zh&&current===active&&Object.keys(next).every(k=>next[k]===filters[k]))return;
+            zh=cn;active=current;filters=next;mount();
+        }
+    };
+})();

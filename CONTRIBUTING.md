@@ -65,4 +65,10 @@ For navigation tests, open a paper from a filtered list, reload, then use Back a
 
 Run [the browser checks](tests/browser.js) and then [comparison checks](tests/comparison.js) in the developer console of a fresh local preview. They exercise the map, filters, search, pagination, each detail dialog, resource types, citation text, comparison selection and history. Repeat at desktop and mobile widths for both file and nested HTTP URLs. Clipboard tests replace the interface temporarily to exercise success and denial without changing the system clipboard. Verify refresh separately.
 
+### Updating benchmarks
+
+Edit the benchmarks array in data/catalog.json. Keep keys and names stable for shared links and saved plans. Link the project and the primary results separately. Use Leaderboard for an official board, Archive for an older challenge and Study results for a paper or project comparison. Keep the review date distinct from any source update date. Leave the table date null when unavailable.
+
+For each excerpt, match every row to the cited source. State the split, units, metric direction and any differences in inputs or trial counts. Keep simulation and hardware results in separate tables. Describe the comparison limits in both languages. Run the offline checks above and the browser suite with python tests/planner_browser.py using Playwright and Chromium.
+
 The index does not redistribute articles or grant a project license. Keep all third-party credits and conditions with their sources.

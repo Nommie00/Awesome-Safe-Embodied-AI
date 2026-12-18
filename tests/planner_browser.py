@@ -147,6 +147,79 @@ def run(browser, url, width, out):
     step(1)
     act('picks')
     assert page.locator('.plan-reference').count()==1
+    click('#clearPicks')
+    legacy=json.loads(raw)
+    legacy['data'].pop('benchmark')
+    load(json.dumps(legacy))
+    expect(page.locator('#plan-status')).to_have_text('已导入草稿。')
+    assert json.loads(download('json'))==json.loads(raw)
+    click('nav a[href="#benchmarks"]')
+    entries=page.evaluate("benchmarks.map(b=>[b.key,b.name,b.tables.length])")
+    assert len(entries)==12
+    for key,title,count in entries:
+        click('[data-bench='+key+']')
+        assert text('#bench-detail h3')==title
+        assert page.locator('#bench-detail table').count()==count
+        fit()
+    page.select_option('#bench-kind','Leaderboard')
+    assert page.locator('[data-bench]').count()==4
+    page.select_option('#bench-setting','Sim + real')
+    assert page.locator('[data-bench]').count()==1
+    page.fill('#bench-term','RoboRisk')
+    assert 'No match' in text('#bench-detail')
+    click('#bench-clear')
+    page.fill('#bench-term','Noe-0')
+    assert text('#bench-detail h3')=='RoboTwin 2.0'
+    click('#bench-clear')
+    click('#zh')
+    click('#open-boards')
+    expect(page.locator('#bench-lang')).to_have_text('English')
+    for key in ('robotwin','safevla','roborisk'):
+        click('[data-bench='+key+']')
+        if key=='safevla':
+            click('#bench-detail [data-id]')
+            expect(page.locator('#modal')).to_be_visible()
+            click('#close')
+        if out and width in (1360,390):
+            page.evaluate("document.getElementById('benchmarks').scrollIntoView()")
+            page.screenshot(path=out/f'{key}-{width}.png')
+            if width==390:
+                page.locator('#bench-detail').screenshot(path=out/f'{key}-results-{width}.png')
+        fit()
+    page.select_option('#bench-area','Safety')
+    page.fill('#bench-term','伤害率')
+    assert 'bench=roborisk' in page.url and 'lang=zh' in page.url
+    click('#bench-plan')
+    expect(page.locator('[data-field=benchmark]')).to_have_value('RoboRisk · LEASH')
+    expect(page.locator('[data-field=metric]')).to_have_value('滑落比例')
+    fit()
+    plan=download('json')
+    assert json.loads(plan)['data']==dict(legacy['data'],benchmark='RoboRisk · LEASH')
+    step(3)
+    assert 'LEASH/#results' in download('md')
+    act('undo')
+    assert json.loads(download('json'))==json.loads(raw)
+    load(plan)
+    expect(page.locator('#plan-status')).to_have_text('已导入草稿。')
+    assert download('json')==plan
+    step(2)
+    pick('benchmark','RoboTwin 2.0')
+    step(3)
+    assert 'robotwin-platform' in download('md')
+    page.reload()
+    expect(page.locator('#bench-lang')).to_have_text('English')
+    assert page.locator('#bench-detail table').count()==2
+    expect(page.locator('#bench-term')).to_have_value('伤害率')
+    expect(page.locator('#bench-area')).to_have_value('Safety')
+    click('#bench-lang')
+    assert 'study results' in text('#bench-detail').lower()
+    click('#plan-en')
+    load(plan)
+    expect(page.locator('#plan-status')).to_have_text('已导入草稿。')
+    click('#bench-plan')
+    assert json.loads(download('json'))['zh']
+    fit()
+    print('benchmarks passed',width,flush=True)
     assert not network and not errors,(network,errors)
     print('planner passed',width,flush=True)
     context.close()
