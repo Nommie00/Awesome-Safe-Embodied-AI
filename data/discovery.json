@@ -1,0 +1,239 @@
+{
+  "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
+  "days": [
+    {
+      "date": "2026-12-18",
+      "scanned": 1146,
+      "eligible": 756,
+      "papers": [
+        {
+          "id": "2612.27559",
+          "title": "Benchmarking Deep Reinforcement Learning With Runtime Safety Monitoring for Cartesian Path Tracking of Free-Floating Space Robot Manipulators",
+          "authors": "Patrick S. Ermisch, Eric Guiffo Kaigom",
+          "abstract": "The base reaction of free-floating space robots (FFSRs) complicates Cartesian path tracking of their end-effector. On-orbit data are scarce, making simulation-based control policy training through interaction and task-specific rewards attractive. This work benchmarks six deep reinforcement learning algorithms (TRPO, TD3, SAC, PPO, PG, and DDPG) for planar Cartesian path tracking of an FFSR in a physics-based Simulink/Simscape environment with runtime safety monitoring. Each configuration is trained with ten seeds. Success rate and performance of successful runs are evaluated separately with unified metrics. With default hyperparameters, only TRPO completes all ten runs without a safety abort caused by a monitored collision or joint-limit violation, whereas other agents terminate 40% to 80% of their evaluation episodes. Even in their successful runs, SAC, DDPG, and TD3 track the path with a significantly larger error than TRPO. A tuned PPO configuration also completes all runs and reaches the lowest mean squared tracking error (0.0041 compared with 0.0145 for TRPO) in less training time, but this difference is not statistically significant. On a piecewise-linear path, its tracking error is again lower than that of TRPO, but not significantly after a multiple-comparison correction. Both agents complete all runs under observation noise, reduced torque limits, an external joint torque, and masses, inertias, and joint damping uniformly increased by 50%. All results are simulation-based under controlled assumptions and do not establish operational readiness. The safety component comprises runtime monitors for selected properties and a formal check of torque saturation, but is not a formal proof of closed-loop safety.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "Robot",
+          "signal": "Runtime Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.27577",
+          "title": "FlowGuide: Future Motion-Aware Attention with Hazard Anticipation for Monocular End-to-End Driving",
+          "authors": "Mona Mirzaie, Julie Stephany Berrio-Perez, Bodo Rosenhahn",
+          "abstract": "Despite rapid progress in end-to-end autonomous driving, two questions often remain open for learned driving policies that map camera images directly to actions: what they attend to, and whether they anticipate the motion of other road users. We present FlowGuide, to the best of our knowledge the first monocular end-to-end driving model to guide attention and anticipate hazards with predicted future optical flow, without LiDAR, multi-camera setups or language models. Unlike prior methods that consume observed flow as an input or auxiliary task, FlowGuide forecasts multi-scale future flow and trains its spatial attention towards where motion is about to change. From the same flow prediction it derives a hazard signal, which an inference-time arbitration mechanism uses to trigger early braking. In closed-loop CARLA evaluation on the LAV routes, FlowGuide raises the driving score of its backbone by 28% and the infraction score by 24%, with 57% fewer collisions with moving actors and 63% fewer with cyclists. It shows the smallest deviation from its expert's driving performance among the compared imitation agents. With the same settings, it also outperforms the baseline on Longest6 by 24% in driving score. Ablations attribute the gain to anticipation rather than to the flow as an extra signal. Feeding the observed flows to the backbone as input degrades driving, and supervising the flow head on observed instead of future frames removes the gain. Attention guided by the predicted future flow is grounded, covering 4x more of the traffic actors than the baseline's attention and attending, 2 s in advance, to the actor that triggers the expert's braking. Code will be made publicly available.",
+          "categories": [
+            "cs.CV",
+            "cs.LG",
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "autonomous driving",
+          "signal": "Hazard Anticipation",
+          "inTitle": true
+        },
+        {
+          "id": "2612.27965",
+          "title": "Time-Aligned Sim-Real Co-Training and Guarded Execution for Dual-Arm Manipulation",
+          "authors": "Wenhao Li, Yurong Liu, Kai Kang, Yilong Yin, Liqiang Nie",
+          "abstract": "We present PeaceVLA, our entry to the final phase of RoboSynChallenge 2026. It is a single multitask $\\pi_{0.5}$ policy for the ten bimanual tasks, trained jointly on synthetic and real demonstrations, with three changes to the released baseline. First, we add 13,082 scripted expert episodes to the 10,000 released ones, with wider randomization that stays fixed within an episode. A randomization profile is accepted only if the experts keep their success rate on the official evaluation seeds. Second, the 600 real demonstrations are mapped onto the time base of the synthetic data, compressed twofold and sampled as often as synthetic data. Four training seeds are then averaged in weight space. Third, a guard layer resamples, blends and limits every action chunk and recovers from stalls. In the official preliminary evaluation, our preliminary model, trained on synthetic data alone, ranked 6th of 47 teams with 56.3% success and a score of 48.8. With the organisers' code and seeds on an RTX 5090, this model reaches 66.4% and the final model 68.4% (684 of 1,000 episodes). Joint training also lowers the action error on withheld real demonstrations from 0.091 to 0.013 rad. In the final evaluation on the physical robot, PeaceVLA succeeds in 54 of 200 trials (27.0%) and ranks 8th of 19 finalists. It reaches the highest success of all teams on drawer open and place (85%), while water pouring and item assembly remain unsolved. Code is available at https://github.com/peacelwh/robosyn_team_submission.",
+          "categories": [
+            "cs.RO",
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "interaction",
+          "context": "Dual-Arm Manipulation",
+          "signal": "Guarded Execution",
+          "inTitle": true
+        },
+        {
+          "id": "2612.28358",
+          "title": "Differential-Inclusion-Robust Control Barrier Functions for Safe Control with On-the-Fly Learning",
+          "authors": "Ali Mesbah, Christos K. Verginis",
+          "abstract": "Operating a system safely requires knowing its dynamics, yet learning its dynamics requires operating it. We consider the safety of nonlinear control-affine systems whose drift and input vector fields are unknown except for local bounds on their Lipschitz constants, with information gathered only along the current trajectory, i.e., on the fly. We introduce differential-inclusion-robust control barrier functions (DIR-CBFs), which impose the barrier condition for every vector field in an interval-valued differential inclusion. As a safety filter for a nominal controller, a DIR-CBF yields a quadratic program that relies on each input only while the inclusion fixes the sign of its effect on the barrier, and that admits an explicit solution when the inputs are weighted independently. The inclusion is learned by an existing interval-arithmetic algorithm and is guaranteed to contain the true dynamics. Since the inclusion can only shrink as data accumulate, a DIR-CBF remains a DIR-CBF for every later inclusion, and controllers recomputed on the fly render the safe set forward invariant. In contrast to related works, which use this algorithm with state derivative measurements, we instead use difference quotients whose error is bounded by the assumed Lipschitz constants alone, so that the guarantees hold under discontinuous inputs. Simulations of a planar vehicle with misaligned actuation and of a unicycle in an unknown flow field show certification from the outset when side information on the input vector fields is available, and along the trajectory otherwise.",
+          "categories": [
+            "eess.SY",
+            "cs.LG",
+            "cs.SY",
+            "math.OC"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Control Barrier Functions",
+          "signal": "Control Barrier Functions",
+          "inTitle": true
+        },
+        {
+          "id": "2612.28459",
+          "title": "One Space, Dynamically Many Detectors: OOD and Few-Shot Detection of Adversarial Inputs to VLA Policies, Toward Self-Evolving Robot Defenses",
+          "authors": "Jonathan Brokman, Sindhu Padakandla, Roman Vainshtein",
+          "abstract": "Vision-language-action (VLA) policies are vulnerable to adversarial patches, pixel perturbations, malicious instructions, and backdoor triggers. Attacks arising mid-execution are particularly dangerous, as they can induce irreversible physical damage. Existing defences face a trade-off: out-of-distribution (OOD) detectors can identify unseen threats, while supervised detectors recognise known attacks but require labelled data, maintenance, and deployment delays. We propose a unified detection framework operating in the policy's internal activation space, enabling immediate adaptation to newly observed attacks without training separate classifiers. Our few-shot approach builds on a mechanistic observation: within an OOD-sensitive subspace, activations exhibit largely random directions during clean execution, whereas attack onset induces directions that are consistent across episodes and tasks. The main result is a highly efficient OOD $\\rightarrow$ few-shot supervision detector. For practical use we propose to exploit this by dynamically identifying and storing attack-induced directions in a reusable bank, constructed from verified alerts without hand-labelled training data. Evaluations across VLA policies and attack types show that this bank substantially improves detection over the initial OOD baseline, achieving detection rates of 82--97\\%, while maintaining zero execution lag.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "attacks",
+          "context": "VLA",
+          "signal": "Adversarial Inputs",
+          "inTitle": true
+        },
+        {
+          "id": "2612.28982",
+          "title": "Generalized Mean Reflected Mass for Subspace-Aware Robot Motion and Impact Evaluation",
+          "authors": "Chaoyue Fei, Hafsa Nouhi, Gaoyuan Liu, Tom Lefebvre, Bram Vanderborght, Frederik Ostyn, Guillaume Crevecoeur, Greet Van de Perre",
+          "abstract": "Reflected mass is widely used to assess collision severity in physical human-robot interaction. Mean reflected mass (MRM) summarizes this quantity by averaging over the full three-dimensional translational space. In rank-deficient or constrained settings, however, unreachable or task-irrelevant directions can dominate this average, and unbounded reflected mass causes MRM to diverge. We propose generalized mean reflected mass (GMRM), a dimension-adaptive metric that averages reflected mass over the reachable or task-specified subspace; it recovers MRM in full-rank three-dimensional task spaces and admits closed-form expressions for one- and two-dimensional subspaces. At the all-zero configuration of a SCARA manipulator, where the translational Jacobian has rank 2, GMRM was finite at 1.04 kg, whereas MRM diverged; on a Franka Panda, GMRM optimization reduced reflected mass within the selected subspace while increasing it outside. Hardware experiments further showed that GMRM can support reflected-mass-based motion optimization and control. The results illustrate the importance of aligning the evaluation subspace with expected contact directions.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "interaction",
+          "context": "Robot",
+          "signal": "Impact Evaluation",
+          "inTitle": true
+        },
+        {
+          "id": "2612.29367",
+          "title": "DangerWorld for Safer Policy: Learning Safety-critical World Models for Safer Autonomous Driving Policies",
+          "authors": "Shuhong Zheng, Sushant Veer, Thomas Tian, Han Qi, Yulong Cao, Chaowei Xiao, Yan Wang, Igor Gilitschenski, Boris Ivanovic, Marco Pavone, Xinshuo Weng",
+          "abstract": "World models offer a scalable way to generate autonomous driving scenarios for policy training and evaluation. However, current world models are predominantly trained on safe driving clips and are therefore biased towards generating nominally safe future rollouts, even when the observed driving history indicates unsafe behavior in safety-critical scenarios. To address this, we present DangerWorld, a controllable safety-critical world model that can generate safe and unsafe driving futures conditioned on visual history, ego meta-action, and a desired safety label. Specifically, we first adapt a pretrained world model to a limited collection of real unsafe videos and use it to generate hazardous continuations from nominal driving histories, expanding the available safety-critical training data. We then combine the simulated unsafe videos with real safe videos to train the final model for controllable generation of safe and unsafe futures. Beyond simulating hazardous scenarios, DangerWorld provides a framework for evaluating and improving the safety of driving policies. Using our generated safety-critical driving videos, we curate an open-loop safety benchmark for evaluating the safety of driving policies, and derive a safety-critical training set with ego vehicle's recovery trajectories for policy fine-tuning. Comprehensive experiments demonstrate that fine-tuning on our curated safety-critical data substantially improves the safety of existing driving policies across both open-loop and closed-loop evaluation benchmarks, including a nearly 80% reduction in unsafe driving behaviors. Our project website is available at https://zsh2000.github.io/dangerworld/.",
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.CV",
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous Driving",
+          "signal": "Safer",
+          "inTitle": true
+        },
+        {
+          "id": "2612.27250",
+          "title": "Online Predictive Coding for Adaptive Shape Control of Soft Robots",
+          "authors": "Baljinder Singh Bal (CY, ETIS - UMR 8051, ENSEA), Muhammad Sunny Nazeer (CY, ETIS - UMR 8051, ENSEA), Alexandre Pitti (CY, ETIS - UMR 8051, ENSEA), Laura Cohen (CY, ETIS - UMR 8051, ENSEA), Lola Ca\\~namero (ETIS - UMR 8051, CY, CNRS, ENSEA), Cecilia Laschi",
+          "abstract": "Soft robots are well suited to tasks requiring adaptability and safe interaction, but their compliance introduces nonlinear effects that make modeling difficult. Therefore, they are typically controlled with data-driven methods trained offline on fixed data. Prior work has proposed online learning mechanisms to improve controllers without retraining the policy. Inspired by theories of adaptive behavior in biological systems, where prediction-error minimization can be cast as a free-energy-minimizing process, we propose the Predictive Coding Recurrent Neural Network with known Inputs (PC-RNN-I), a bio-inspired online learner that refines its predictions through repeated inference steps and precision learning. We demonstrate it on shape control with a cable-driven soft arm, showing that naively closing the loop around a learned recurrent policy degrades tracking below the open-loop policy itself, a failure not observed for the feedforward policies previously corrected this way, whereas an adaptive reference correction driven by online learners recovers and improves it without an additional offline training dataset. Furthermore, we benchmark recurrent and non-parametric online learners as adaptive forward models in open-and closed-loop tasks, including temporary faults. Our method achieves the lowest tracking error, thanks to its low prediction error and variance.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "interaction",
+          "context": "Robots",
+          "signal": "safe interaction",
+          "inTitle": false
+        },
+        {
+          "id": "2612.27750",
+          "title": "Touch to Trust: Checking Vision-Language Claims by Touch Before Acting in Glovebox Waste Sorting",
+          "authors": "Prathap Selvakumar",
+          "abstract": "A vision-language model (VLM) can name a container from a photo. It cannot see how heavy the container is, and behind an opaque or metal wall it cannot see what is inside. In a nuclear glovebox, a wrong guess can send free liquid to a solid-waste drum or crush a fragile container. We built a robot that treats each VLM statement as a claim to check. It tests the claim with cheap physical probes and hands the container to a human operator when it is still unsure. One particle belief over container type, contents, fill and mass takes in four kinds of evidence: the VLM, a capacitive fingertip that senses contents through the wall, a 3 cm lift that weighs the container, and a sideways shake that makes free liquid slosh. Placement uses an asymmetric Bayes rule with a reject option. Seventeen robots, each one component apart from another, run in MuJoCo on the same 400 held-out scenes, with claims from a real VLM (Qwen3-VL-8B) on rendered images, and are compared with exact paired tests. Most of the safety comes from a strict limit on the solid drum: a robot forced to act on every container drops from 16.5% to 2.0% unsafe endings. Checking the VLM is safer than believing it (1.25% vs 3.5% unsafe, p = 0.004), but it costs autonomy: 77.25% of containers are handed over, nearly all of them metal. The shake works through any wall and lifts the share sorted without help from 21% to 53.5%, including 88 of 200 metal containers. A tabular credit-assignment learner, Visual Causal-chain Bookmarking (VCBM), learns when to probe and where to place from a final score alone. It matches the hand-written rule with fewer tests, and it can learn what quantised raw sensor readings mean without a physics model (44.5% sorted). The sensors are simulated with the same measurement equations the estimator uses, so these accuracies are an upper bound.",
+          "categories": [
+            "cs.RO",
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robot",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.27881",
+          "title": "AutoGGO: LLM-Driven Auto Discovery of Guidance Graph for Lifelong Multi-Agent Path Finding",
+          "authors": "Yulun Zhang, Yimin Tang, Erdem B{\\i}y{\\i}k, Sven Koenig, Jiaoyang Li",
+          "abstract": "Multi-Agent Path Finding (MAPF) seeks collision-free paths from agents' starts to their goals. Lifelong MAPF (LMAPF) continuously assigns agents new goals upon reaching their current ones. Prior work shows that optimizing a \\emph{guidance graph} can mitigate congestion and improve throughput, measured in goals reached per timestep. A guidance graph is a directed weighted graph encoding moves in both directions and waits, with edge weights specifying action costs. Existing Guidance Graph Optimization (GGO) methods use evolutionary algorithms (EAs), treating the multi-robot system as a black box and optimizing edge weights through random mutation to maximize throughput. However, EA struggles in high dimensions, and optimized graphs lack explainability. We investigate large language models (LLMs) for automatically generating guidance graphs and ask three questions. (1) Can LLMs understand GGO and discover novel GGO methods that outperform the state of the art? (2) Can these methods transfer zero-shot to unseen larger graphs with similar topology? (3) Can LLMs discover explainable GGO methods that inform future GGO and LMAPF research? We present AutoGGO, a framework using LLMs to discover and test GGO methods that construct guidance graphs directly or iteratively refine them using LMAPF simulation feedback. The best LLM-discovered guidance graphs improve throughput over the state of the art on five of six maps, by up to 36.5\\%. One discovered warehouse method generalizes to larger warehouses with similar layouts, improving throughput by up to 24.0\\% over the state of the art. We summarize and discuss the key insights discovered by LLMs while designing these methods.",
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.RO"
+          ],
+          "kind": "cross",
+          "topic": "navigation",
+          "context": "Multi-Agent Path Finding",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.28116",
+          "title": "Transport-Aware Digital-Model based Distributed Control Approach for Job Shops with Autonomous Vehicles",
+          "authors": "Sabino Francesco Roselli, Andrea Somma, Alberto Petrillo, Stefania Santini, Teresa Murino",
+          "abstract": "In flexible manufacturing systems served by mobile vehicles, transport delays and congestion affect production scheduling. This paper extends the digital-model-driven Distributed Control Approach (DCA) for multi-job-shop scheduling to include autonomous vehicles transportation, whose collision-free paths are planned by an anytime multi-agent path finding algorithm, i.e. Anytime-Optimal Continuous-time Conflict-Based Search (AOC-CBS). The extended DCA-TA approach optimizes operations assignment based on machine load, as well as availability and location of vehicles for the transport. In simulation on two instances, DCA-TA reduces the makespan of DCA up to 11% when the fleet is the bottleneck, while deciding in about 0.1s per batch.",
+          "categories": [
+            "eess.SY",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Autonomous Vehicles",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.28275",
+          "title": "SuperServo: How Can Precise System 0 Empower System 2 for Robotics?",
+          "authors": "Jindou Jia, Tuo An, Kuangji Zuo, Zhuoyuan Yu, Jingliang Li, Bofan Lyu, Jiaqi Bai, Jiahua Dong, Jianfei Yang",
+          "abstract": "A foundation model such as Skydive (System 2) can plan robot actions from visual feedback without a separately trained visuomotor policy (System 1). What the model sees next depends on how accurately the low-level controller (System 0) executes its plan. Here we introduce SuperServo, which combines smooth trajectory planning with precise control to execute the decisions of a foundation model. The model plans a sequence of three-dimensional waypoints and can revise them as the scene changes. Between decisions, the controller tracks the trajectory and compensates for disturbances at 500 Hz. In simulation, SuperServo enables fast transfers, precision insertion, long-horizon manipulation, and disturbance rejection, as well as conveyor picking and dynamic obstacle avoidance. In socket placement, Skydive completes the task with one plan and takes 75% less time than with directional control. Under a 10 N lateral push, SuperServo reduces RMS tracking error on the same trajectory by 94% relative to computed torque control. These results suggest that precise execution can help foundation models carry out longer sequences of actions between decisions.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robotics",
+          "signal": "obstacle avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.28405",
+          "title": "Counterfactual Value-Guided Adversarial Training in Self-Play for Robust Autonomous Driving",
+          "authors": "Daniel Jost, Luca Paparusso, J\\\"org Wagner, Anna Rothenh\\\"ausler, Raghu Rajan, Joschka B\\\"odecker",
+          "abstract": "Driving policies trained in self-play can converge to behaviors that rely on overly cooperative patterns, causing them to fail in real-world testing, where surrounding agents are not controllable and move differently. We show that this effect is even more accentuated under comfort-constrained dynamics, as it rules out infeasible short-term evasive maneuvers. Adversarial training offers a direct mitigation, but rewarding an opponent for the protagonist's failures encourages overly aggressive behaviors, such as trivial crashing, which makes the protagonist overly conservative. We introduce Counterfactual Value-Guided Adversarial Training (CoVa), which rewards a co-trained driving adversary for the attributed drop in the protagonist's predicted return, while penalizing the adversary for actual collisions. We obtain an attributable learning signal by masking only the adversary from the protagonist's observation and comparing the critic's predictions with and without it. The resulting counterfactual value guidance is dense, pair-specific, and requires neither a differentiable simulator nor a privileged expert. An exploration reward additionally drives the adversary to force the protagonist into novel states with inaccurate value estimates. This expands the set of challenging scenarios, ensuring the adversary discovers a wide diversity of protagonist weaknesses. On held-out high-interaction WOMD scenes, CoVa cuts the at-fault collision rate of a comfort-constrained policy under IDM traffic from 34.5% to 9.5% while improving goal reaching, and it transfers to non-reactive log replay, unseen learned behaviors, and the interPlan long-tail benchmark. It also improves policies with unconstrained classic dynamics.",
+          "categories": [
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous Driving",
+          "signal": "collisions",
+          "inTitle": false
+        },
+        {
+          "id": "2612.28726",
+          "title": "RAC-Nav: Benchmarking and Improving Social Robot Navigation in Dynamic Human Environments",
+          "authors": "Mengyang Li, Shengmin Song, Youquan Liu, Wenhui Wei, Alan Liang, Yu Yang, Runnan Chen, Yuexin Ma",
+          "abstract": "Navigating among people requires reaching goals, avoiding pedestrians, and obeying spatial rules, yet arrival rates capture only the first. We introduce RAC-Nav (Reach, Avoid, Comply), combining a closed-loop benchmark (RAC-NavBench) with a real-time safety harness (RAC-Harness). RAC-NavBench spans 32 indoor, outdoor, and transitional scenes (1,701,012 m$^2$), 269 routes (15.8 km), and 1,614 PointGoal and vision-and-language navigation (VLN) episodes across three nested crowd loads. Evaluating 25 specialized policies, two open-source vision-language models, four frontier large language models (LLMs), and human teleoperation yields three findings on the paired subset. (I) Crowds collapse safe arrivals despite high compliance: with a local planner, frontier LLMs average 78.1% PointGoal and 61.7% VLN arrival in moderate crowds, yet only 21.1% and 12.5% arrive without robot-initiated contact (SafeSR), trailing human VLN (28.1%). (II) Delegation cuts API costs by up to 62% compared with discrete control yet lowers PointGoal SafeSR across all four models, whereas a 10 Hz predictive guard raises SafeSR without LLM calls. (III) Under blocking execution, pooled GPT-6.2 Astra SafeSR falls from 17.2% with simulation paused during inference to 6.3% in real time. Accordingly, RAC-Harness pairs asynchronous buffering with this guard without retraining, raising pooled SafeSR $5.2\\times$ to 32.8% in real time (28.1% VLN, matching observed human SafeSR), $2.7\\times$ to 46.9% paused, and real-time RAC-SR@80 from 4.7% to 25.0%. On quadruped and humanoid robots, it deploys directly, avoids pedestrians, and keeps moving during cloud calls. Safe social navigation thus requires evaluating arrival, avoidance, and compliance in real time while supervising local motion between decisions.",
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.28879",
+          "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+          "authors": "Zidong Wang, Bolun Wang, Zile Wang, Runjia Qian, Guanjie Chen, Fan Xie, Xiaoyang Tang, Yaokun Li, Yuhan Zhou, Xingyu Lai, Zeyu Lu, Xiangyuan Xue, Fan Wu, Yunyi Li, Zexiang Liu, Fei Kang, Mengyin An, Yaohui Wang, Wanli Ouyang, Yang Liu, Yangguang Li",
+          "abstract": "Robot manipulation requires precise motion and the ability to revise a plan when the scene changes or a motion fails. Vision-language-action (VLA) and world-action models (WAMs) learn short-horizon actions. Robot-use agents extend pretrained vision-language models (VLMs) to multi-turn control, often delegating perception and grasping to external modules or producing step-level actions with limited access to calibrated 3D geometry. We present \\textbf{Native-RUA}, an open-weight VLM post-trained to write executable Python subgoals from RGB views and robot state. The VLM localizes targets in 2D, and calibrated camera geometry lifts those points to 3D anchors for object-relative motion. Guarded execution returns fresh observations and structured receipts at subgoal completion or motion anomalies. State-versioned memory carries forward usable 3D anchors and marks older observations for refresh after the scene changes. We curate robot trajectories and train the VLM to use general robot primitives through continual pre-training, supervised fine-tuning (SFT), and iterative online reinforcement learning with consolidation SFT. Native-RUA-9B achieves 51.3\\% success on RoboDojo, 55.6\\% on randomized RoboTwin~2.0 scenes after clean-only training, and 84.4\\% mean success across LIBERO, LIBERO-PRO, and LIBERO-Plus. Physical dual-arm demonstrations show the runtime operating on calibrated hardware. Keywords: Robot-use-agent, Agentic embodied intelligence.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "interaction",
+          "context": "Robots",
+          "signal": "Guarded execution",
+          "inTitle": false
+        }
+      ]
+    }
+  ]
+}

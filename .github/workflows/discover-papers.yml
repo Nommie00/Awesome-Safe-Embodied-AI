@@ -1,0 +1,64 @@
+name: Discover arXiv papers
+
+on:
+  schedule:
+    - cron: '37 6 * * *' # 14:37 Asia/Shanghai, after the US midnight feed
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: update-research-index
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Fetch and filter arXiv announcements
+        run: |
+          python3 tools/build.py --check
+          python3 tools/discovery.py --apply
+          python3 tools/build.py
+      - name: Check the candidate feed and generated files
+        run: |
+          python3 tools/build.py --check
+          python3 -m unittest discover -s tests
+          python3 tools/check_links.py
+          node --check web/daily.js
+          git diff --check
+          git diff --exit-code -- data/catalog.json
+      - name: Publish only changed discovery files
+        id: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -- data/discovery.json README.md docs/index.html
+          if git diff --cached --quiet; then
+            echo "No new announcements."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh daily arXiv candidates"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: discover
+    if: needs.discover.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml

@@ -10,9 +10,11 @@ import unicodedata
 from urllib.parse import urlsplit, unquote
 
 if __package__:
+    from . import discovery
     from .benchmarks import validate_benchmarks, directory as benchmark_directory, summary as board_summary
     from .synthesis import guide, matrix, validate_synthesis
 else:
+    import discovery
     from benchmarks import validate_benchmarks, directory as benchmark_directory, summary as board_summary
     from synthesis import guide, matrix, validate_synthesis
 
@@ -208,7 +210,7 @@ keywords:
     return citation,cff,bibtex
 
 
-def website(data, counts, citation, index_bib):
+def website(data, counts, citation, index_bib, feed):
     cats, papers = data['categories'], data['papers']
     def read(name):
         return (ROOT / 'web' / name).read_text(encoding='utf-8')
@@ -222,12 +224,12 @@ def website(data, counts, citation, index_bib):
                      f'{escape(c["name"])}<span class="track"><i style="width:{width:.2f}%"></i></span>'
                      f'<b>{counts[i]}</b></a>')
     stats = [(len(papers),'papers'), (len(cats),'areas'), (len(data['resources']),'resources')]
-    payload = dict(data, matrix=matrix(data), papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
+    payload = dict(data, discovery=feed, matrix=matrix(data), papers=[dict(p,bib=bib(p),publishedBib=published_bib(p)) for p in papers])
     def facets(key):
         values = {v for p in papers for v in (p[key] if key=='methods' else [p[key]]) if v}
         return options((v,v) for v in sorted(values))
-    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css'),
-                  SCRIPT='\n'.join(read(f) for f in ('app.js','planner.js','updates.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
+    fields = dict(STYLE=read('style.css') + '\n' + read('planner.css') + '\n' + read('benchmarks.css') + '\n' + read('daily.css'),
+                  SCRIPT='\n'.join(read(f) for f in ('app.js','daily.js','planner.js','updates.js','benchmarks.js','synthesis.js')), ARM=read('arm.svg'),
                   VERSION=escape(data['version']), OWNER=escape(data['owner']), HANDLE=escape(data['handle']),
                   DATE=data['reviewed'], CITE=escape(citation), INDEXBIB=escape(index_bib), REPO=REPO, SITE=SITE, RELEASE=data['released'], CHART=''.join(chart),
                   COUNTS=''.join(f'<span><b>{n}</b> {label}</span>' for n,label in stats),
@@ -302,7 +304,11 @@ def outputs(data):
     citation,cff,index_bib=index_citations(data)
     yield 'CITATION.cff',cff
     yield 'docs/citation.bib',index_bib
-    yield 'docs/index.html', website(data,counts,citation,index_bib)
+    feed=json.loads(discovery.FILE.read_text(encoding='utf8'))
+    discovery.validate(feed)
+    feed['days']=discovery.pending(feed,data)
+    latest=feed['days'][0]
+    yield 'docs/index.html', website(data,counts,citation,index_bib,feed)
     yield 'docs/.nojekyll',''
     yield 'guide/benchmarks.md', benchmark_directory(data)
     yield 'guide/benchmarks-zh.md', benchmark_directory(data, True)
@@ -321,6 +327,9 @@ def outputs(data):
               'The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.',
               '[Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)',
               'Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.',
+              '## Daily arXiv discovery',
+              f'**[Browse candidates]({SITE}#daily)** · [每日论文]({SITE}#daily?lang=zh) · [Screening rules](guide/discovery.md)',
+              f'Latest announcement **{latest["date"]}** · {latest["scanned"]:,} items · {latest["eligible"]:,} new or cross-listed first versions · **{len(latest["papers"])} candidates**. These automated matches await review and are excluded from the curated paper count.',
               '## Benchmarks and leaderboards',
               '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
               f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',
@@ -415,6 +424,7 @@ def outputs(data):
                 items.append(f'- [{r["name"]}]({r["url"]}) — {r["summary"]}{extra}')
     yield 'guide/resources.md','\n\n'.join(items)
     intro=(ROOT/'web/index.html').read_text(encoding='utf8').split('<template id="intro">')[1].split('</template>')[0]
+    intro=intro.replace('<button class="textlink" id="open-daily">每日论文</button>', '[每日论文]('+SITE+'#daily?lang=zh)')
     intro=intro.replace('<button class="textlink" id="open-citation">引用本项目</button>', '[引用本项目](../README.md#citation)')
     intro=intro.replace('<button class="textlink" id="open-boards">评测基准与榜单</button>', '[评测基准与榜单](benchmarks-zh.md)')
     intro=intro.replace('<button class="textlink" id="open-plan">设计我的研究主线</button>', '[设计我的研究主线](planner.md)')

@@ -35,7 +35,7 @@ class FixedURL(HTTPRedirectHandler):
 
 
 def fetch(url):
-    req = Request(url, headers={'User-Agent':'Awesome-Safe-Embodied-AI/0.7 leaderboard check'})
+    req = Request(url, headers={'User-Agent':'Awesome-Safe-Embodied-AI/0.8 leaderboard check'})
     with build_opener(FixedURL()).open(req, timeout=20) as response:
         raw = response.read(2500001)
         check(response.status == 200 and len(raw) <= 2500000)

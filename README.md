@@ -4,13 +4,19 @@
 
 **[Explore the website](https://nommie00.github.io/Awesome-Safe-Embodied-AI/)** · [Benchmarks](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#benchmarks) · [Research planner](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#planner) · [中文导读](guide/zh.md) · [Cite this project](#citation)
 
-v0.7 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
+v0.8 · [Yue Duan](https://github.com/Nommie00) · Literature reviewed 2026-12-18
 
 Explore **100 unique papers** across **8 areas** and **25 resources**. The emphasis is physical safety, robot learning and safety-critical control. The index also follows hazards from language and vision models into planning and physical execution.
 
 [Offline HTML](docs/index.html) · [Resource index](guide/resources.md) · [arXiv BibTeX](guide/papers.bib) · [Published BibTeX](guide/published.bib) · [Contributing](CONTRIBUTING.md)
 
 Open the website or download the project and open `docs/index.html` locally. Pick a question or search by method, author or DOI. Select **+ Compare** on two or three papers across searches to inspect assumptions and experiments side by side. External sources need a connection.
+
+## Daily arXiv discovery
+
+**[Browse candidates](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily)** · [每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [Screening rules](guide/discovery.md)
+
+Latest announcement **2026-12-18** · 1,146 items · 756 new or cross-listed first versions · **15 candidates**. These automated matches await review and are excluded from the curated paper count.
 
 ## Benchmarks and leaderboards
 
@@ -128,7 +134,7 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.
 
-Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.7). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.7
+Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.8). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.8
 
 [Citation metadata](CITATION.cff) · [Download BibTeX](https://nommie00.github.io/Awesome-Safe-Embodied-AI/citation.bib)
 
@@ -137,9 +143,9 @@ Duan, Yue (2026). Awesome Safe Embodied AI (Version 0.7). GitHub. https://github
   author = {Duan, Yue},
   title = {Awesome Safe Embodied {AI}},
   year = {2026},
-  version = {0.7},
+  version = {0.8},
   howpublished = {GitHub research index},
-  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.7}
+  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v0.8}
 }
 ```
 

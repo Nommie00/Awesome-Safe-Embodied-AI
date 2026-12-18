@@ -1,6 +1,6 @@
 'use strict';
 const el = id => document.getElementById(id);
-const {papers, categories, resources, aliases, paths, synthesis, matrix, benchmarks} = JSON.parse(el('catalog').textContent);
+const {papers, categories, resources, aliases, paths, synthesis, matrix, benchmarks, discovery} = JSON.parse(el('catalog').textContent);
 const focusKey = new Map();
 for (const group of synthesis.groups) {
     el('focus').add(new Option(group.name[0],group.key));
@@ -252,6 +252,7 @@ function remember() {
 function save(section, paper='', push=false, compare=false) {
     if (push) remember();
     const params=filterParams();
+    if (section==='daily') daily.params(params);
     if (section==='benchmarks') boards.params(params);
     if (section==='research') {
         params.set('topic',topic);
@@ -268,6 +269,7 @@ function save(section, paper='', push=false, compare=false) {
 function restore(initial=false, keepSelection=false) {
     const [section,query]=parts();
     const params=new URLSearchParams(query);
+    if (section==='daily') daily.restore(params);
     if (section==='benchmarks') boards.restore(params);
     const p=byId.get(params.get('paper'));
     if (section==='research') {
@@ -367,6 +369,14 @@ el('modal').oncancel=e=>{e.preventDefault();closeDialog()};
 el('close').onclick=closeDialog;
 el('zh').onclick=()=>{
     openDialog(el('intro').innerHTML);
+    el('open-daily').onclick=()=>{
+        el('modal').close();
+        daily.restore(new URLSearchParams('lang=zh'));
+        save('daily','',true);
+        el('daily').scrollIntoView();
+        el('daily-search').focus({preventScroll:true});
+        remember();
+    };
     el('open-citation').onclick=()=>{
         el('modal').close();
         save('citation','',true);

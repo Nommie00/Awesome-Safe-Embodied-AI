@@ -2,6 +2,8 @@
 
 # 中文导读
 
+[每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · 查看按主题筛出的 arXiv 新稿、入选线索和摘要。
+
 [引用本项目](../README.md#citation) · 复制 BibTeX 或下载引用文件。引用研究结论时，请同时引用原论文。
 
 [评测基准与榜单](benchmarks-zh.md) · 按任务和安全目标选基准，查看官方来源及成绩，加入研究计划。
