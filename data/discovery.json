@@ -2,6 +2,12 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-20",
+      "scanned": 0,
+      "eligible": 0,
+      "papers": []
+    },
+    {
       "date": "2026-12-19",
       "scanned": 0,
       "eligible": 0,
