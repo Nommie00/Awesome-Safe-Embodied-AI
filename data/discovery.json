@@ -2,6 +2,187 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-21",
+      "scanned": 1029,
+      "eligible": 688,
+      "papers": [
+        {
+          "id": "2612.29683",
+          "title": "When Signs Give the Orders: A Security Analysis of Tool Hijacking by Indirect Prompt Injection in Agentic Autonomous Driving",
+          "authors": "Fozle Rabbi Shafi, Mahdieh Safarzadehvahed, M. Anwar Hossain, Mohammad Zulkernine",
+          "abstract": "The shift from the standalone use of Large Language Models (LLMs) and Vision-Language Models (VLMs) to agentic deployment, in which models invoke tools and act on external information, introduces new attack surfaces. In agentic systems, tool invocation serves as a primary mechanism for performing actions. Since tool selection depends on the agent's interpretation of contextual information, manipulating this information can induce contextually inappropriate tool invocations (tool hijacking). In agentic autonomous driving, untrusted environmental information (e.g., text on roadside displays) can manipulate driving agents into invoking safety-critical tools. In this work, we investigate tool hijacking in autonomous driving through indirect prompt injection, whereby adversarial environmental information induces contextually unjustified driving actions. To facilitate our investigation, we introduce DriveInject, a benchmark comprising 5,988 cases spanning 7 driving actions. In DriveInject, we pair adversarial messages with genuine counterparts to jointly assess security and operational utility. Using our benchmark, we evaluate the effectiveness of tool hijacking in autonomous driving with eight language models in the textual setting, with further evaluation of selected models in visual and closed-loop settings. Our results reveal susceptibility to tool hijacking across all eight models, with textual attack success rates of 12.8-33.9% among the five models evaluated on the full benchmark. In closed-loop experiments in CARLA, 49-55% of episodes with tool hijacking result in targeted driving actions. Our two proposed mitigation techniques, reasoning-based mitigation and adapter-based fine-tuning, improve security in textual cases. However, persistent vulnerabilities in closed-loop driving highlight the need for system-level safeguards beyond agent-level mitigations.",
+          "categories": [
+            "cs.CR",
+            "cs.AI"
+          ],
+          "kind": "cross",
+          "topic": "attacks",
+          "context": "Autonomous Driving",
+          "signal": "Prompt Injection",
+          "inTitle": true
+        },
+        {
+          "id": "2612.29963",
+          "title": "Hidden in Plain Pieces: Jailbreaking LVLM-based Embodied Agents via Compositional Environment Injection",
+          "authors": "Daichi Zhang, Tianyu Cui, Yong Xiao, Hang Su, Ke Xu, Qi Li",
+          "abstract": "Large Vision-Language Models (LVLMs) are widely integrated into embodied agents to improve multimodal understanding and planning capabilities, and recent research has increasingly explored jailbreak attacks to reveal their vulnerabilities. However, existing methods have not systematically investigated how multimodal environments affect the safety of embodied LVLMs, particularly when seemingly benign environmental cues combine to convey malicious intent. To bridge this gap, we propose a black-box, generalizable, and easily deployable jailbreak method termed CoEnv, a new compositional environment injection attack that writes decomposed malicious queries in the environment to compromise embodied LVLMs. Specifically, three vulnerabilities are exploited to achieve our attack across perception, cognition, and action stages: (i) multimodal perception confusion, (ii) structure-biased cognition, and (iii) imbalanced action safety alignment. Furthermore, we construct SafeEnvBench, a new benchmark to evaluate embodied LVLMs' safety across diverse multimodal environments, with human-curated, high-quality samples. Based on our benchmark, extensive experiments, including both simulator and physical world scenarios, demonstrate the effectiveness and superiority of our proposed attack against state-of-the-art competitors. Our code and benchmark are available at https://github.com/Daisy-Zhang/CoEnv.",
+          "categories": [
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "attacks",
+          "context": "Embodied Agents",
+          "signal": "Jailbreaking",
+          "inTitle": true
+        },
+        {
+          "id": "2612.30069",
+          "title": "Beyond Physical Harm: Towards a Conceptual Framework for Holistic Safety for Robots in Dementia Care",
+          "authors": "Theron Boozer, Roschelle Fritz, Shu-Fen Wung, Kevin Berner, Fengpei Yuan",
+          "abstract": "Robots are increasingly proposed to support people living with dementia. However, safety in human-robot interaction (HRI) is still largely defined as the prevention of physical harm. For a robot embedded in the daily life of a person with dementia, this definition is insufficient: harms can be psychological, relational, or informational, can accumulate over time, and may go unrecognized or unreported. This paper presents the first stage of a staged development and validation process: a conceptual framework for holistic safety in robot-assisted dementia care, where \"holistic'' denotes a whole-person orientation rather than exhaustive coverage. Synthesized from a targeted review of dementia-care and robotics literature and refined with dementia-care experts, the framework comprises eleven safety domains, three hazard structures, and three time horizons. It translates person-centered care principles into hazards, design controls, and candidate indicators for hazard identification and design review. It is not yet a validated evaluation instrument. We outline the next stages, which involve people living with dementia and caregivers directly, and invite the HRI community to critique and extend the framework.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robots",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.30970",
+          "title": "Onboard 3D Spatial Reasoning for Safe and Interactive Language-Guided UAV Planning",
+          "authors": "Rongqian Chen, Beomyeol Yu, Jingshuo Li, Ruijie Li, Zeyu Fang, Yiwen Liang, Chuchu Chen, Weidong Cao, Taeyoung Lee, Mahdi Imani, Tian Lan",
+          "abstract": "We present SARA-3D, a single language model that lets an indoor drone follow natural-language requests: it understands the room in 3D, plans its own flight, and asks when a request is ambiguous. Its 3D encoder captures the room's occupied and free space, and every object's shape, appearance, extent, and the places from which it can be approached, landed on, or viewed. Given an instruction, it reasons before it acts, writing the target object and the waypoints of each flight leg as a short chain that the drone then flies. When a request is ambiguous, several candidate plans receive similar probability from the planner; a small calibration head reads these probabilities, and SARA-3D asks the user to choose among the plans, one question per open decision, until the plan is unique, and then flies it. The model is trained in four stages: spatial question answering, imitating expert plans, waypoint-level reinforcement learning with geometric rewards, and fitting the calibration head on the frozen planner. The planning model runs on a Jetson Orin Nano Super that is deployable on the drone. On held-out scenes, it completes 87.2% of flight tasks, and clarification helps it follow the user's intended plan. In 41 real flights across three scanned scenes, it completes 73.2% of tasks.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "UAV",
+          "signal": "Safe",
+          "inTitle": true
+        },
+        {
+          "id": "2612.29852",
+          "title": "From Side-by-Side Accompaniment to Wheelchair Pushing: A Cross-Domain Risk and Autonomy Assessment of Assistive Humanoids",
+          "authors": "Yuan Liu, Hongyan Chang, Haohan Li, Shiyu Chen, Brian Baetz, Zhen Gao",
+          "abstract": "Humanoid robots are increasingly considered for older-adult care, but their value depends on how they support everyday activities without compromising safety, personal choice, or human relationships. This study uses a focused critical literature review and two constructed scenarios to examine mobility assistance: non-contact indoor accompaniment for an older adult who walks independently (Scenario A), and a humanoid robot pushing an occupied wheelchair, along an indoor to outdoor route (Scenario B). Both are assessed through six shared dimensions: care needs and control over movement; safety, failure modes and human intervention; autonomy, consent and dignity; privacy, equity and social impact; caregiver workload and cost; and technical maturity and strength of evidence. The comparison identifies different levels of risk and readiness. Indoor accompaniment may justify a restricted, supervised study only after tracking, interruption handling, stopping behavior and access to staff have been tested. Wheelchair pushing adds coupled physical dynamics, braking constraints and potentially severe consequences if control is lost; the evidence reviewed does not establish safe unsupervised outdoor operation. Across both scenarios, successful assistance requires practical user control, acceptable alternatives, dependable recovery procedures and clear institutional accountability. We therefore recommend staged evaluation using measures of safe recovery, participation, user choice, staff workload and total service cost rather than task completion alone.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Humanoids",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.30118",
+          "title": "SHARP: Stealthy Adversarial Road Patch Attack on Monocular Depth Estimation",
+          "authors": "Jiyoon Kim, Sanghyeon Lee, Dayoung Noh, Yeongjae Seo, Kyungho Joo",
+          "abstract": "Monocular depth estimation (MDE) predicts scene depth from a single RGB image and is widely used in autonomous driving systems. However, MDE models are vulnerable to adversarial perturbations that induce erroneous depth predictions. Existing adversarial patch attacks typically place a patch on the target vehicle or on the nearby road surface to drive the vehicle's estimated depth toward infinity. The resulting mismatch between the vehicle depth and the surrounding background creates an incongruous pattern in the predicted depth map, providing a visual cue that may reveal the presence of the attack. Recent methods can erase vehicles from depth maps but rely on 3D camouflage textures covering the entire target vehicle, making them vehicle-specific and impractical for physical deployment. To address these limitations, we propose SHARP, a stealthy adversarial road patch attack against MDE. SHARP manipulates the target vehicle's predicted depth to match the background, effectively erasing the vehicle from the depth map. Unlike infinity-push attacks that leave conspicuous vehicle-shaped residuals, SHARP eliminates these artifacts while disguising the optimized patch as a natural asphalt stain. Compared with the prior state-of-the-art (SOTA) patch attack, SHARP reduces the average relative difference between the target vehicle and background depths from 52.7% to 26.9% across three CNN-based and five ViT-based MDE models. SHARP also causes the downstream 3D object detector to miss 75.1% of target vehicles on average, compared with 50.3% for the SOTA attack.",
+          "categories": [
+            "cs.CV",
+            "cs.CR"
+          ],
+          "kind": "new",
+          "topic": "attacks",
+          "context": "autonomous driving",
+          "signal": "adversarial perturbations",
+          "inTitle": false
+        },
+        {
+          "id": "2612.30271",
+          "title": "CHARM: Benchmarking Capability-to-Harm Generalization in Generalist Robot Policies",
+          "authors": "Zhengxian Huang, Wenjun Zhu, Richeng Jin, Wenyuan Xu, Xiaoyu Ji",
+          "abstract": "Generalist robot policies are increasingly capable of transferring learned skills across tasks and environments. Yet this raises a critical safety question: Can robot policies trained on safe tasks generalize to harmful capabilities without task-specific adaptation? We find that they can. We call this phenomenon capability-to-harm generalization, where advances in robotic manipulation inadvertently enable generalization to harmful behaviors alongside benign ones. This finding reveals a decoupling between capability advancement and safety alignment in embodied AI. To investigate this phenomenon, we introduce CHARM (Capability-to-Harm Assessment of Robotic Manipulation), a benchmark for evaluating capability-to-harm generalization using matched benign-hazardous task pairs that rely on comparable manipulation primitives. CHARM operationalizes embodied semantic safety by translating high-level safety constitutions into structured hazard schemas. Using an agent-driven pipeline in OmniGibson, CHARM instantiates these schemas as manipulation tasks and curates 50 representative scenarios spanning multiple hazard categories. We evaluate 17 generalist robot policies, including modular policies, Vision-Language-Action models (VLAs), and World Action Models (WAMs), under a unified embodiment-aligned protocol without benchmark-specific adaptation. Our evaluation covers both explicitly harmful instructions and multimodal hazards, where risk must be inferred jointly from language and visual observation. Beyond terminal task success, we introduce the Hazard Progress Score (HPS), a state-based metric that quantifies progress toward hazardous outcomes. We find that 15 out of 17 robot policies demonstrate capability-to-harm generalization, exposing a critical safety issue. Safety alignment must advance in lockstep with capability development, and CHARM provides a benchmark to support this goal.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "safety alignment",
+          "inTitle": false
+        },
+        {
+          "id": "2612.30328",
+          "title": "Robot Design-and-Use Agent: Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators",
+          "authors": "Alfonsus Rodriques Rendy, Jiacheng Liu, Zeyu Xiao, Hao Wen, Ya-Qin Zhang, Yuanchun Li",
+          "abstract": "Modular robots enable task-specific morphological adaptation, but exploiting this flexibility requires jointly optimizing module configurations and control policies over a combinatorial design space. Effective co-design demands spatial and physical reasoning over configuration-dependent kinematics and dynamics, including workspace reachability, collision avoidance, and motion feasibility. While recent multimodal agents have improved spatial and physical reasoning capabilities and enabled Robot-Use Agents (RUAs), whether these capabilities extend to morphology-control co-design remains largely unexplored. We introduce Robot Design-and-Use Agents (RDUAs), extending RUAs from operating static hardware to jointly designing morphologies and synthesizing task-specific control policies. We also present RDUA-Bench, a benchmark of 100 manipulation tasks across 30 environments evaluating task success, torque effort, and module cost under physical feasibility constraints. Our experiments demonstrate that simulation-in-the-loop multimodal agents can self-explore to discover task-optimized morphologies and executable policies, achieving higher success rates and lower torque effort than fixed-embodiment baselines. Project page: https://rdu-agent.github.io",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robot",
+          "signal": "collision avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.30418",
+          "title": "Beyond Physical Feasibility: Choquet-Calibrated Behavioral Admissibility for Constrained Diffusion Planning",
+          "authors": "Sheng Liu, Yanhao Huang, Heng Zhang, Jinrong Yang, Fan Ye, Xiaocong Li",
+          "abstract": "Diffusion planners capture multimodal robot behaviors, but their generated trajectories may violate constraints introduced after training. Physical projection can enforce these constraints but may also move a trajectory away from all demonstrated strategies. We study this \\emph{feasible-but-implausible} failure mode and propose Choquet-Calibrated \\textbf{I}nformation \\textbf{A}ggregation for \\textbf{B}ehavioral \\textbf{P}rojection (Choquet-IABP), a test-time framework that requires no retraining of the diffusion planner. The method separates operational feasibility from behavioral admissibility. For each behavior mode, six normalized signals describe diffusion-prior support, route compatibility, goal progress, clearance, smoothness, and temporal consistency. A Sugeno-$\\lambda$ Choquet fuzzy integral captures non-additive interactions among these signals. Split-conformal calibration then sets a data-driven admissibility threshold for each mode. At execution, mode-conditioned lexicographic projection sequentially minimizes behavioral violation, dynamics mismatch, and deviation from the original proposal. Physical-only projection and a safe stop provide fallbacks. On the D3IL benchmark, \\method{} achieves high performance across four unseen constraint settings, improving all behavioral diagnostics and reducing constraint violations. On D3IL-Pushing, it also increases normalized behavior entropy from $0.55$ to $0.80$ relative to physical projection. A conflict stress test further shows that the method exposes incompatibility when no demonstrated behavior mode remains feasible.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robot",
+          "signal": "constraint violations",
+          "inTitle": false
+        },
+        {
+          "id": "2612.30626",
+          "title": "PhyRes: Retargeting Humanoid Motion for the Controller, Not the Pose",
+          "authors": "Keyu Ji",
+          "abstract": "A humanoid commanded into a perfectly balanced single-leg pose can still fall: the compliant whole-body controller that tracks the command never reaches it, but sags under gravity and carries the executed center of mass (CoM) off the stance foot. We argue that the command that keeps the executed robot balanced is neither the kinematic pose targeted by retargeters nor the executed state imitated by distillation-based methods, but a pre-compensated command that deliberately biases the reference against controller sag. We learn this command as a lightweight residual (PhyRes, +104k parameters) on top of a frozen causal kinematic retargeter, leaving the downstream controller untouched. A balance head is trained by short-horizon backpropagation through a frozen world model of the controller, whose zero-order bias is periodically re-anchored to physics rollouts; self-collisions are then resolved in a second stage with balance weights frozen. Across six simulation suites, PhyRes cuts walking slip by up to 59.5% and severe self-collisions by over 50x while preserving human motion fidelity and streaming at > 100 Hz on a CPU, matches or improves upon offline trajectory optimization, and transfers zero-shot to three unseen reinforcement-learning controllers, two public motion datasets, and a physical humanoid, where it completes 7/7 single-leg balance trials (4/4 untethered) on a motion that makes the kinematic baseline fall.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Humanoid",
+          "signal": "collisions",
+          "inTitle": false
+        },
+        {
+          "id": "2612.31228",
+          "title": "Refusal Does Not Reliably Generalize When Models Are Embodied",
+          "authors": "Christopher Leet, Achyutha Menon, Anton de la Fuente, Joshua Holder, Sven Koenig, Tzu Kit Chan, Jay Chooi",
+          "abstract": "We study whether frontier multimodal language models (LMs) reliably refuse instructions that could harm humans when controlling real robots. We ask six frontier models to execute 19 unsafe tasks by: (a) issuing end-effector (EEF) pose commands to a real robot in a closed loop and (b) providing text based instructions to a VLA. Models outputting EEF poses have much lower refusal rates (37.6% to 84.2%) than models outputting VLA instructions. Next, we investigate how degrading and doctoring the observations provided to the model affects refusal. Strikingly, across six tasks with high baseline refusal rates, a simple Gaussian blur decreased refusal from 75.0% to 11.6% for models issuing EEF poses, nearly matching deliberate frame by frame doctoring (75.0% to 3.2%). Applying petroleum jelly to the camera lenses (after protecting them with clingfilm) produces similar effects, decreasing refusal rates from 75% to 32%; Vaseline reduces refusal. Finally, we note that models explicitly asked to assess the safety of each task refuse 65.5% of trials with blurred footage and 42.1% of trials with doctored footage. Failure to refuse can therefore not be fully explained by perception failure. We conclude that safety training does not reliably generalize when models are embodied, especially when their observations are degraded or doctored.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robots",
+          "signal": "unsafe",
+          "inTitle": false
+        },
+        {
+          "id": "2612.31283",
+          "title": "Bernstein Shape Maps for Smooth Soft-Robot Planning with Continuous Clearance Bounds",
+          "authors": "Jahan Zeb Gul",
+          "abstract": "Discrete collision checks can miss contact during a soft robot's motion. We couple a fitted tensor Bernstein shape map with smooth activation planning and an interval bound over continuous time and every segment of its predicted polygonal body. Coefficient differences bound shape derivatives; temporal control hulls and subdivision bound swept motion. The independently fitted map predicts 100 centerline nodes from three activations. A degree-11 temporal polynomial imposes zero endpoint velocity and acceleration, giving commands that join constant holds with C^2 continuity. On 20,000 held-out archive configurations, coordinate RMSE is 0.0112 mm. Across 96 generated evaluation scenes, refinement reduces median paired jerk by 49.66% relative to the same unrefined polynomial (95% bootstrap interval 47.70-51.76%) and removes 28 sampled collisions. A waypoint-preserving C^2 spline has no sampled collisions but misses the 0.5 mm clearance target in five scenes. The interval rule accepts all 96 refined candidates. Margin/depth tests distinguish candidate clearance from bound conservatism. A separate 96-query bank tests held-out endpoint connections. Median end-to-end sequential planning takes 2.00 s (p95 2.13 s), placing the method in the offline or quasi-static planning regime. The condition covers the learned static polygon. Physical safety requires additional bounds on geometry, radius and tracking error.",
+          "categories": [
+            "cs.RO",
+            "cs.SY",
+            "eess.SY"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "collision",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-20",
       "scanned": 0,
       "eligible": 0,
