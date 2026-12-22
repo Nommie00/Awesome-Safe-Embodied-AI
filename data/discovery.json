@@ -2,6 +2,369 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-22",
+      "scanned": 2000,
+      "eligible": 1440,
+      "papers": [
+        {
+          "id": "2612.32391",
+          "title": "Anomaly detection using a lite PatchCore for mobile robotic industrial application",
+          "authors": "Lelio Lardon (CDE, LIS), Vincente Guis (LIS, SIIM), Eric Busvelle (CDE, LIS)",
+          "abstract": "This study presents an enhanced anomaly detection approach based on PatchCore, developed in the context of autonomous robotic inspection by Acwa Robotics. The proposed method is designed to run on embedded single board computer, drastically reducing memory usage while maintaining high detection performance. By integrating early stopping during coreset construction, multi-class unification and dimensionality reduction, our method compresses high-dimensional features and simplifies memory management. Experiments on the MVTec-AD datasets show an over 3% increase in AUROC instance score alongside a memory bank size reduction exceeding 98%. The approach also demonstrates robust performances under deteriorated conditions and on the VisA dataset.",
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "robotic",
+          "signal": "Anomaly detection",
+          "inTitle": true
+        },
+        {
+          "id": "2612.32543",
+          "title": "Sense What You Can't See: Learning Whole-Body Representations for Collision-Aware Manipulation",
+          "authors": "Jay Vakil, Amine Boubrit, Artemis Shaw, Ekshan Raj Verma, Sayak Ray, Ava Abderezaei, Anuj Pasricha, Carson Kohlbrenner, Caleb Escobedo, Nikolaus Correll, Alessandro Roncone",
+          "abstract": "Robots operating in cluttered and constrained environments must avoid collisions with their whole body, not just the gripper. Current learned manipulation policies rely on cameras to perceive their surroundings. Clutter and robot self-occlusion can obscure nearby obstacles from cameras, making it difficult to infer local geometry relative to the robot's body. Proximity sensors mounted across the robot's body measure nearby surface distances directly. We study when such sensing is needed for learned manipulation, and how much of it is needed. To this end, we introduce PC-ACT, a proximity-conditioned policy that adds whole-body proximity sensing to Action Chunking with Transformers (ACT). PC-ACT encodes each sensor's recent measurements with a shared, geometrically pretrained encoder, tags the result with the sensor's location on the robot, and fuses these tokens with camera images and joint states to predict collision-aware actions. Across ten simulated environments with obstacles hidden from the cameras, PC-ACT raises collision-free task success from 42.7% to 87.5% and reduces hazardous-contact exposure from 30.9% to 1.7%. In separate tasks with visible obstacles, the benefit vanishes, suggesting that proximity sensing primarily fills visual blind spots. Without retraining, the benefit persists across nine simulated time-of-flight sensor configurations at the same body sites and when sensing is restricted to the 16 wrist and forearm sensors, whereas 20 sensors spread evenly over the arm recover little of it. Inference-time interventions show that the policy depends on live proximity measurements and on the body site each one comes from.",
+          "categories": [
+            "cs.RO",
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robots",
+          "signal": "Collision",
+          "inTitle": true
+        },
+        {
+          "id": "2612.33755",
+          "title": "WalkHazard: A Benchmark for Sidewalk Hazard Reconstruction from Consumer Phone Captures",
+          "authors": "Nandi Yang, Zhizheng Liu, Liu Liu, Bolei Zhou",
+          "abstract": "Real-world sidewalks are full of hazards, such as lifted slabs, wide cracks, and broken pavement, which significantly affect the safety and comfort of walking pedestrians as well as micromobility vehicles including delivery robots and powered wheelchairs. Reconstructing and measuring these hazards is crucial for urban infrastructure inspection, accessibility compliance, and stress testing sidewalk robots in simulation. Survey-grade laser scanning can provide accurate reconstruction, but it is slow to deploy and process. Consumer phone captures offer a more accessible alternative, yet existing 3D reconstruction benchmarks average error over the whole scene without scoring the hazards. We introduce WalkHazard, a benchmark for sidewalk hazard reconstruction, consisting of twelve Los Angeles sites with 17 hazard spots, each scanned with a multi-station terrestrial laser scanner to provide ground truth. We capture the same spots using an iPhone and evaluate twelve reconstruction methods. We further propose a Hazard Index that scores whether a reconstruction recovers the hazards without false alarms, and a Traversal Success Rate that measures how a delivery robot fares on each reconstruction in simulation. Our findings show that current models lack consistent metric scale and accurate camera poses on sidewalks; with the phone's LiDAR scale and ARKit poses, the best multi-view models match the phone's LiDAR with fewer false alarms. However, even the best methods still find only about half of the laser-measured hazards, and geometry scores do not predict the robot's outcome at a given spot. Code and data will be released for future research.",
+          "categories": [
+            "cs.CV",
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robots",
+          "signal": "Hazard",
+          "inTitle": true
+        },
+        {
+          "id": "2612.34405",
+          "title": "CASTOR: Collision-Aware Sampling-based Trajectory Optimization with Replanning",
+          "authors": "Manh Cuong Nguyen, Duc Cuong Vu, Dinh Hieu Pham, Minh Nhat Vu",
+          "abstract": "Real-time motion planning for high-degree-of-freedom manipulators in changing environments requires collision avoidance, dynamic feasibility, and computational efficiency simultaneously. This paper presents \\emph{CASTOR}, a CPU-based motion planning framework that couples vector-accelerated sampling-based global planning (VAMP), {which checks collisions directly against point clouds,} with a {receding-horizon} jerk-constrained trajectory optimization (TO). The TO is built on a triple-integrator model with a hat-basis {jerk parameterization and uses the model's exact affine discretization, so the optimized states coincide with the executed reference; inter-sample bounds give margins under which the joint limits hold in continuous time, and the torque limits carry a margin for the feedback part of the controller. Collision avoidance is not imposed inside the TO: the optimized trajectory is checked against the point cloud with inflated robot spheres, and a detected collision triggers a jerk-limited stop and global replanning.} A waypoint stride {acts as a time scaling of the global path.} Experiments in simulation and on a 7-DoF humanoid manipulator arm {in dense point-cloud scenes show TO solve times well within the control period and smooth execution without collisions for static and added obstacles, while experiments with moving obstacles characterize the operating range of the reactive scheme.} The experimental videos are available at \\texttt{castor-demos.github.io}.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "manipulators",
+          "signal": "Collision",
+          "inTitle": true
+        },
+        {
+          "id": "2612.35051",
+          "title": "Preparing for Humanoid Robot Integration in Construction Sites: Autonomy, Operational Integration, and Safety Management",
+          "authors": "Sihoo Yoon, Kanghyeok Yang, Changbum Ryan Ahn, Namgyun Kim",
+          "abstract": "Rapid advances in physical AI and humanoid robotics are opening new possibilities for construction automation. Their integration into construction sites raises fundamental questions about industry preparedness. While previous studies have examined construction robot adoption and technical capabilities, limited evidence is available on how expectations regarding humanoid robots translate into site management arrangements. To this end, this study examined construction practitioner perspectives on humanoid robot autonomy, operational integration, and safety management. Six critical management dimensions were identified through a two-round expert review. Survey responses from 56 experienced construction practitioners were examined using descriptive, cross-tabulation, and exploratory subgroup analyses. The findings revealed that practitioners valued task flexibility while favoring clearly defined boundaries on autonomous decision-making. Practitioners distinguished stakeholder responsibilities for task assignment, coordination, emergency intervention, and restart authorization. They also emphasized workforce training, supporting infrastructure, and work-planning adjustments while generally favoring robots that adapt to existing construction processes. These findings were synthesized into six integrated management principles and a conceptual framework, whose application was illustrated through a hypothetical material handling and on-site transportation scenario. This study provides practitioner-based insights into how the construction industry and its jobsites need to evolve, what capabilities humanoid robots should possess, and how their autonomy, authority, and operations should be governed. The proposed framework integrates these considerations into task-specific operating arrangements to support the effective and safe integration of humanoid robots into construction practice.",
+          "categories": [
+            "cs.RO",
+            "cs.CY",
+            "cs.HC"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Humanoid",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.35137",
+          "title": "SafeRobo: Real-World Data for Training Generalist Robots in Safe Manipulation",
+          "authors": "Pengteng Li, Ruxue Wen, Xijie Wang, Xiqin Zhou, Dong Fan, Bowen Sun, Mingyang Yang, Hui Xiong",
+          "abstract": "Embodied foundation models are advancing rapidly, yet learning safe physical behavior remains constrained by the scarcity of large-scale real-world robot data that connect risk handling with task execution. We introduce SafeRobo, the first real-world safety dataset for robot manipulation. To establish a consistent basis for SafeRobo, we develop a manipulation safety framework that specifies the physical risks to address and the expected robot responses. SafeRobo comprises 500 hours of real-world manipulation data, organized into 38,148 complete trajectories across four robot platforms, covering bare-hand interference, hand-held-object interference, and non-target obstacle avoidance. These trajectories connect motion adjustment, stopping, and task resumption after clearance, preserving safety responses within complete, general manipulation. We then study how embodied foundation models learn from this safety experience through continued pretraining (CPT) followed by task-specific post-training. Real-robot experiments show improvements in safety responses and autonomous recovery alongside broad gains in task performance. We further examine how this safety experience generalizes to unfamiliar interference, downstream tasks, and different robot embodiments. SafeRobo CPT also supports safety adaptation with limited downstream safety data. Increasing training scale improves safety-constrained success and generalization, while studies of data diversity show further gains in scene generalization and cross-robot transfer. These findings guide the use and expansion of real-world safety data, providing a data foundation for training general-purpose robots that combine safe behavior with broad manipulation competence.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robots",
+          "signal": "Safe",
+          "inTitle": true
+        },
+        {
+          "id": "2612.35168",
+          "title": "When Visual Signals Fade: Detecting Failures in Vision-Language-Action Models",
+          "authors": "Xutao Wen, Qianyu Ye, Jingxi Lin, Kai Zhang, Weihao Zhao, Kunyang Lin, Ping Luo",
+          "abstract": "Vision-language-action (VLA) models demonstrate promising capabilities in robotic manipulation, but their actions can still lead to failures that are difficult to recover from. Timely failure detection in VLAs is therefore crucial for supporting prompt intervention and recovery. In this paper, we observe that failed executions tend to exhibit weaker visual signals and reduced directional alignment between visual-token updates and the architecture-specific overall attention update. Motivated by these observations, we propose a training-free diagnostic framework that detects failures by quantifying reductions in action-aligned visual signals. Specifically, we propose Visual Projection (VP), which jointly captures visual signal strength and the directional alignment of visual-token updates with the overall update at action-query positions. We then introduce Visual Signal Deficit (VSD), which measures standardized shortfalls in VP relative to successful references pooled across tasks for each policy-benchmark pair and aggregates them across execution steps into an episode-level failure score. Extensive experiments across multiple robotic benchmarks and VLA architectures demonstrate the effectiveness of our framework.",
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "Vision-Language-Action",
+          "signal": "Detecting Failures",
+          "inTitle": true
+        },
+        {
+          "id": "2612.31415",
+          "title": "Spatiotemporal Crash Prediction for Autonomous Vehicle Deployment: A Case Study in San Francisco",
+          "authors": "Chengpiao Huang, Nathan Weill, Bowen Fang, Kaizheng Wang, Xuan Di",
+          "abstract": "Autonomous vehicle (AV) crash records remain sparse, making it challenging to predict the spatial distribution of AV crashes across urban areas. We develop a predictive framework that leverages the more extensive human-driven vehicle (HV) crash records to estimate AV crash counts at the zone level. It jointly models HV and AV crash counts using Poisson distributions with a shared zone- and time-dependent baseline, scaled by their respective fleet mileages. A covariate-dependent multiplier captures spatial variation in the relationship between AV and HV crashes. By profiling out the shared baseline, we reduce parameter estimation to a convex optimization problem. We evaluate the model on crashes reported under California's autonomous testing permits across 65 zones in San Francisco using temporal holdouts and geospatial splits, the latter serving as a proxy for cross-city transfer to regions with no observed AV crashes. The model achieves consistent predictive performance in ranking zones by AV crash counts, while absolute-count accuracy varies across years and spatial configurations. HV crash records provide substantial predictive information, with additional geographic covariates improving performance in some settings. Given the limited availability of fine-grained vehicle exposure data, we focus on predicting AV crash counts rather than estimating the relative per-mile crash risk of AVs and HVs.",
+          "categories": [
+            "stat.AP",
+            "cs.LG",
+            "stat.ML"
+          ],
+          "kind": "cross",
+          "topic": "navigation",
+          "context": "Autonomous Vehicle",
+          "signal": "crash risk",
+          "inTitle": false
+        },
+        {
+          "id": "2612.31680",
+          "title": "Can NVIDIA Alpamayo2-Edge-Robotics Replace Nav2? Lessons from Testing a Vision-Language-Action Model for Indoor Navigation",
+          "authors": "Pablo Valle, Paola Roggero, Julio Sebastian Zevallos, Miren Illarramendi, Shaukat Ali, Aitor Arrieta",
+          "abstract": "Vision-Language-Action (VLA) models aim to guide autonomous robots directly from RGB observations and natural-language instructions without requiring prebuilt maps. NVIDIA recently introduced Alpamayo 2 Edge for Robotics and reported strong results on indoor route-following and object-goal navigation benchmarks. However, independent closed-loop evaluations comparing foundation VLA navigation against conventional modular stacks in realistic robotic setups remain limited. To this end, this paper presents an empirical comparison of zero-shot Alpamayo, Alpamayo wrapped with a reactive LiDAR safety shield (Alpamayo + shield), and a modular ROS 2 Nav2 baseline across two legged robots (the Unitree G1 humanoid and the Unitree Go2 quadruped), two simulators (MuJoCo and NVIDIA IsaacSim), two reconstructed buildings, six routes, and five unmapped obstacle scenarios across 540 closed-loop simulations, including 360 default-camera runs and 180 G1 camera-configuration runs. Under default cameras and a 0.60m collision-free criterion, Nav2 achieved 76.7% success with zero falls, whereas Alpamayo reached 6.7% and collided in 70.8% of runs. Adding Nav2's reactive LiDAR shield worsened results, dropping success to 4.2% while increasing collisions and falls. Matching the G1 camera to Alpamayo's benchmark setup raised success from 8.3% to 43.3%, still below Nav2 (70.0%), and relaxing the arrival radius up to 5.0m showed the same conclusions. These results favor modular navigation for the mapped indoor routes evaluated and demonstrate how aggregate success rates can conceal regressions, physical collisions, and sensitivity to deployment configurations.",
+          "categories": [
+            "cs.RO",
+            "cs.SE"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robotics",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.32090",
+          "title": "DANCER: Learning Agile Visual Flight through Clutter",
+          "authors": "Xin Guan, Yuanli Feng, Shengyang Wang, Xian Wang, Fanxing Li, Chengcheng Zhao, Jiming Chen, Shuo Li",
+          "abstract": "Maintaining dynamically feasible high-speed flight with reliable obstacle avoidance remains challenging for vision-based quadrotor navigation under limited onboard sensing. We present DANCER, a single-stage differentiable reinforcement learning framework for agile flight in clutter. A multimodal context estimator jointly estimates velocity and infers latent context from state and depth-image histories, helping the actor mitigate local trapping under partial observability. To improve dynamic feasibility, a flatness-based regularizer incorporates thrust and body rate limits into point-mass policy training and applies adaptive soft penalties to their violations. A field-of-view-inspired look-ahead loss encourages earlier lateral maneuvers, enabling more efficient high-speed avoidance. Ablation studies demonstrate the contributions of temporal context, feasibility regularization, and the avoidance loss. In simulation, DANCER achieves competitive success rates and flight speeds compared with four state-of-the-art methods in challenging, unseen cluttered environments. Real-world experiments demonstrate zero-shot sim-to-real transfer and agile navigation through clutter, with recovery from local trapping and peak speeds up to 9.4 m/s. A video of the experiments is available at https://youtu.be/JRxS7zc3HPY.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "quadrotor",
+          "signal": "obstacle avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.32763",
+          "title": "Multi-Agent Routing and Scheduling: Mitigating the Combinatorial Complexity of Route-Dependent and Disjunctive Constraints",
+          "authors": "Dhananjay Tiwari, Srinivasa Salapaka",
+          "abstract": "Multi-agent transportation planning requires jointly selecting routes and schedules subject to travel-time bounds and temporal separation at shared resources. Enforcing travel-time bounds on unselected routes can create artificial infeasibility. Alternative traversal orders at shared resources give rise to disconnected feasible regions that hinder continuous optimization. To address both challenges, we extend the Parameterized Sequential Decision-Making (Para-SDM) framework based on the maximum entropy principle (MEP). We introduce stage-wise auxiliary speeds with route-independent bounds and penalize discrepancies between scheduled and speed-implied travel times at each transition. When these penalties vanish along a selected route, the original travel-time bounds hold. The additive penalties enable Bellman-type recursions to aggregate costs and compute exact objective gradients under the Markov routing model without explicitly enumerating exponentially many trajectories. An annealing-dependent relaxation connects regions corresponding to alternative traversal orders during exploration and progressively restores the original separation requirements. We use MEP-derived visitation probabilities to prune pairwise separation constraints at nodes that two agents are unlikely to share. A control barrier function - control Lyapunov function (CBF-CLF) optimizer solves the resulting sequence of continuous optimization problems. Experiments show travel times comparable to those obtained with Gurobi's mixed-integer linear programming solver. On moderate to large instances where Gurobi returned no solution under the tested conditions, our method reduced total travel time by approximately $6\\%-26\\%$ relative to sequential routing and scheduling heuristics. Within the same MEP framework, it achieved up to a $10\\times$ speedup over SLSQP and solved larger instances where SLSQP failed.",
+          "categories": [
+            "eess.SY",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "control barrier function",
+          "signal": "control barrier function",
+          "inTitle": false
+        },
+        {
+          "id": "2612.33196",
+          "title": "Integrity Monitoring for GNSS Precise Positioning with Ambiguity Resolution",
+          "authors": "Shizhuang Wang, Yuhang Gong, Jiaju Wang, Xingqun Zhan",
+          "abstract": "Carrier-phase integer ambiguity resolution is crucial for achieving rapid and precise positioning with global navigation satellite systems (GNSS). However, GNSS precise positioning with ambiguity resolution may produce hazardously large position errors due to measurement faults and incorrect ambiguity fixes. To ensure navigation integrity for safety-critical applications such as advanced air mobility and autonomous driving, we propose the first integrity monitoring approach for GNSS precise positioning that rigorously protects against both threats simultaneously. Two challenges that were not addressed in prior studies are identified: (a) the probability density of measurement faults is unknown, and (b) the occurrence of measurement faults affects the probability of incorrect ambiguity fixing. In response, the proposed approach introduces a dual-layer multiple hypothesis solution separation (DL-MHSS) scheme, where the first-layer hypotheses are associated with measurement faults and the second-layer hypotheses correspond to incorrect-fix events of each fault-tolerant solution. Ambiguities are fixed using integer bootstrapping, so that the probabilities of the second-layer events are available in closed form. This scheme enables fault detection based on solution separation and a rigorous evaluation of protection levels, which requires neither the distribution of measurement faults nor the assumption on the probability of incorrect-fix events. Also, partial ambiguity resolution is considered to improve the integrity performance. Illustrative examples demonstrate the effectiveness of the proposed approach and show that enabling ambiguity resolution benefits navigation accuracy and integrity performance.",
+          "categories": [
+            "cs.RO",
+            "stat.AP"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "autonomous driving",
+          "signal": "fault-tolerant",
+          "inTitle": false
+        },
+        {
+          "id": "2612.33252",
+          "title": "Certified Exciting Trajectories to Identify the Limbs of a Full-Size Humanoid for Sim-to-Real Imitation",
+          "authors": "Constant Roux, Mathias Gatineau, Vincent Bonnet, Thomas Flayols, Olivier Stasse, Philippe Sou\\`eres",
+          "abstract": "Humanoid policies are often trained with the manufacturer's (CAD) model, which differs from the robot. Classical exciting trajectories fix the duration and optimize a global criterion. We instead bound the accuracy and the coupling of each parameter, and the duration becomes the result. We minimize it by column generation over brief collision-free minimum-time motions. The certificate is checked before the experiment, for a rigid model and a reference noise. On a simulated Unitree H1-2, certified trajectories last 74 s for an arm and 24 s for the legs, at most half as long as literature designs, even with the same prior on the products of inertia of the legs. On the robot, a leg design that misses the coupling bound gives a model about 20% worse, while one that meets the certificate predicts as well as ours from a longer motion. Our identified model, with flexible joints and load-dependent friction, divides the torque error of the CAD model by four on the arm and two on the legs on exciting motions. Over 60 robot runs, imitation policies trained with a model identified this way rather than the CAD one drift less, track the base velocity better and use less mechanical work. Their joint angle errors grow by at most 0.2 degrees. Under the same generic randomization, the effort and base velocity gains remain. For each of the 14 measures, the identified simulator is closer to the robot in at least two thirds of the runs. Model and code: https://gepetto.github.io/robot-motion/certified-sysid/",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Humanoid",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.33497",
+          "title": "PF-MPPI: A Sampling-Based Framework for Obstacle-Aware Target-Tracking in Cluttered Environments",
+          "authors": "Marcelo Jacinto, Jo\\~ao B. Pinto, Ravi Regalo, Rita Cunha",
+          "abstract": "Autonomous aerial target tracking in cluttered environments is challenging due to the need to balance real-time, perception-aware trajectory generation objectives with complex obstacle avoidance constraints under target motion uncertainty. To address this problem, we propose a sampling-based architecture that integrates a particle filter (PF) with a model predictive path integral (MPPI) controller for target motion prediction and visibility-aware target following. By incorporating an obstacle-aware target motion model with speed-dependent direction uncertainty, the method replaces a single deterministic target trajectory with a set of particle-based hypotheses for the target's state, from which collision-free predictions are sampled. An expected tracking cost is then computed by evaluating candidate MPPI rollouts against the trajectories derived from the top-weighted filter particles. The controller jointly optimizes for tracking, safety, visibility, and motion smoothness objectives. The proposed algorithm is implemented using JAX for GPU-accelerated execution and is compared with state-of-the-art alternatives through high-fidelity simulations using NVIDIA Isaac Sim with Pegasus Simulator. Finally, indoor flight experiments in a motion capture (MOCAP) arena with a real quadrotor further demonstrate the effectiveness of the proposed framework.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "quadrotor",
+          "signal": "obstacle avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.33748",
+          "title": "Parallel Disassembly Planning via Lazy Multi-Heuristic Search",
+          "authors": "Yorai Shaoul",
+          "abstract": "Computing collision-free assembly orders and motions from a 3D CAD model is a foundational problem across autonomous robotic assembly, design verification, and manufacturing process planning. Despite its importance, existing approaches to this joint combinatorial and geometric planning problem remain largely impractical due to prohibitive runtimes or a lack of completeness and collision-free guarantees. Consequently, downstream robotic and manufacturing workflows still rely on manually specified precedence graphs, solving only a subset---or sometimes none---of the full problem computationally. To bridge this gap, we present Parallel Disassembly Planning (PDP), an algorithm that efficiently computes collision-free assembly sequences and motions from CAD via assembly by disassembly. PDP efficiently explores the vast search space spanning discrete part orderings and 6-DoF motions through tight clearances, by dynamically focusing exploration at both levels. At the combinatorial high level, PDP focuses compute on promising parts by dispatching prioritized batches of candidate extractions in parallel, exploiting obstacle monotonicity to commit all valid removals per batch. At the geometric low level, PDP focuses single-part planning via lazy multi-heuristic graph search, adaptively steering expansions toward productive exterior goals and validating collisions only along promising paths. PDP is provably resolution complete, and on a new 69-assembly benchmark of robotics and aerospace mechanisms up to 201 parts, it solves 74.9% of trials within 5 seconds---versus 14.0% for the strongest baseline at that time. Visit https://parallel-disassembly-planning.github.io for demonstrations.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "robotic",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.33888",
+          "title": "ConRobo-Nav: A Quadruped Robot Navigation System for Construction Sites via End-to-End Reinforcement Learning",
+          "authors": "Qi Yin, Meida Chen, Yangming Shi",
+          "abstract": "The construction industry is facing a severe labor shortage, and robotic automation systems are increasingly being deployed to support construction tasks. However, most existing robotic navigation systems in construction environments rely on manually designed modular pipelines, where each component is developed independently. Errors introduced by earlier modules are difficult to compensate for in subsequent modules, which ultimately degrades overall navigation performance. In this paper, we propose a perception-to-command end-to-end navigation framework for quadruped robots on complex construction sites that directly maps camera observations to a navigation policy. The framework is trained using a two-stage reinforcement learning approach. In the first stage, a low-level locomotion controller is trained to achieve robust traversal over rough construction terrains. In the second stage, a high-level controller is trained using only visual inputs to output velocity commands that guide the pretrained locomotion controller for goal-directed navigation and obstacle avoidance. We compared our end-to-end navigation system with a modular baseline and our proposed method improved the success rate from 67.00% to 76.50%.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Quadruped",
+          "signal": "obstacle avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.33998",
+          "title": "Where Thought Meets the World: Anatomy of Embodied Agent Harnesses",
+          "authors": "Runyang Xia, Ziyi Zhang, Zihan Zhang, Linan Yue, Huirui Xu, Can Xie, Yizhi Wang, Yichen Xiao, Weibo Gao, Qisheng Su, Dongnan Gui, Zubin Zheng, Chenlong Yin, Shijie Lian, Bin Yu, Yao Zhang, Haishan Liu, Junli Ren, Shuo Tao, Yun Lin, Qiuzhi Liu, Kai Hu, Zhirui Zhang, Shimin Di, Lei Feng, Dengbao Wang, Jingdong Wang, Kai Chen, Yichao Du, Shuo Ren, Jiajun Zhang, Min-Ling Zhang",
+          "abstract": "Foundation models, including language, vision-language, visuomotor, and world-action models, have substantially expanded the capabilities of robotic systems. However, translating conditional model predictions into reliable physical operation depends on the surrounding runtime system, which we refer to as the embodied agent harness. Unlike purely digital agent harnesses in discrete, largely reversible software environments, embodied harnesses mediate interaction with the physical world under continuous dynamics, partial observability, embodiment heterogeneity, and irreversible risks. Yet the runtime mechanisms that support embodied agents remain fragmented across robotic pipelines and implementation appendices, without a unified architectural perspective. This work establishes the embodied agent harness as a first-class architectural research object and develops a closed-loop analytical framework linking deliberative reasoning with low-level control. Building on this framework, we decompose the design space around three fundamental gaps: the grounding, continuity, and experience gaps. We examine how harnesses bind model intent to action--perception contracts across sim--real backends, sustain stateful multi-timescale execution with failure recovery, and turn episodic memory into runtime adaptation and continual data flywheels. We further synthesize multidimensional evaluation metrics and examine existing benchmark coverage, identifying persistent limitations in disentangling model and harness contributions to closed-loop performance. Even as foundation models advance, moving generalist robots from resettable laboratory trials to dependable long-term deployment remains a system-level challenge that depends on model--harness co-evolution with verifiable safety and evidence-grounded adaptation.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "Embodied Agent",
+          "signal": "failure recovery",
+          "inTitle": false
+        },
+        {
+          "id": "2612.34088",
+          "title": "Stable but Wrong: Revisiting Flow Matching Uncertainty in Autonomous Driving",
+          "authors": "Zhiguo Zhao",
+          "abstract": "A generative driving planner can repeatedly propose the same unsafe maneuver. What can a single generation trace tell us about this risk? We show that equivalent representations can reverse the correlation between velocity variation and predictive dispersion. Even a complete trace incurs a minimax error of 29.29% for rank identification in a Gaussian family, where one directional derivative resolves the ambiguity. We recover representation-invariant prediction revisions and differentiate a physical safety margin to estimate local violation probability. At matched clearances in 798 nuPlan scenes, the Jacobian estimator reduces Brier loss from 0.2186 with a fixed scale to 0.1932. Across 35,154 open-loop decisions it reduces overlap with logged traffic by 9.76% relative to FM-Unc. In closed-loop NAVTEST simulations with fine-tuned four-step flow matching, it reduces new-contact rates by 13.36% with logged traffic and 14.87% with follower response.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous Driving",
+          "signal": "unsafe",
+          "inTitle": false
+        },
+        {
+          "id": "2612.34149",
+          "title": "DriveCache: On-Board Compute Caching for Scalable Vehicular Edge Computing Networks",
+          "authors": "Suvarthi Sarkar, Aditya Gupta, Salil Kashyap, Aryabartta Sahu",
+          "abstract": "The growing demand for autonomous vehicles (AVs) has led to a surge in real-time sensor data. This demands high computational power for safe navigation. Vehicular edge computing (VEC) enables AVs to offload such computational tasks to roadside base stations (BSs), but frequent redundant processing of similar scenes unnecessarily increases latency, energy use, and limits scalability. This paper proposes \\textit{DriveCache}, a compute caching-enabled framework that performs on-board computational reuse in AVs. Unlike traditional methods of compute caching, where caching occurs only at the BS, \\textit{DriveCache} introduces a lightweight profile-based similarity-matching module on the vehicle. Each AV pre-downloads video data and the corresponding perception outputs for to-be-travelled routes if not cached. During travel, the AV compares real-time frames with pre-downloaded frames indexed by location and direction. Similar frames reuse pre-downloaded results, while dissimilar ones are sent to the BS for YOLO-based object detection and depth estimation. This approach reduces redundant offloading, is computationally efficient, requires minimal on-board processing resources, and lowers average latency and energy consumption. It also improves BS scalability by reducing the request load from AVs, making it a practical, low-overhead, and easily deployable enhancement to existing VEC systems. Based on our experiments on a real-world testbed, \\textit{DriveCache} reduces overall mean latency by 66.26-78.22\\% and increases the scalability of BS bandwidth and processing by 3.94-6.75 times compared to vanilla VEC without AV-side caching and pre-processing across diverse road and traffic scenarios.",
+          "categories": [
+            "cs.DC",
+            "cs.CV",
+            "cs.LG"
+          ],
+          "kind": "cross",
+          "topic": "navigation",
+          "context": "autonomous vehicles",
+          "signal": "safe navigation",
+          "inTitle": false
+        },
+        {
+          "id": "2612.34237",
+          "title": "Embodied Interaction Harness: A Real-Time Runtime for Multimodal Human-Robot Interaction",
+          "authors": "Yunfei Liu, Youqiang Gui, Yu Li",
+          "abstract": "Real-world social robotics is inherently multimodal, asynchronous, and interruptible. Robots must be capable of perceiving and interpreting human behaviors through visual and auditory channels, promptly providing appropriate verbal and physical feedback. On the human side, users can speak over the robot, reference new objects, or trigger safety protocols at any time, and these interactions may occur in multiple iterative loops. Existing embodied robots still focus on manipulation or co-speech motion generation, and interaction with humans remains underexplored. We propose EIH (Embodied Interaction Harness), a full-dulplex real-time runtime that transforms multimodal sensor streams into typed events, enacts rapid reflex policies with explicit safety and recovery mechanisms, synchronizes speech with motion, and records replayable interaction traces. EIH unifies a voice gateway, visual event sources, and actuators via a shared message bus. On a physical humanoid, session traces compare barge-in halt and recovery against a turn-based control that forbids mid-utterance cancel; matched scripts ablate visual-event commits and the slow deliberation path. We also propose a training-free motion realizer that produces semantically rich, speech-aligned co-speech motion and follows instructions; the system supports plug-and-play modules. Experiments show gains in interaction fluency and robustness, with co-speech motion on the same humanoid.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Human-Robot",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.34399",
+          "title": "Benchmarking Multimodal-Language Models for Autonomous Driving in Real-World Conditions",
+          "authors": "Daniel Feijoo, Paula Garrido-Mellado, Marcelo Sanchez, Alvaro Garcia, Marcos V. Conde",
+          "abstract": "Cameras are a primary perception source in autonomous driving (AD), yet their physical limitations can produce degraded images that compromise the robustness of downstream decision-making and planning. This paper studies the robustness of Vision-Language Models (VLMs) to realistic camera degradations in AD. To this end, we propose a novel data collection methodology based on a synchronized double-rig camera system that records the same scene simultaneously with a clean and a degraded camera, the latter subject to controlled vibration and exposure changes. With this system, we gather 4481 pairs of clean and degraded driving clips, labelled by large-capacity VLMs through a pipeline aligned with human annotation, which constitute our \\textbf{MEIGA} dataset, covering 10 driving tasks ranging from object existence to hazard detection. Using MEIGA, we benchmark 16 VLMs, from small models to large-capacity ones, and show that all of them degrade on corrupted inputs. Finally, we show that small VLMs finetuned on MEIGA match or surpass large VLMs, and that training on a mixture of clean, synthetic and real degraded data yields the best results on degraded clips. Code and dataset at https://cidautai.github.io/MEIGA.",
+          "categories": [
+            "cs.CV",
+            "cs.AI",
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Autonomous Driving",
+          "signal": "hazard detection",
+          "inTitle": false
+        },
+        {
+          "id": "2612.34551",
+          "title": "GWO-SVPIO: STL-Guided Grey Wolf Noise Adaptation for Quadruped Locomotion",
+          "authors": "Mohsen Omidi, Bryan Duggan, Maria Chiara Leva, Brian Vaughan",
+          "abstract": "Safe quadruped locomotion on uncertain terrain requires online adaptation of stochastic exploration without driving the robot toward unsafe states. We present GWO-SVPIO, an STL-guided adaptive exploration framework that tunes the action-noise variance $\\sigma^2$ applied around a fixed locomotion policy, using Signal Temporal Logic (STL) robustness as the fitness signal. A Grey Wolf Optimizer (GWO) provides a lightweight, gradient-free instantiation; the framework is optimizer-agnostic and drops onto existing sampling-based controllers without redesign. In simulation on the ANYmal-C quadruped (NVIDIA Newton, 500 scenarios per terrain), GWO-SVPIO achieves mean STL robustness $\\bar\\rho = +0.140$, $+0.238$, $+0.007$, and $-0.627$ on flat, rough, slope, and slippery terrain, with satisfaction rates of 70.6%, 100%, 73.4%, and 0%. The slippery condition ($\\mu = 0.15$) remains unsatisfied by all tested methods, but GWO-SVPIO degrades most gracefully. We distil the GWO expert into a 55,681-parameter network that predicts $\\sigma^{*2}$ with $R^2 = 0.62$ in 0.12ms on an L40S GPU. On a real Unitree Go2 Air, a command-level deployment over 60 flat-ground trials walks 12.9% farther than the MPPI/Pure-Policy analogue and 6.4% farther than ColoredMPPI while preserving body-height and tilt margins.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Quadruped",
+          "signal": "Safe",
+          "inTitle": false
+        },
+        {
+          "id": "2612.34715",
+          "title": "Do World Models Help Vision Language Models Anticipate Driving Risks",
+          "authors": "Han Qi, Wenhao Ding, Shuhong Zheng, Chaowei Xiao, Xinshuo Weng, Boris Ivanovic, Marco Pavone, Heng Yang, Sushant Veer",
+          "abstract": "Anticipating hazards gives autonomous vehicles time to respond and requires both semantic scene understanding and prediction of how interactions may evolve. Vision-language models (VLMs) offer semantic reasoning, while world models (WMs) learn to predict future observations or representations. We investigate whether combining these capabilities improves driving safety assessment and which predictive representations are most useful. Our study covers a broad range of WMs, including generative, like Cosmos Predict and Vista, and representation-predictive models, such as VJEPA-2. In our experiments, where we predict whether a safety critical scenario will occur or not using only pre-event observations on the Nexar dashcam dataset, we show that predictive features contributed by WMs improve safety assessment across all evaluated WM-VLM pairings. This benefit also transfers beyond the training dataset to unseen datasets. Our exploration of the design space to combine VLMs and WMs revealed that a simple latent-token concatenation achieves performance comparable to image-space conditioning and supports natural-language safety explanations. WM features improve F1 by 5.2-24.3 percentage points over matched VLM-only baselines across all nine WM-VLM pairings. Cosmos Predict + Qwen3-2B improves F1 over Qwen3-2B alone by up to 15.1 percentage points across three unseen datasets without target-dataset fine-tuning. These findings highlight the value of combining semantic reasoning and learned prediction for anticipatory driving safety.",
+          "categories": [
+            "cs.CV",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "autonomous vehicles",
+          "signal": "safety critical",
+          "inTitle": false
+        },
+        {
+          "id": "2612.35217",
+          "title": "Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming",
+          "authors": "Tu\\u{g}\\c{c}e Nur Pek\\c{c}etin, Michael F. Xu, Bilge Mutlu",
+          "abstract": "Multimodal foundation models enable open-ended human-robot interaction, yet their sensitivity to conversational, perceptual, and environmental cues can expose interaction vulnerabilities with physical consequences. We investigate these vulnerabilities through situated red teaming, an auditing methodology where human adversaries iteratively probe deployed robots during live tasks. In a two-week deployment, eight teams conducted 78 annotated adversarial trials across three embodiments: a desktop robot, a wheeled assistant, and a mobile manipulator. Testers elicited constraint violations in 70.5% (55/78) of trials, spanning task integrity, authorization, information handling, safety, and spatial boundaries. Robots frequently remained conversationally fluent and responsive while violating constraints, showing that apparent functionality does not guarantee appropriate behavior. We trace how these vulnerabilities compare to those of digital AI agents and how physical embodiment shapes their manifestation. This work contributes an empirical auditing protocol for live interaction and a multi-platform account of interaction vulnerabilities in foundation-model-driven robots.",
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.HC"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Embodied Agents",
+          "signal": "constraint violations",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-21",
       "scanned": 1029,
       "eligible": 688,
