@@ -2,6 +2,88 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-24",
+      "scanned": 1063,
+      "eligible": 618,
+      "papers": [
+        {
+          "id": "2612.37891",
+          "title": "Multimodal Context Understanding for Safe and Adaptive Autonomous Decision-Making",
+          "authors": "Ali Salamati, Swantje Plambeck",
+          "abstract": "We propose a multimodal context-aware extension of proximal policy optimization (PPO) for autonomous systems operating under uncertainty. The framework augments the state representation by integrating physical variables with inferred human cognitive-affective context from multimodal signals, enabling adaptive, context-sensitive decision-making. By embedding risk sensitivity directly into the policy and value functions, the method enables uncertainty-aware optimization of safety, comfort, and efficiency via context-conditioned reward shaping. An advantage function over the augmented state space ensures stable policy improvement under context-dependent dynamics. We evaluate the approach in a longitudinal autonomous driving car-following scenario with varying traffic conditions and latent human states. Compared to PID, vanilla PPO, and a hybrid risk-governed controller, the proposed method achieves improved safety and robustness under dynamic conditions, while maintaining the comfort and stability of policy-gradient methods. The results demonstrate the value of multimodal context integration for safe, adaptive autonomous decision-making.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "autonomous driving",
+          "signal": "Safe",
+          "inTitle": true
+        },
+        {
+          "id": "2612.38757",
+          "title": "Reachability-Based Approximation of Control Invariant Sets with Migrating Samples for Control Barrier Function Synthesis",
+          "authors": "Yeongho Song, Hongro Jang, Hyondong Oh",
+          "abstract": "Control barrier functions (CBFs) enforce safety in real time through a quadratic-program safety filter. Under input saturation, however, the safety filter remains feasible only if the safe region of the CBF is a control invariant set. The largest such set, the maximal control invariant set (MCIS), is characterized by Hamilton-Jacobi (HJ) reachability through a value function, whose grid-based computation scales exponentially with the state dimension. This letter approximates the MCIS by running the reachability recursion over a few samples whose positions are part of the iteration. The samples migrate along the gradient of the value function estimate, obtained by Gaussian process regression, and come to rest where the HJ equation is satisfied. A CBF is then synthesized by subtracting a constant margin from the value function estimate, to keep its safe region inside the MCIS despite the estimation error. Because this safe region is not guaranteed to be control invariant, randomized verification bounds the fraction of its states that violate a finite-step return condition, with a number of test states independent of the dimension. Simulations on a Dubins vehicle show a more accurate estimate than fixed placements yield, and safe navigation under input saturation.",
+          "categories": [
+            "cs.RO",
+            "cs.SY",
+            "eess.SY",
+            "math.OC"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Control Barrier Function",
+          "signal": "Control Barrier Function",
+          "inTitle": true
+        },
+        {
+          "id": "2612.38041",
+          "title": "Anytime Spatio-Semantic 3D Grounding for Online Navigation",
+          "authors": "Andrew Jong, Omar Alama, Junyang Zhang, Lihong Jin, Muhammad Fadhil Ginting, Andrzej Reinke, Shayegan Omidshafiei, Ali-akbar Agha-mohammadi, David D. Fan, Wenshan Wang, Sebastian Scherer",
+          "abstract": "Safe robot navigation often requires satisfying semantic and spatial constraints disclosed via natural language, beyond the capabilities of existing works that focus on collision avoidance and goal reaching. A quadrotor told not to fly under a bridge or a quadruped instructed to avoid coned-off regions must be able to reason about spatially referenced regions. In this work, we present Quarry; an embodiment-agnostic online perception and grounding system that models semantic and spatial constraints explicitly as continuously-scored 3D volumes in an evolving map, abstracting away complex perception into artifacts understood by traditional planners. Quarry maintains an open-vocabulary feature field with self-repair and anytime instance creation, an analytic spatial toolbox CHORA built on the spatial-language literature, to compute continuously-scored 3D volumes for consumption by downstream planners, to unlock online spatio-semantic constraint aware navigation (SSCAN). In ablations, our choice to defer instance IDs instead of assigning them early cuts ghost instances by more than half after three pose corrections on a warehouse loop, and compiling an instruction into CHORA costs one ninth as much as having an LLM write the geometry. In simulation, a quadrotor and a quadruped running Quarry avoid the keep-out and reach the goal nearly three times as often as with the strongest baseline. Finally, we demonstrate successful real world deployment on a quadruped in an unstructured environment.",
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "robot",
+          "signal": "collision avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.38303",
+          "title": "DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success",
+          "authors": "Langyong Shi, Pengfei Wang, Runru Zhang, Chengjin Pi, Yulong Zhao, Zhengxu Hou, Shuo Gao, Wenli Li, Lingfei Liao, Qiangang Zhu, Wei Cheng, Chaojie Dong, Xinyi Quan, Zixin Ye, Yongchao Huang, Chunle Gao, Yi He, Yuhang Li, Tongyu Wei, Zhiyu Sun, Huaxia Xia, Xiaoxiao Hu",
+          "abstract": "A robot can prevent an object from falling either by gripping it tightly from the start or by tightening its grip when tactile sensors detect slippage. Task success alone cannot distinguish between these strategies. We introduce DexGauge, a simulation benchmark for evaluating vision-tactile-language-action policies in dexterous manipulation. Seven tasks cover single-hand control, bimanual coordination, and manipulation of deformable objects. We provide 700 scripted demonstrations for two hand designs, LinkerHand L20 and O6. An independent evaluator tracks task progress and detects constraint violations through measurements of contact forces, object motion, and deformation. Across all 11 controllers on the O6 leaderboard, only cup stacking and ball grasping yielded successful trials, leaving success rates unable to distinguish controllers on the remaining five tasks. To examine how policies rely on touch, we conduct paired trials from identical initial states with tactile feedback intact or removed. In ten paired handover trials, an imitation policy never completed the transfer. With tactile feedback, the receiving hand secured the box in every trial. Without it, the two hands never supported the box together. In 20 paired slip recovery trials, removing tactile feedback increased the number of trials reaching every stage from 13 to 15. However, the number of trials with excessive initial grip force also rose from five to 20. The controller passed no trials after tactile feedback was removed, whereas a controller trained without touch passed four. These findings demonstrate how DexGauge reveals differences in manipulation strategies that task success alone cannot capture.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robot",
+          "signal": "constraint violations",
+          "inTitle": false
+        },
+        {
+          "id": "2612.38400",
+          "title": "AnticipSteer: Closed-Loop Anticipatory Steering of Motion Diffusion in Real Crowds",
+          "authors": "Lu Dong, Deep Patel, Iain Melvin, Ruiqi Xian, Xiao Wang, Martin Renqiang Min, Ifeoma Nwogu",
+          "abstract": "Generating goal-directed whole-body human motion among moving people is key to populating virtual environments and to synthesizing training data for humanoid robots, yet remains challenging: pretrained motion generators are unaware of other people, avoiding them requires anticipating where they will be, and forecasts of human motion are inevitably imperfect. Prior methods either generate whole-body motion in static scenes without people, or steer a point or a disc through a crowd and leave the arms and legs unchecked. We propose AnticipSteer, a closed-loop framework that steers a frozen motion diffusion model through real crowds without retraining it. First, a learned forecaster predicts several futures of every surrounding person, and a time-aligned whole-body collision risk over these futures guides each denoising step. Second, a receding-horizon planner re-observes, re-predicts and re-plans every second, so that only the most reliable part of each forecast is used. We also introduce a leave-one-out replay protocol on Humans in Kitchens, which removes one real walker and regenerates them among the recorded people, with every metric calibrated against the real walker. On 277 real tasks, AnticipSteer reduces body-contact frames from 10.85% for the unguided generator to 0.81%, below the 1.94% of the real walkers, and outperforms reactive crowd-navigation baselines while still reaching the goal. Our analysis further shows that closing the loop raises the forecast error the system can tolerate from about 0.4 m to 1.10 m at 3 s, turning imperfect forecasts from harmful into helpful.",
+          "categories": [
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "humanoid",
+          "signal": "collision risk",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-23",
       "scanned": 1161,
       "eligible": 684,
