@@ -2,6 +2,132 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-25",
+      "scanned": 965,
+      "eligible": 547,
+      "papers": [
+        {
+          "id": "2612.40285",
+          "title": "Physics-informed Anomaly Detection for Unmanned Aerial Vehicles",
+          "authors": "Yifan Guo, Kartik A. Pant, Inseok Hwang",
+          "abstract": "The secure operation of Unmanned Aerial Vehicle (UAV) systems requires assurance of safety and reliability. However, their security aspect can be challenged by various unexpected anomalies, which can significantly compromise a UAV's performance or lead to catastrophic failures. The UAV's runtime safety assurance in dynamic environments remains an open problem. To address this challenge, we propose a novel physics-informed anomaly detection framework called Physics-informed Prediction for Detection (PIPD) and instantiate the framework into two specific models, PIPD$_{\\text{all}}$ and PIPD$_{\\text{res}}$. The proposed framework efficiently integrates the knowledge of physical dynamics into a deep anomaly detection model, exhibiting significantly better detection accuracies and a superior generalization ability to unseen anomalies. Unlike typical physics-informed frameworks, which often sharpen the loss landscape, our framework further smoothens it, thereby facilitating an efficient training process. We validate our framework using emulated Global Navigation Satellite System (GNSS) spoofing attacks with linear and sinusoidal profiles, which are covered under different noise levels. The simulation results present a performance improvement of up to 17.77% in the ROC-AUC score of our models compared to the baselines. Through real-world experiments, we confirm the effectiveness of our framework against multi-noise GNSS spoofing attacks and extend our validation to other complex scenarios, including aperiodic GNSS attacks and wind disturbance.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "UAV",
+          "signal": "Anomaly Detection",
+          "inTitle": true
+        },
+        {
+          "id": "2612.40383",
+          "title": "PNEO: Pairwise Neural Energy Operators for Scalable Collision Dynamics of 3D Deformable Objects",
+          "authors": "Yixiong Jing, Ziyang Sun, Qizhen Ying, Guangming Wang, Brian Sheil",
+          "abstract": "Accurate prediction of 3D deformable-object collision dynamics is important for robotic interaction, world model, and a broad range of engineering simulation problems. Numerical methods are accurate but become increasingly inefficient as the number of interacting objects grows. Learning-based simulators predict faster, but typically require training on large multi-object scenes to scale up, limiting generalisation to unseen object counts. We introduce the Pairwise Neural Energy Operator (PNEO), which learns collision dynamics from two-object interactions and composes the same learned interaction law across multi-object interactions. PNEO models the conservative energy exchange and dissipation of each contacting object pair using scalar potential and Rayleigh dissipation terms, which are summed over the contact graph to recover multi-object dynamics. This pair-local formulation makes the learned interaction law independent of scene cardinality. Experiments show that a single PNEO trained only on two-object collisions transfers zero-shot across object count (up to 50), point-cloud resolution, and mechanical properties without retraining or fine-tuning. PNEO outperforms baselines across the main multi-object evaluation settings while maintaining stable trajectory, contact, and deformation accuracy as scene size increases.",
+          "categories": [
+            "cs.GR",
+            "cs.LG",
+            "cs.RO"
+          ],
+          "kind": "cross",
+          "topic": "learning",
+          "context": "robotic",
+          "signal": "Collision",
+          "inTitle": true
+        },
+        {
+          "id": "2612.40398",
+          "title": "History-Guided Cross-Sensor Attention for Fault-Tolerant Robot State Estimation",
+          "authors": "Tianqi Jiang, Ji Shi",
+          "abstract": "A frozen camera can keep showing a plausible robot pose long after the arm has moved. We propose a robot state estimator that uses observation history to adjust how much weight each sensor reading receives. The estimator compares joint angles inferred from one sensor with those inferred from other sensors at the current and earlier time steps. These comparisons guide two attention reads over stored observations, followed by a residual correction before decoding. We injected faults during offline replay of simulated UR5 trajectories and recordings from a physical UR5 robot in the Berkeley AUTOLAB dataset. Across 24 single-sensor tests per dataset, our method reduced mean absolute error per end-effector coordinate by 75.8% in simulation and 70.7% on Berkeley relative to $\\alpha$-MDF. Joint-angle and position errors also decreased during fault-free operation. With the same observation history, adding cross-sensor comparisons to within-sensor features reduced position error by 38.4% in simulation under single-sensor faults. On Berkeley, however, our method had higher position error than $\\alpha$-MDF for all three pairs of simultaneously frozen streams.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "Robot",
+          "signal": "Fault-Tolerant",
+          "inTitle": true
+        },
+        {
+          "id": "2612.40767",
+          "title": "Acceptance of Autonomous Mobile and Humanoid Service Robots in Application Contexts: The Role of Trust, Perceived Safety, and Intention to Use",
+          "authors": "Michael Danner, Jan Weber, Bakir Had\\v{z}i\\'c, Wenjing Cao, Matthias R\\\"atsch",
+          "abstract": "Service robots are increasingly deployed in human-shared environments to provide orientation, information, and guidance. Their successful integration depends not only on technical performance, but also on human acceptance, particularly trust, perceived safety and security, and intention to use. This paper examines students' acceptance of autonomous mobile and humanoid service robots using a scenario-based online survey. A $2 \\times 3$ within-subject design combined two robot types with three application contexts: a university campus, a railway station, and a hospital. Across all scenarios, the robots performed comparable orientation and guidance tasks while navigating autonomously in shared environments. The analysis included 58 complete student responses. Mobile service robots received significantly higher ratings than humanoid robots for trust and perceived safety and security. Application context also affected both constructs, with campus scenarios rated more positively than railway-station scenarios. No significant effects of robot type or context were found for intention to use. Trust showed the strongest positive association with intention to use, indicating that perceived reliability and predictability are central to students' willingness to interact with service robots. The findings highlight the importance of robot embodiment, contextual appropriateness, and trust-oriented design for service robots in public and semi-public environments.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Humanoid",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.41074",
+          "title": "ForeGuard: Task-Grounded Predictive Multimodal Safety for Embodied Agents",
+          "authors": "Bohao Liao, Boyu Deng, Qipeng Song, Jin Cao, Jieling Wang, Jingchao Wang",
+          "abstract": "Embodied agents follow natural language instructions by repeatedly observing and acting on their surroundings. External messages can distort an agent's interpretation of its task, and each action changes what the agent sees and does next. Existing safeguards often overlook the distinct relationships among modalities that determine each risk. Predictions based on fixed action sequences also miss how agents respond to future observations. We introduce ForeGuard, a task-grounded framework for predictive multimodal safety. ForeGuard combines two complementary views of text, action-conditioned spatial queries, and goal-guided visual matching to assess prompt injection, task conflict, collision, and incorrect stopping. To anticipate the consequences of a proposed action, ForeGuard alternates between a world model that predicts observations and a copy of the agent's own policy that chooses subsequent actions. Current observations determine which actions may proceed. Predictive warnings let the agent reconsider its plan. Across four agents on UAV-ON, ForeGuard detects some hazards in advance, reduces mean collision and incorrect stopping rates under attack, and improves mean task success both with and without attacks.",
+          "categories": [
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Embodied Agents",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.39849",
+          "title": "Decision-Guided Adaptive Data Sampling for Autonomous Driving Model Training",
+          "authors": "Masaki Nambata, Shota Yamazaki, Jo Nishiyama, Takuya Nanri",
+          "abstract": "Large-scale driving datasets are widely used to expose autonomous driving models to diverse scenes. However, real-world datasets often contains redundant scenes, creating biased distributions in which safety-critical scenarios are highly rare. This limits models' exposure to safety-relevant scenarios and degrades their performance on safety-critical scenarios. Moreover, the optimal balance between the long tail and common driving scenes cannot be determined in advance because it depends on the definition of rarity, training stability, and model characteristics. To address this problem, we propose a training framework that dynamically optimizes model experience through ontology-based data sampling. The ontology represents driving decisions and their causal factors, allowing scenes to be evaluated not only by model performance but also by driving-relevant events. Using this representation, the framework updates the training dataset according to the learning status of the models. Our experiments show that our method improves the data-efficiency of training and performance in rare driving scenarios.",
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous Driving",
+          "signal": "safety-critical",
+          "inTitle": false
+        },
+        {
+          "id": "2612.40079",
+          "title": "PiP-X revisited: Online global feedback motion planning in dynamic workspaces using forward reachable funnels",
+          "authors": "Mohamed Khalid M Jaffar, Yi-Hsuan Chen, Michael Otte",
+          "abstract": "Computing kinodynamically feasible motion plans and repairing them on-the-fly as the environment changes is a challenging, yet relevant problem in robot navigation. We propose an online sampling-based motion replanning algorithm using finite-time invariant sets, commonly referred to as `funnels'. We combine concepts from dynamical systems analysis, sampling-based planning, and graph-search methods to create a single framework that enables long-horizon feedback motion planning with online replanning for robots with nonlinear dynamics in dynamic workspaces. A volumetric roadmap of funnel-edges is built in the configuration space using sampling-based methods and the optimal sequencing of funnel-edges (funnel-path) from robot configuration to a desired goal region is determined by computing the shortest-path subgraph (tree) in the constructed funnel roadmap. Formally certifying the stability of closed-loop trajectories using invariant set theory and Lyapunov sublevel sets ensures invariance of the set-based funnel-paths, hence providing collision-free safety guarantees. Though not required, our method uses a pre-computed library of motion primitives to speedup online computation of feedback motion plans that are volumetric in nature. We introduce a novel directed-graph data structure to represent the funnel roadmap and its inter-sequenceability, helping us leverage graph-based incremental search to quickly rewire kinodynamically feasible and controllable motion plans on-the-fly in response to changes in the environment. We validate our approach in simulation on a unicycle, cart-pole, and a quadrotor system in a variety of scenarios within a maze, road, and a random forest environment. Using Monte Carlo trials, we evaluate the performance in terms of algorithm success, traversed trajectory length, and runtime.",
+          "categories": [
+            "cs.RO",
+            "cs.SY",
+            "eess.SY",
+            "math.OC"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "robot",
+          "signal": "safety guarantees",
+          "inTitle": false
+        },
+        {
+          "id": "2612.40652",
+          "title": "Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model",
+          "authors": "Jipu Li, Shan Tian, Marco Diana, Ye Li, Helai Huang, Zhongbin Luo",
+          "abstract": "World models enable closed-loop safety testing for autonomous driving, yet many video-oriented approaches do not explicitly model endogenous multi-agent interactions and persistent driving style heterogeneity, limiting authentic interaction diversity. We propose the Diverse Interactive World Model (DIWM), which uses a Paired Recursive Architecture to concurrently evolve factual and counterfactual traffic worlds from a shared prior state. Integrating a dual-pathway spatiotemporal interaction network and a compositional style modulation and control decomposition module, DIWM maps distinct style labels into heterogeneous control adjustments while preserving factual consistency. On the Waymo Open Motion Dataset, DIWM outperforms state-of-the-art baselines in factual accuracy, interaction propagation, and false-response suppression, while more than tripling physically valid style diversity. Across held-out real maneuvers, it achieves the lowest behavioral distribution discrepancy and follower trajectory error and uniquely satisfies physical jerk bounds, eliminating false-safe avoidance illusions. In closed-loop testing, style-diverse traffic uncovers 1.7 to 2.9 times more braking planner defects than homogeneous simulation, and coupled 4D rendering and video diffusion synthesize geometry-aligned counterfactual videos without trajectory drift. Thus, DIWM provides a physically compliant foundation for safety testing and controllable driving video generation.",
+          "categories": [
+            "cs.CV",
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "autonomous driving",
+          "signal": "safety",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-24",
       "scanned": 1063,
       "eligible": 618,
