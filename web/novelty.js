@@ -81,15 +81,23 @@ const novelty=(()=>{
         el('nv-intro').hidden=true;body.hidden=false;
         draw();
     }
+    // Only identifiers resolved against the local catalog may enter a shared URL.
+    let publicRoute=new URLSearchParams();
+    function params(p){
+        publicRoute.forEach((value,k)=>p.set(k,value));
+        if(zh)p.set('lang','zh');
+        else p.delete('lang');
+    }
     function restore(p){
+        publicRoute=new URLSearchParams();
         const cn=p.get('lang')==='zh';
         let q;
         if(p.get('idea')){
             const direct=topicIdeas.find(r=>r.key===p.get('idea'));
-            if(direct)q=direct;
+            if(direct){q=direct;publicRoute.set('idea',q.key);}
             else if(p.get('idea').startsWith('pair-')){
                 gaps.restore(p);
-                if(gaps.current()?.key===p.get('idea'))q=gaps.current();
+                if(gaps.current()?.key===p.get('idea')){q=gaps.current();gaps.params(publicRoute);}
             }
         }
         const n=Number(cn);
@@ -111,6 +119,7 @@ const novelty=(()=>{
         navigate(cn,q);restore(new URLSearchParams(parts()[1]));focus();
     }
     function fromPlan(cn,d,question,ids){
+        publicRoute=new URLSearchParams();
         navigate(cn);
         const title=(d.question||d.scene&&question||'').slice(0,2000);
         const proposal=[d.scene,d.idea,d.metric];
@@ -410,7 +419,7 @@ const novelty=(()=>{
                     '追加后会超过计划的 2000 字符上限，原计划已保留。请导出完整报告。');
                 break;
             case 'nv-load':el('nv-file').click();break;
-            case 'nv-lang':activate(key,!zh,s);break;
+            case 'nv-lang':activate(key,!zh,s);save('novelty');break;
             case 'nv-close':
                 pending++;controller?.abort();body.hidden=true;el('nv-intro').hidden=false;
                 if(parts()[0]==='novelty')save('top');
@@ -426,7 +435,8 @@ const novelty=(()=>{
             const review=decode(await file.text());
             if(s!==before)return;
             const old=key;
-            activate(Symbol('import'),zh,review);
+            publicRoute=new URLSearchParams();
+            activate(Symbol('import'),zh,review);save('novelty');
             status(t('Imported as a separate review.','已作为独立记录打开。'));
             const undo=document.createElement('button');
             undo.className='textlink';undo.textContent=t('Return to previous review','返回原记录');
@@ -437,5 +447,5 @@ const novelty=(()=>{
     };
     el('nv-en').onclick=()=>start(false);
     el('nv-cn').onclick=()=>start(true);
-    return {start,restore,fromPlan};
+    return {start,restore,fromPlan,params};
 })();

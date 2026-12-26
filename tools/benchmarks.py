@@ -1,5 +1,5 @@
 """Validate the offline benchmark snapshots and build the two directory pages."""
-from datetime import date
+from datetime import date,datetime
 import re
 
 TYPES = {'Leaderboard':'官方榜单', 'Study results':'研究结果', 'Archive':'历史榜单'}
@@ -30,6 +30,12 @@ def validate_benchmarks(data, url):
         require(checked <= date.fromisoformat(data['reviewed']), 'review date')
         synced = date.fromisoformat(b.get('synced', b['checked']))
         require(synced >= checked and ('synced' not in b or b['kind']=='Leaderboard'), 'sync date')
+        if b['kind']=='Leaderboard':
+            h=b['health']
+            attempt=datetime.fromisoformat(h['attempt'])
+            require(type(h['failed']) is bool and (not h['success'] or datetime.fromisoformat(h['success'])<=attempt),'check times')
+            require(len(b['tables'])==(2 if key in ('dojo','robocasa') else 1),'track count')
+            require(all(len(t['rows'])==5 for t in b['tables']),'top five')
         for attr in ['home','source']:
             url(b[attr])
         for attr in ['protocol','metric','caveat']:
@@ -55,17 +61,21 @@ def validate_benchmarks(data, url):
 
 
 def summary(data):
-    lines=['| Board | Track | Leading entry | Metric | Source date |',
-           '| --- | --- | --- | --- | --- |']
+    lines=['| Board | Track | Leading entry | Metric | Source date | Last check (UTC) |',
+           '| --- | --- | --- | --- | --- | --- |']
     labels={'robotwin':[('Co-training','Mean success',3,'%')],
             'safevla':[('LIBERO','Safety',1,'%')],
-            'robocasa':[('Multi-task','Overall',1,'')],
-            'dojo':[('Sim · mirror','Score',1,''),('Real · mirror','Score',1,'')]}
+            'robocasa':[('Non-agentic','Overall',1,''),('Agentic','Overall',1,'')],
+            'dojo':[('Sim','Score',1,''),('Hardware','Score',1,'')]}
     for b in data['benchmarks']:
         for table,(track,metric,col,unit) in zip(b['tables'],labels.get(b['key'],[])):
             row=table['rows'][0]
+            health=b['health']
+            check=health['attempt'][:10]+(' · failed' if health['failed'] else ' · OK')
+            if (date.fromisoformat(health['attempt'][:10])-date.fromisoformat(table['date'])).days>30:
+                check+=' · stale'
             lines.append(f'| [{b["name"]}]({b["source"]}) | {track} | {row[0]} | '
-                         f'{metric} {row[col]:.2f}{unit} | {table["date"]} |')
+                         f'{metric} {row[col]:.2f}{unit} | {table["date"]} | {check} |')
     return '\n'.join(lines)
 
 
@@ -83,8 +93,11 @@ def directory(data, zh=False):
                       +f'[{t("Project","项目入口")}]({b["home"]}) · '+t('Guide reviewed ','导读核查于 ')+b['checked'],
                       b['protocol'][zh], '**'+t('Measures','指标')+'** · '+b['metric'][zh],
                       '**'+t('Limit','解读限制')+'** · '+b['caveat'][zh]])
+        if h:=b.get('health'):
+            parts.append(t('Attempt ','尝试 ')+h['attempt']+' · '+t('Success ','成功 ')+(h['success'] or '—')+
+                         (t(' · Failed, previous data retained',' · 失败，沿用旧数据') if h['failed'] else ''))
         for table in b['tables']:
-            stamp = t('Mirror updated ','镜像更新 ') if b['key']=='dojo' else t('Updated ','官方更新 ')
+            stamp = t('Updated ','官方更新 ')
             stamp = stamp+table['date'] if table['date'] else t('Checked ','核查于 ')+b['checked']
             parts.append('### '+table['title'][zh]+' · '+stamp)
             rows = [[t('Method','方法')]+[c[zh] for c in table['cols']], ['---']+['---:']*len(table['cols'])]

@@ -260,7 +260,8 @@ function remember() {
 }
 function save(section, paper='', push=false, compare=false) {
     if (push) remember();
-    const params=filterParams();
+    const params=section==='novelty'?new URLSearchParams():filterParams();
+    if (section==='novelty') novelty.params(params);
     if (section==='gaps') gaps.params(params);
     if (section==='daily') daily.params(params);
     if (section==='benchmarks') boards.params(params);
@@ -271,8 +272,8 @@ function save(section, paper='', push=false, compare=false) {
     }
     if (section==='papers' && comparisonLang) params.set('lang','zh');
     if (compare && section!=='papers') params.set('analysis',comparisonLang?'zh':'en');
-    if (el('kind').value) params.set('kind',el('kind').value);
-    if (limit>8) params.set('limit',limit);
+    if (section!=='novelty' && el('kind').value) params.set('kind',el('kind').value);
+    if (section!=='novelty' && limit>8) params.set('limit',limit);
     if (picks.length) params.set(compare?'compare':'pick',picks.join(','));
     if (paper) params.set('paper',paper);
     const hash='#'+(section||'top')+(params.size?'?'+params:'');
@@ -321,7 +322,7 @@ function restore(initial=false, keepSelection=false) {
     else if (section) el(section)?.scrollIntoView();
     if (p) showDetail(p);
     else if (comparing && picks.length>=2) comparison(picks);
-    else if (!initial && !keepSelection && (picks.length || params.has('pick'))) save(section);
+    else if (section==='novelty' || (!initial && !keepSelection && (picks.length || params.has('pick')))) save(section);
 }
 function closeDialog() {
     if (history.state?.modal) history.back();

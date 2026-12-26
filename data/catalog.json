@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "released": "2026-12-18",
+  "version": "1.1",
+  "released": "2026-12-26",
   "owner": "Yue Duan",
   "handle": "Nommie00",
   "reviewed": "2026-12-18",
@@ -6559,7 +6559,12 @@
           ]
         }
       ],
-      "synced": "2026-12-18"
+      "synced": "2026-12-18",
+      "health": {
+        "attempt": "2026-12-26T05:42:58+00:00",
+        "success": "2026-12-26T05:42:58+00:00",
+        "failed": false
+      }
     },
     {
       "key": "roborisk",
@@ -6753,7 +6758,12 @@
           ]
         }
       ],
-      "synced": "2026-12-18"
+      "synced": "2026-12-18",
+      "health": {
+        "attempt": "2026-12-26T05:42:58+00:00",
+        "success": "2026-12-26T05:42:58+00:00",
+        "failed": false
+      }
     },
     {
       "key": "robocasa",
@@ -6772,17 +6782,17 @@
         "对照总分与已见单步、已见组合、未见组合任务的成功率。"
       ],
       "caveat": [
-        "Check the agent type and split. Aggregate success can hide poor transfer to unseen task combinations.",
-        "核对智能体类型及评测划分。总分可能掩盖对未见任务组合的迁移不足。"
+        "Compare within one track only. Agentic systems may use additional reasoning or tools. Check transfer to unseen combinations.",
+        "仅比较同赛道成绩。智能体可能使用额外推理或工具，请另查未见组合任务上的表现。"
       ],
       "paper": null,
       "checked": "2026-12-18",
       "tables": [
         {
-          "date": "2026-12-17",
+          "date": "2026-12-24",
           "title": [
-            "Multi-task · top 5 by overall score",
-            "多任务 · 按总分取前五"
+            "Non-agentic · top 5 by overall score",
+            "非智能体赛道（Non-agentic）· 总分前五"
           ],
           "cols": [
             [
@@ -6804,18 +6814,11 @@
           ],
           "rows": [
             [
-              "HexaShell",
-              77.1,
-              84.4,
-              70.0,
-              76.1
-            ],
-            [
-              "Cog-WM LHMM",
-              65.2,
-              87.3,
-              65.4,
-              40.0
+              "Xiaomi-Robotics-2",
+              69.2,
+              88.3,
+              72.1,
+              44.8
             ],
             [
               "Motubrain 2.0",
@@ -6837,6 +6840,79 @@
               87.0,
               62.9,
               29.8
+            ],
+            [
+              "WorldDreamer v5",
+              57.5,
+              82.0,
+              56.0,
+              31.3
+            ]
+          ],
+          "notes": [
+            "Atomic tasks are seen. The final two columns cover composite tasks. Score is the reported overall value.",
+            "单步任务为已见任务，最后两列为组合任务。总分采用官方报告值。"
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "title": [
+            "Agentic · top 5 by overall score",
+            "智能体赛道（Agentic）· 总分前五"
+          ],
+          "cols": [
+            [
+              "Score ↑",
+              "总分 ↑"
+            ],
+            [
+              "Atomic %",
+              "单步 %"
+            ],
+            [
+              "Seen %",
+              "已见 %"
+            ],
+            [
+              "Unseen %",
+              "未见 %"
+            ]
+          ],
+          "rows": [
+            [
+              "TermiAgent-RSI",
+              93.2,
+              94.3,
+              91.9,
+              93.3
+            ],
+            [
+              "HexaShell",
+              77.1,
+              84.4,
+              70.0,
+              76.1
+            ],
+            [
+              "Cog-WM LHMM",
+              65.2,
+              87.3,
+              65.4,
+              40.0
+            ],
+            [
+              "Astra 6.2",
+              59.0,
+              60.3,
+              55.5,
+              61.1
+            ],
+            [
+              "Opus 5.5",
+              28.0,
+              33.9,
+              25.3,
+              24.1
             ]
           ],
           "notes": [
@@ -6845,7 +6921,12 @@
           ]
         }
       ],
-      "synced": "2026-12-18"
+      "synced": "2026-12-26",
+      "health": {
+        "attempt": "2026-12-26T05:42:58+00:00",
+        "success": "2026-12-26T05:42:58+00:00",
+        "failed": false
+      }
     },
     {
       "key": "dojo",
@@ -6854,14 +6935,14 @@
       "setting": "Sim + real",
       "kind": "Leaderboard",
       "home": "https://robotwin-platform.github.io/leaderboard#robodojo",
-      "source": "https://robodojo-benchmark.com/LeaderBoard",
+      "source": "https://robodojo-benchmark.com/leaderboard",
       "protocol": [
-        "Manipulation policies in simulation and on physical robots. The linked RoboTwin preview separates these tracks.",
-        "含仿真和真机操作策略评测。RoboTwin 的配套预览分开列出两条赛道。"
+        "Official ranked simulation and hardware entries, with unranked references and the separate simulation agent track excluded.",
+        "官网仿真与真机分榜，排除无名次参考行及单列的仿真智能体赛道。"
       ],
       "metric": [
-        "Read the task score and success rate for each robot or capability.",
-        "按机器人平台或能力维度分别读取任务得分与成功率。"
+        "Rank by Average (Score) within each track. SR is the corresponding success rate.",
+        "各赛道按平均得分排序，SR 为对应成功率。"
       ],
       "caveat": [
         "Keep simulation and hardware results apart. Check which platform and policy inputs were used.",
@@ -6871,7 +6952,7 @@
       "checked": "2026-12-18",
       "tables": [
         {
-          "date": "2026-10-09",
+          "date": "2026-12-21",
           "title": [
             "Simulation · overall · top 5 by score",
             "仿真 · 综合表现 · 按得分取前五"
@@ -6888,38 +6969,38 @@
           ],
           "rows": [
             [
-              "VPP2",
-              39.26,
-              32.26
+              "PhysBrain-1.5-VLA-3B",
+              50.47,
+              45.78
             ],
             [
-              "PhysicalRSI",
-              36.27,
-              31.38
+              "GigaBrain-0.8-WAM-Preview",
+              45.38,
+              39.43
             ],
             [
-              "Awomo-0.5",
-              35.34,
-              29.64
+              "WALL-WM-2.0-Preview",
+              44.8,
+              38.51
             ],
             [
-              "Simate-beta",
-              33.95,
-              27.96
+              "Era0",
+              43.8,
+              38.58
             ],
             [
-              "Rex-M1 Preview",
-              33.79,
-              27.44
+              "WorldScape Policy 2.5-Preview",
+              42.45,
+              36.05
             ]
           ],
           "notes": [
-            "RoboTwin mirror. Check the official board for newer submissions.",
-            "来源为 RoboTwin 镜像。最新提交以官方榜单为准。"
+            "Official table snapshot. Follow the leaderboard for newer submissions.",
+            "官网排名快照。最新提交请查官方榜单。"
           ]
         },
         {
-          "date": "2026-10-09",
+          "date": "2026-12-21",
           "title": [
             "Hardware · overall · top 5 by score",
             "真机 · 综合表现 · 按得分取前五"
@@ -6936,6 +7017,21 @@
           ],
           "rows": [
             [
+              "SLA-Preview",
+              42.33,
+              33.89
+            ],
+            [
+              "MWA-Phoenix",
+              41.61,
+              30.0
+            ],
+            [
+              "InternW0-Δ",
+              38.9,
+              31.7
+            ],
+            [
               "OpenWAM-α",
               37.6,
               24.4
@@ -6944,30 +7040,20 @@
               "Pi-05",
               22.9,
               12.8
-            ],
-            [
-              "InternVLA-A1",
-              12,
-              7.2
-            ],
-            [
-              "GalaxeaVLA (G0)",
-              9,
-              4.4
-            ],
-            [
-              "Xiaomi-Robotics-0",
-              7.9,
-              3.9
             ]
           ],
           "notes": [
-            "RoboTwin mirror. Check the official board for newer submissions.",
-            "来源为 RoboTwin 镜像。最新提交以官方榜单为准。"
+            "Official table snapshot. Follow the leaderboard for newer submissions.",
+            "官网排名快照。最新提交请查官方榜单。"
           ]
         }
       ],
-      "synced": "2026-12-18"
+      "synced": "2026-12-26",
+      "health": {
+        "attempt": "2026-12-26T05:42:58+00:00",
+        "success": "2026-12-26T05:42:58+00:00",
+        "failed": false
+      }
     },
     {
       "key": "behavior",

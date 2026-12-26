@@ -26,9 +26,10 @@ jobs:
           ref: main
           persist-credentials: false
       - name: Fetch and filter arXiv announcements
+        id: feed
         run: |
           python3 tools/build.py --check
-          python3 tools/discovery.py --apply
+          python3 tools/discovery.py --apply --actions
           python3 tools/build.py
       - name: Check the daily feed and generated files
         run: |
@@ -54,9 +55,13 @@ jobs:
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
           echo "changed=true" >> "$GITHUB_OUTPUT"
 
+      - name: Report an unavailable feed after saving the last valid results
+        if: steps.feed.outputs.failed == 'true'
+        run: exit 1
+
   deploy:
     needs: discover
-    if: needs.discover.outputs.changed == 'true'
+    if: always() && !cancelled() && needs.discover.outputs.changed == 'true'
     permissions:
       actions: read
       contents: read

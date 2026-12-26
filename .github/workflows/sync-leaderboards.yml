@@ -27,6 +27,11 @@ jobs:
           persist-credentials: false
       - name: Check repository baseline
         run: python3 tools/build.py --check
+      - name: Prepare isolated browser for the official RoboDojo tables
+        continue-on-error: true # The updater records a failed check if Chromium is unavailable.
+        run: |
+          python3 -m pip install playwright==1.59.0
+          python3 -m playwright install --only-shell chromium
       - name: Fetch and validate each board
         id: boards
         run: python3 tools/sync_boards.py --apply --actions
@@ -42,7 +47,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -- data/catalog.json README.md docs/index.html guide/benchmarks.md guide/benchmarks-zh.md
+          git add -- data/catalog.json README.md docs/index.html docs/dojo.json guide/benchmarks.md guide/benchmarks-zh.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

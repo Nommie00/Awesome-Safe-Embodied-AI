@@ -1,3 +1,12 @@
+function localTime(iso){
+    return iso?new Date(iso).toLocaleString(undefined,{hour12:false}):'—';
+}
+function healthLine(h,t){
+    if(!h)return t('No check recorded','暂无检查记录');
+    if(!h.failed&&h.success===h.attempt)return t('Last source check succeeded ','最近来源检查成功 ')+localTime(h.success);
+    return [h.failed?t('Scheduled check failed','定时检查失败'):t('Source check','来源检查'),
+        t('Attempt ','尝试 ')+localTime(h.attempt),t('Success ','成功 ')+localTime(h.success)].join(' · ');
+}
 // The daily feed has its own filters and never changes the curated collection.
 const daily=(()=>{
     const section=el('daily'), toggle=el('daily-toggle'), panel=el('daily-panel');
@@ -14,10 +23,12 @@ const daily=(()=>{
     const t=(en,cn)=>zh?cn:en;
     const name=k=>topics[k][Number(zh)];
     function heading(){
+        const lastMatch=days.find(b=>b.papers.length);
         const count=latest.papers.length;
         toggle.innerHTML='<span class="label">'+t('Daily papers','每日论文')+'</span>'+
             '<span class="daily-summary">'+latest.date+' · '+count+t(count===1?' new paper':' new papers',' 篇新论文')+
-            ' · '+t('Automatic arXiv feed','arXiv 自动收录')+'</span><span class="daily-more">'+
+            ' · '+(discovery.health?.failed||discovery.health?.issues?.length?t('Check coverage','覆盖待核对'):
+                !count&&lastMatch?t('Last matches ','上次命中 ')+lastMatch.date:t('Automatic arXiv feed','arXiv 自动收录'))+'</span><span class="daily-more">'+
             (panel.hidden?t('Search latest ↓','检索新论文 ↓'):t('Collapse ↑','收起 ↑'))+'</span>';
         toggle.setAttribute('aria-expanded',String(!panel.hidden));
     }
@@ -53,8 +64,18 @@ const daily=(()=>{
         heading();
         if(panel.hidden)return;
         const old=Date.now()-Date.parse(latest.date)>4*86400000;
+        const h=discovery.health;
+        const warnings=(h?.issues||[]).map(x=>x.date+' '+({
+            missing:t('missing','缺日'),volume:t('unusual count','公告量异常'),
+            unavailable:t('unverified','无法核实')
+        }[x.reason]||t('pending','待核实')));
         panel.innerHTML='<div class="daily-heading"><h2>'+t('New on arXiv','arXiv 新论文')+'</h2>'+
             '<button class="zh" id="daily-lang">'+t('中文','English')+'</button></div>'+
+            '<div class="source-health">'+esc(healthLine(h,t))+' · '+t('Data through ','数据截至 ')+latest.date+
+            (latest.scanned===0?t(' · No announcements',' · 当日无公告'):'')+
+            (warnings.length?'<br>'+t('Check coverage · ','覆盖待核对 · ')+esc(warnings.join(' · ')):'')+
+            (days.some(b=>b.recovered)?'<br>'+t('Recovered from arXiv lists · ','按 arXiv 列表回补 · ')+
+                days.filter(b=>b.recovered).map(b=>esc(b.date)).join(', '):'')+'</div>'+
             (old?'<p class="daily-warning">'+t('Last announcement over four days ago. Check the source for updates.','最近一期公告已超过四天，请核对来源。')+'</p>':'')+
             '<p>'+t('Search up to 30 days of arXiv announcements, newest first. Automatic topic matching can miss relevant papers or include unrelated ones.',
               '按 arXiv 公告日从新到旧排列，可搜索最近 30 天内已采集的论文。主题由规则自动匹配，可能误收或漏收。')+'</p>'+

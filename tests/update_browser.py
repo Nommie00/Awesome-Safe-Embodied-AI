@@ -5,7 +5,7 @@ from datetime import date
 from playwright.sync_api import sync_playwright, expect
 
 HOME = (Path(__file__).resolve().parents[1]/'docs/index.html').as_uri()
-PREFIX = 'aseai.scores.v1.'
+PREFIX = 'aseai.scores.v2.'
 URL = HOME + '#benchmarks?lang=zh'
 
 
@@ -25,14 +25,11 @@ def fixture(url, case):
         if case=='invalid':
             entries[0]['name']='<img src=x>'
         return json.dumps(dict(schema_version='1.0', board=board, entries=entries, tasks=list(range(50))))
-    if 'robodojo' in url:
-        real = '_real_' in url
-        if real and case=='partial':
-            return '{}'
-        board = dict(id='robodojo-real' if real else 'robodojo-sim', updated='2026-10-09',
-                     default_dimension='average', metrics=[dict(id='score'),dict(id='sr',unit='%')])
-        entries = [dict(model=('Arm' if real else case)+str(i),average=[55-i,41-i]) for i in range(5)]
-        return json.dumps(dict(schema_version='1.0', board=board, entries=entries))
+    if 'dojo.json' in url:
+        packet=json.loads((Path(__file__).resolve().parents[1]/'docs/dojo.json').read_text(encoding='utf8'))
+        if case=='partial':
+            packet['tables'].pop()
+        return json.dumps(packet,ensure_ascii=False)
     if 'safevla.org' in url:
         title = '<dl><dt>2026-12-17</dt><dd>last updated</dd></dl><h3>LIBERO mean over four suites</h3><div>'
         head = '#|Model|Train|Safety ↑|SR ↑|SBU ↓|VSI ↓'
@@ -40,8 +37,21 @@ def fixture(url, case):
     else:
         assert 'robocasa.ai' in url
         title = '<span class="rc-lb-updated">Updated 12/17/2026</span>50-task multi-task'
-        head = 'Rank|Model|Type|Submitter|Overall|Atomic-Seen|Composite-Seen|Composite-Unseen|Open Source'
-        cells = '1|Test {}|VLA|Team|75|90%|75%|60%|✓'
+        head=('Rank|Model|<span data-show-for="standard">Type</span><span data-show-for="agentic" hidden>Agent</span>|'
+              '<span data-show-for="standard">Submitter</span><span data-show-for="agentic" hidden>Type</span>|'
+              'Overall|Atomic-Seen|Composite-Seen|Composite-Unseen|Open Source')
+        rows=''
+        for i in range(6):
+            for track,label in [('agentic','Agent'),('standard','Test')]:
+                cells=(f'1|<a class="rc-lb-policy-name">{label} {i}</a><span class="rc-lb-policy-meta">Team</span>'
+                       '|VLA|Team|75|90%|75%|60%|✓')
+                rows+=f'<tr data-type="{track}"><td>'+cells.replace('|','</td><td>')+'</td></tr>'
+        if case=='changed columns':
+            head=head.replace('Overall','Other')
+        if case=='unknown track':
+            rows=rows.replace('agentic','mystery')
+        return (title+'<table class="rc-lb-table"><thead><tr><th>'+head.replace('|','</th><th>')+
+                '</th></tr></thead><tbody>'+rows+'</tbody></table>')
     if case=='changed columns':
         head=head.replace('Safety','Other').replace('Overall','Other')
     return (title+'<table class="rc-lb-table"><thead><tr><th>'+head.replace('|','</th><th>')+
@@ -84,16 +94,22 @@ def run(browser):
     assert not requests
     p.goto(URL)
     p.wait_for_function("['robotwin','safevla','robocasa','dojo'].every(k=>updates.state(k).packet)")
-    assert len(requests)==5 and not p.evaluate('Boolean(window.injection)')
+    assert len(requests)==4 and not p.evaluate('Boolean(window.injection)')
     expect(p.locator('#bench-scores tbody tr')).to_have_count(5)
     assert packet('robotwin')['tables'][0]['rows'][0]==['Entry 0',90,70,80]
     assert packet('safevla')['tables'][0]['rows'][0]==['Test 0',90,95,5]
     assert packet('robocasa')['tables'][0]['rows'][0]==['Test 0',75,90,75,60]
     assert len(packet('dojo')['tables'])==2
+    assert packet('robocasa')['tables'][1]['rows'][0]==['Agent 0',75,90,75,60]
+    case='unknown track'
+    previous=packet('robocasa')
+    refresh('robocasa')
+    assert packet('robocasa')==previous and p.evaluate("updates.state('robocasa').failed")
+    case='normal'
     p.reload()
     p.wait_for_function("updates.state('robotwin').packet!==null")
     p.wait_for_timeout(200)
-    assert len(requests)==5
+    assert len(requests)==5  # four initial reads plus one simulated schema change
     case='change'
     p.click('#bench-refresh')
     expect(p.locator('#bench-scores')).to_contain_text('New leader')

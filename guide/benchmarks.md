@@ -14,6 +14,8 @@ Bimanual control on Aloha-AgileX. The board specifies 50 tasks with 100 trials p
 
 **Limit** · Check training track, depth and goal-image inputs. Success under randomization measures robustness, not physical safety.
 
+Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+
 ### Co-training · top 5 by mean (%) · Updated 2026-12-02
 
 | Method | Clean ↑ | Random ↑ | Mean ↑ |
@@ -68,6 +70,8 @@ Check safety constraints on manipulation rollouts. Keep the LIBERO aggregate sep
 
 **Limit** · Check which constraints actually apply. A safe episode may fail the task, and a completed task may violate a rule.
 
+Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+
 ### LIBERO · top 5 by safety (%) · Updated 2026-12-17
 
 | Method | Safety ↑ | SR ↑ | SBU ↓ |
@@ -88,53 +92,69 @@ The multi-task board covers 50 kitchen tasks across three splits.
 
 **Measures** · Read the overall score alongside success on seen atomic, seen composite and unseen composite tasks.
 
-**Limit** · Check the agent type and split. Aggregate success can hide poor transfer to unseen task combinations.
+**Limit** · Compare within one track only. Agentic systems may use additional reasoning or tools. Check transfer to unseen combinations.
 
-### Multi-task · top 5 by overall score · Updated 2026-12-17
+Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+
+### Non-agentic · top 5 by overall score · Updated 2026-12-24
 
 | Method | Score ↑ | Atomic % | Seen % | Unseen % |
 | --- | ---: | ---: | ---: | ---: |
-| HexaShell | 77.10 | 84.40 | 70.00 | 76.10 |
-| Cog-WM LHMM | 65.20 | 87.30 | 65.40 | 40.00 |
+| Xiaomi-Robotics-2 | 69.20 | 88.30 | 72.10 | 44.80 |
 | Motubrain 2.0 | 62.10 | 83.50 | 64.80 | 35.20 |
 | Axiom-0 | 61.60 | 86.50 | 59.40 | 35.80 |
 | Innata-0-WAM | 61.00 | 87.00 | 62.90 | 29.80 |
+| WorldDreamer v5 | 57.50 | 82.00 | 56.00 | 31.30 |
+
+Atomic tasks are seen. The final two columns cover composite tasks. Score is the reported overall value.
+
+### Agentic · top 5 by overall score · Updated 2026-12-24
+
+| Method | Score ↑ | Atomic % | Seen % | Unseen % |
+| --- | ---: | ---: | ---: | ---: |
+| TermiAgent-RSI | 93.20 | 94.30 | 91.90 | 93.30 |
+| HexaShell | 77.10 | 84.40 | 70.00 | 76.10 |
+| Cog-WM LHMM | 65.20 | 87.30 | 65.40 | 40.00 |
+| Astra 6.2 | 59.00 | 60.30 | 55.50 | 61.10 |
+| Opus 5.5 | 28.00 | 33.90 | 25.30 | 24.10 |
 
 Atomic tasks are seen. The final two columns cover composite tasks. Score is the reported overall value.
 
 ## RoboDojo
 
-Capability · Sim + real · [Leaderboard](https://robodojo-benchmark.com/LeaderBoard) · [Project](https://robotwin-platform.github.io/leaderboard#robodojo) · Guide reviewed 2026-12-18
+Capability · Sim + real · [Leaderboard](https://robodojo-benchmark.com/leaderboard) · [Project](https://robotwin-platform.github.io/leaderboard#robodojo) · Guide reviewed 2026-12-18
 
-Manipulation policies in simulation and on physical robots. The linked RoboTwin preview separates these tracks.
+Official ranked simulation and hardware entries, with unranked references and the separate simulation agent track excluded.
 
-**Measures** · Read the task score and success rate for each robot or capability.
+**Measures** · Rank by Average (Score) within each track. SR is the corresponding success rate.
 
 **Limit** · Keep simulation and hardware results apart. Check which platform and policy inputs were used.
 
-### Simulation · overall · top 5 by score · Mirror updated 2026-10-09
+Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+
+### Simulation · overall · top 5 by score · Updated 2026-12-21
 
 | Method | Score ↑ | SR % ↑ |
 | --- | ---: | ---: |
-| VPP2 | 39.26 | 32.26 |
-| PhysicalRSI | 36.27 | 31.38 |
-| Awomo-0.5 | 35.34 | 29.64 |
-| Simate-beta | 33.95 | 27.96 |
-| Rex-M1 Preview | 33.79 | 27.44 |
+| PhysBrain-1.5-VLA-3B | 50.47 | 45.78 |
+| GigaBrain-0.8-WAM-Preview | 45.38 | 39.43 |
+| WALL-WM-2.0-Preview | 44.80 | 38.51 |
+| Era0 | 43.80 | 38.58 |
+| WorldScape Policy 2.5-Preview | 42.45 | 36.05 |
 
-RoboTwin mirror. Check the official board for newer submissions.
+Official table snapshot. Follow the leaderboard for newer submissions.
 
-### Hardware · overall · top 5 by score · Mirror updated 2026-10-09
+### Hardware · overall · top 5 by score · Updated 2026-12-21
 
 | Method | Score ↑ | SR % ↑ |
 | --- | ---: | ---: |
+| SLA-Preview | 42.33 | 33.89 |
+| MWA-Phoenix | 41.61 | 30.00 |
+| InternW0-Δ | 38.90 | 31.70 |
 | OpenWAM-α | 37.60 | 24.40 |
 | Pi-05 | 22.90 | 12.80 |
-| InternVLA-A1 | 12.00 | 7.20 |
-| GalaxeaVLA (G0) | 9.00 | 4.40 |
-| Xiaomi-Robotics-0 | 7.90 | 3.90 |
 
-RoboTwin mirror. Check the official board for newer submissions.
+Official table snapshot. Follow the leaderboard for newer submissions.
 
 ## BEHAVIOR Challenge 2025
 

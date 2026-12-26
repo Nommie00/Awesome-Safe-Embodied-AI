@@ -112,6 +112,18 @@ def run(browser, width):
     assert page.input_value('#nv-prop-0')=='Private scene' and 'Private' not in page.url
     assert len(requests)==2 and not errors,errors
     print('Novelty review passed',width,flush=True)
+    base=(ROOT/'docs/index.html').as_uri()
+    page.goto(base+'#papers?compare=2503.03480,2605.12386')
+    page.wait_for_selector('#modal[open]')
+    page.goto(base+'#novelty?idea=warning&lang=zh&query=PRIVATE&note=SECRET')
+    page.wait_for_function("location.hash.includes('pick=')")
+    assert 'idea=warning' in page.url and 'lang=zh' in page.url and 'pick=' in page.url,page.url
+    assert 'PRIVATE' not in page.url and 'SECRET' not in page.url
+    page.reload()
+    assert '故障预警' in page.input_value('#nv-question')
+    page.fill('#nv-query','SENSITIVE')
+    page.click('#nv-lang')
+    assert 'lang=zh' not in page.url and 'idea=warning' in page.url and 'SENSITIVE' not in page.url
     page.close()
 
 

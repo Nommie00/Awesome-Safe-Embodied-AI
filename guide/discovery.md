@@ -21,10 +21,18 @@ Matching preprints appear automatically. Search **Latest arXiv** on the homepage
 
 系统先排除修订稿，再要求机器人或具身场景与安全线索同时出现。标题命中优先展示，同组按编号排列。自动筛选会漏收或误收，不判断论文质量。首版覆盖五个分类，保留最近一期往前 30 个自然日内实际采集到的批次。每日论文和精选库分开统计。主项目不接入大模型，开发者可按 [Fork 开发指南](../FORKING.md) 在自己的副本中扩展。
 
-同一公告不会重复提交。上游无法访问或数据异常时保留上次结果，检查工作流日志后可手动重跑。RSS 只提供当前公告，错过的历史批次不会自动补齐。历史论文可能更名，引用或复现前请到 arXiv 核对最新版本、撤稿状态和正式出版信息。
+同一篇论文按 arXiv 编号和规范化标题去重。尝试、上次成功和公告日期分别显示，公告超过四天会提示。带日期的空公告和周末休刊不算漏日。缺失工作日、达到 2,000 条、非零但不足 100 条或非空且无初稿时，按五类官方近期列表与 API 元数据回查。每次最多核对两个日期。只有五类列表都覆盖目标日期且元数据齐全时才回补。核实不了会保留提示，历史修订稿可能无法恢复。历史论文可能更名，引用或复现前请到 arXiv 核对最新版本、撤稿状态和正式出版信息。
+
+## Coverage and recovery
+
+The feed records the latest attempt, last successful RSS check, source day and unresolved dates. An alert appears after four days without a dated edition. Weekends and dated empty editions are allowed. A missing weekday, at least 2,000 announcements, 1–99 announcements or no eligible records in a nonempty batch prompts verification. These are review thresholds. They do not establish that a feed was truncated.
+
+For up to two recent suspect dates per run, combine complete dated lists for all five categories (for example [cs.RO](https://arxiv.org/list/cs.RO/recent?show=2000)). Use the [arXiv API](https://info.arxiv.org/help/api/index.html) in batches of up to 100 IDs. Only records still identifiable as v1 are considered. A date bracketed by all five lists with no entries can be a closure. Missing pages, incomplete responses and dates outside the recent window leave a visible warning. There is no estimate based on submission time. A recovered day counts distinct listed IDs, so its volume excludes replacement announcements that RSS may include. Later revisions, withdrawals and title changes can prevent exact reconstruction.
+
+RSS uses up to three attempts for transient errors. List and API reads have at most two attempts each, at least three seconds apart, with a six-minute request budget. A failed RSS check retains published records and reports the failure after saving status. Repeated checks can update timestamps without adding papers.
 
 ## Maintenance
 
-Run `python tools/discovery.py` to preview counts. Use `python tools/discovery.py --apply` and then `python tools/build.py` to regenerate the local feed, README and standalone website. Run `python -m unittest discover -s tests` and `python tools/build.py --check` before publishing. Keep requests serial and at least three seconds apart. The workflow checks for changes before committing and deploying. A malformed or older response fails the run without replacing the published data.
+Run `python tools/discovery.py` to preview counts. Use `python tools/discovery.py --apply` and then `python tools/build.py` to regenerate the local feed, README and standalone website. Run `python -m unittest discover -s tests` and `python tools/build.py --check` before publishing. Keep requests serial and at least three seconds apart. The workflow checks for changes before committing and deploying. A malformed or older response fails the check and preserves previously matched records.
 
 The feed uses [arXiv announcement metadata](https://info.arxiv.org/help/rss.html) under the [arXiv API terms](https://info.arxiv.org/help/api/tou.html). PDFs remain on arXiv. This project is independent of arXiv.

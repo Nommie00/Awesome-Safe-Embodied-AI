@@ -2,6 +2,12 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-26",
+      "scanned": 0,
+      "eligible": 0,
+      "papers": []
+    },
+    {
       "date": "2026-12-25",
       "scanned": 965,
       "eligible": 547,
@@ -759,7 +765,10 @@
           "signal": "constraint violations",
           "inTitle": false
         }
-      ]
+      ],
+      "verified": true,
+      "archiveIds": 1441,
+      "archiveV1": 1366
     },
     {
       "date": "2026-12-21",
@@ -1188,5 +1197,11 @@
         }
       ]
     }
-  ]
+  ],
+  "health": {
+    "attempt": "2026-12-26T05:41:28+00:00",
+    "success": "2026-12-26T05:41:28+00:00",
+    "failed": false,
+    "issues": []
+  }
 }

@@ -53,3 +53,6 @@ nav{display:grid;grid-template-columns:repeat(4,auto);gap:8px 5px}
 #bench-scores table+small{display:block}
 #bench-detail caption a{color:var(--teal)}
 #bench-list small{line-height:1.45}
+.source-health,#bench-sync{font-size:14px;line-height:1.65;color:var(--ink);background:var(--mist);border-left:3px solid var(--teal);padding:10px 14px;overflow-wrap:anywhere}
+#bench-sync span{flex:1 1 280px}
+.bench-links a:first-child{text-decoration:underline;text-underline-offset:3px}

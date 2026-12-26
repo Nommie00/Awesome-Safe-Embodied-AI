@@ -8,7 +8,9 @@ Which robot safety claims have been tested on hardware? Explore **100 unique pap
 
 **Try it** · [Trace a guarantee to a robot experiment](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#research?topic=matrix&require=guarantee%2Creal) · [Compare SafeVLA and SafeManip](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#papers?compare=2503.03480,2605.12386) · [Check a research idea](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#novelty?idea=warning)
 
-Curated by [Yue Duan](https://github.com/Nommie00) · HUST · v1.0 · Literature reviewed 2026-12-18
+Curated by [Yue Duan](https://github.com/Nommie00) · HUST · v1.1 · Literature reviewed 2026-12-18
+
+[v1.1 changes · 更新说明](guide/v1.1.md) · [Update health](guide/updates.md) · [Previous release](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/releases/tag/v1.0)
 
 ## Three ways to explore the evidence
 
@@ -26,7 +28,9 @@ For offline use, download the HTML file and open it in your browser. Select **+ 
 
 **[Search recent papers](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily)** · [每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [How it works](guide/discovery.md)
 
-Latest announcement **2026-12-25** · 965 items · 547 new or cross-listed first versions · **8 matching papers**. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.
+Latest announcement **2026-12-26** · 0 items · 0 new or cross-listed first versions · **0 matching papers**. Last matching batch **2026-12-25** · 8 papers. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.
+
+Last successful check · 2026-12-26T05:41:28+00:00
 
 [Fork this project](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/fork) · [Developer guide · Fork 开发指南](FORKING.md) · [Feed JSON](data/discovery.json)
 
@@ -38,15 +42,16 @@ The upstream feed uses local matching rules without a language model or API key.
 
 Explore 12 benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.
 
-Each row shows the first entry for one protocol. See the linked boards for ties and submission conditions. The RoboDojo rows use the [RoboTwin mirror](https://robotwin-platform.github.io/leaderboard#robodojo).
+Each row shows the first entry for one protocol. See the linked boards for ties and submission conditions. RoboDojo uses ranked rows from the [official site](https://robodojo-benchmark.com/leaderboard). Check dates separately from successful fetches.
 
-| Board | Track | Leading entry | Metric | Source date |
-| --- | --- | --- | --- | --- |
-| [RoboTwin 2.0](https://robotwin-platform.github.io/leaderboard) | Co-training | Noe-0-Preview | Mean success 90.87% | 2026-12-02 |
-| [SafeVLA-Bench](https://safevla.org/leaderboard.html) | LIBERO | VLA-Adapter | Safety 80.90% | 2026-12-17 |
-| [RoboCasa 365](https://robocasa.ai/leaderboard) | Multi-task | HexaShell | Overall 77.10 | 2026-12-17 |
-| [RoboDojo](https://robodojo-benchmark.com/LeaderBoard) | Sim · mirror | VPP2 | Score 39.26 | 2026-10-09 |
-| [RoboDojo](https://robodojo-benchmark.com/LeaderBoard) | Real · mirror | OpenWAM-α | Score 37.60 | 2026-10-09 |
+| Board | Track | Leading entry | Metric | Source date | Last check (UTC) |
+| --- | --- | --- | --- | --- | --- |
+| [RoboTwin 2.0](https://robotwin-platform.github.io/leaderboard) | Co-training | Noe-0-Preview | Mean success 90.87% | 2026-12-02 | 2026-12-26 · OK |
+| [SafeVLA-Bench](https://safevla.org/leaderboard.html) | LIBERO | VLA-Adapter | Safety 80.90% | 2026-12-17 | 2026-12-26 · OK |
+| [RoboCasa 365](https://robocasa.ai/leaderboard) | Non-agentic | Xiaomi-Robotics-2 | Overall 69.20 | 2026-12-24 | 2026-12-26 · OK |
+| [RoboCasa 365](https://robocasa.ai/leaderboard) | Agentic | TermiAgent-RSI | Overall 93.20 | 2026-12-24 | 2026-12-26 · OK |
+| [RoboDojo](https://robodojo-benchmark.com/leaderboard) | Sim | PhysBrain-1.5-VLA-3B | Score 50.47 | 2026-12-21 | 2026-12-26 · OK |
+| [RoboDojo](https://robodojo-benchmark.com/leaderboard) | Hardware | SLA-Preview | Score 42.33 | 2026-12-21 | 2026-12-26 · OK |
 
 [Update policy · 榜单更新说明](guide/updates.md) · [Sync workflow](.github/workflows/sync-leaderboards.yml). GitHub Actions checks the snapshots daily when enabled. The browser can also check for newer results.
 
@@ -172,7 +177,7 @@ Use `python tools/check_links.py --external` for an optional network audit. Edit
 
 If this index helped you plan a study or find relevant work, please cite the version you used. Cite the original papers for their findings and record the source date for leaderboard results.
 
-Duan, Yue (2026). Awesome Safe Embodied AI (Version 1.0). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v1.0
+Duan, Yue (2026). Awesome Safe Embodied AI (Version 1.1). GitHub. https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v1.1
 
 [Citation metadata](CITATION.cff) · [Download BibTeX](https://nommie00.github.io/Awesome-Safe-Embodied-AI/citation.bib)
 
@@ -181,9 +186,9 @@ Duan, Yue (2026). Awesome Safe Embodied AI (Version 1.0). GitHub. https://github
   author = {Duan, Yue},
   title = {Awesome Safe Embodied {AI}},
   year = {2026},
-  version = {1.0},
+  version = {1.1},
   howpublished = {GitHub research index},
-  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v1.0}
+  url = {https://github.com/Nommie00/Awesome-Safe-Embodied-AI/tree/v1.1}
 }
 ```
 

@@ -10,16 +10,16 @@ const boards=(()=>{
     function groups(b){
         const packet=updates.state(b.key)?.packet;
         if(!packet)return b.tables;
-        return b.tables.map((g,i)=>({...g,...packet.tables[i]}));
+        return b.tables.map((g,i)=>({...g,date:packet.tables[i].date,rows:packet.tables[i].rows}));
     }
     function table(group,i){
         const headings=group.cols.map(c=>'<th scope="col">'+text(c)+'</th>').join('');
         const rows=group.rows.map(([name,...values])=>'<tr><th scope="row">'+esc(name)+'</th>'+
             values.map((v,i)=>'<td><span>'+text(group.cols[i])+'</span>'+v.toFixed(2)+'</td>').join('')+'</tr>').join('');
-        const stamp=group.date?(active.key==='dojo'?t('Mirror date ','镜像更新 '):t('Source date ','来源更新 '))+group.date:t('Checked ','核查于 ')+active.checked;
+        const stamp=group.date?t('Source date ','来源更新 ')+group.date:t('Checked ','核查于 ')+active.checked;
         return '<table><caption>'+text(group.title)+' <small> · '+stamp+
             (group.date&&updates.stale(group.date)?t(' · Over 30 days old',' · 已超 30 天'):'')+
-            (updates.urls(active.key)?' · '+link(updates.urls(active.key)[i],t('Data','数据源')):'')+'</small></caption><thead><tr><th scope="col">'+
+            (updates.urls(active.key)?' · '+link(updates.urls(active.key)[0],t('Data','数据源')):'')+'</small></caption><thead><tr><th scope="col">'+
             t('Method','方法')+'</th>'+headings+'</tr></thead><tbody>'+rows+'</tbody></table><small>'+text(group.notes)+'</small>';
     }
     function scores(){
@@ -27,10 +27,16 @@ const boards=(()=>{
         const state=updates.state(active.key),box=el('bench-sync');
         if(state){
             const refreshed=state.packet?.at;
-            const timestamp=refreshed?new Date(refreshed).toLocaleString(t('en-GB','zh-CN'),{hour12:false}):'';
+            const h=state.packet?.health||active.health;
+            const mirror=h.mirror?.map(d=>d+(updates.stale(d)?t(' (stale)','（过期）'):'')).join(' / ');
+            const timestamp=localTime(refreshed);
             const status=state.busy?t('Checking…','检查中…'):state.failed?t('Update failed. Retained previous data.','更新失败，保留上次数据。'):'';
             box.querySelector('span').textContent=[
-                status,refreshed?t('Last successful check ','上次成功核对 ')+timestamp:t('Built-in snapshot','内置快照'),
+                healthLine(h,t),
+                active.key==='dojo'?t('Official snapshot','官网快照')+(h.failed?
+                    t(' · Mirror only for reference ',' · 镜像仅供参考 ')+(mirror||t('unavailable','不可用')):''):'',
+                status,state.attempt&&(state.failed||state.busy)?t('Browser attempt ','浏览器尝试 ')+localTime(state.attempt):'',
+                refreshed?t('Last browser check passed ','上次浏览器检查成功 ')+timestamp:t('Built-in snapshot','内置快照'),
                 !state.saved?t('Session only','仅本次浏览有效'):''
             ].filter(Boolean).join(' · ');
             el('bench-refresh').disabled=state.busy;
@@ -42,8 +48,9 @@ const boards=(()=>{
         if(!b){pane.innerHTML='<p>'+t('No match. Clear a filter or try another name.','没有匹配的基准。请清除筛选或换个名称。')+'</p>';return;}
         pane.innerHTML='<div class="label">'+[b.area,b.setting,b.kind].map(label).join(' · ')+'</div><h3>'+esc(b.name)+'</h3>'+
             '<p>'+text(b.protocol)+'</p><p><b>'+t('Measures','指标')+'</b> · '+text(b.metric)+'</p>'+
-            '<div class="bench-links">'+link(b.source,t('Open '+b.kind.toLowerCase(),'查看'+label(b.kind)))+
-            link(b.home,b.key==='dojo'?t('Track preview','赛道预览'):t('Project','项目入口'))+
+            '<div class="bench-links">'+link(b.source,b.key==='dojo'?t('Official simulation','官网仿真榜'):t('Open '+b.kind.toLowerCase(),'查看'+label(b.kind)))+
+            (b.key==='dojo'?link(b.source+'#realworld',t('Official hardware','官网真机榜')):'')+
+            link(b.home,b.key==='dojo'?t('Mirror · may lag','镜像 · 可能滞后'):t('Project','项目入口'))+
             (b.paper?trigger(byId.get(b.paper),t('Paper details','论文详情')):'')+
             '<button id="bench-plan">'+t('Use in my plan →','用于我的研究计划 →')+'</button></div>'+
             (updates.state(b.key)?'<div id="bench-sync"><span role="status"></span><button class="textlink" id="bench-refresh">'+
@@ -84,8 +91,8 @@ const boards=(()=>{
             '<p>'+t('Compare scores only within a shared protocol. Study results and archives remain fixed.',
                 '仅在同一评测协议下比较。研究结果与历史榜单保留原始记录。')+'</p>'+
             '<div class="bench-auto"><label><input id="bench-auto" type="checkbox" '+(updates.enabled?'checked':'')+'>'+
-            t('Auto-update','自动更新')+'</label><small>'+t('Check four boards when viewed, once per 24 h. Offline fallback included.',
-                '浏览时联网核对 4 个榜单，成功后 24 小时内复用结果。离线可读。')+'</small></div>'+
+            t('Auto-update','自动更新')+'</label><small>'+t('Check three boards and the saved RoboDojo snapshot once per 24 h. Offline fallback included.',
+                '每 24 小时检查三个官网榜单及 RoboDojo 已保存的官网快照。离线可读。')+'</small></div>'+
             '<div class="bench-fields"><input id="bench-term" type="search" value="'+esc(filters.term)+'" aria-label="'+
             t('Search benchmarks','搜索评测基准')+'" placeholder="'+t('Benchmark, model or metric','基准、模型或指标')+'">'+
             options('area',t('All goals','全部目标'),['Safety','Capability'])+

@@ -339,6 +339,10 @@ def outputs(data):
     discovery.validate(feed)
     feed['days']=discovery.without_curated(feed,data)
     latest=feed['days'][0]
+    dojo=next(b for b in data['benchmarks'] if b['key']=='dojo')
+    snapshot=dict(protocol='robodojo-ranked-average-v1',tracks=['sim','real'],health=dojo['health'],
+                  tables=[dict(date=t['date'],rows=t['rows']) for t in dojo['tables']])
+    yield 'docs/dojo.json', json.dumps(snapshot,ensure_ascii=False,indent=2)
     yield 'docs/index.html', website(data,counts,citation,index_bib,feed)
     yield 'docs/.nojekyll',''
     yield from topic_pages.guides(data,SITE)
@@ -352,12 +356,19 @@ def outputs(data):
     yield 'guide/published.bib','\n\n'.join(map(published_bib,published))
     heading = ('[Index](../README.md) · [Resources](resources.md) · [Review policy](../CONTRIBUTING.md) · [arXiv BibTeX](papers.bib) · [Published BibTeX](published.bib)\n\n'
                'Title links lead to the original arXiv record. Dates refer to first posting. Omitted attributes remain unverified.')
+    h=feed.get('health',{})
+    pending=', '.join(i['date']+' ('+i['reason']+')' for i in h.get('issues',[]))
+    status='Check failed' if h.get('failed') else 'Last successful check'
+    last_match=next((b for b in feed['days'] if b['papers']),None)
+    prior=(f' Last matching batch **{last_match["date"]}** · {len(last_match["papers"])} papers.'
+           if last_match and last_match!=latest else '')
     readme = [f'# {TITLE}',
               f'**[Explore the website]({SITE})** · [中文导读](guide/zh.md) · [Daily papers]({SITE}#daily) · [Cite this project](#citation) · [Watch demo]({REPO}/releases/download/v1.0/evidence-demo.webm) · [Release]({REPO}/releases/latest)',
               f'Which robot safety claims have been tested on hardware? Explore **{len(papers)} unique papers** across **{len(cats)} areas** and **{len(data["benchmarks"])} benchmarks**. Compare the assumptions behind each claim with the experiments the authors report.',
               f'[![Safety evidence matrix showing evidence types, hardware experiments and conditional guarantees](docs/evidence-matrix.png)]({SITE}#research?topic=matrix)',
               f'**Try it** · [Trace a guarantee to a robot experiment]({SITE}#research?topic=matrix&require=guarantee%2Creal) · [Compare SafeVLA and SafeManip]({SITE}#papers?compare=2503.03480,2605.12386) · [Check a research idea]({SITE}#novelty?idea=warning)',
               f'Curated by [Yue Duan](https://github.com/{data["handle"]}) · HUST · v{data["version"]} · Literature reviewed {data["reviewed"]}',
+              '[v1.1 changes · 更新说明](guide/v1.1.md) · [Update health](guide/updates.md) · [Previous release](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/releases/tag/v1.0)',
               '## Three ways to explore the evidence',
               f'| Research question | Reading guide | Interactive example |\n| --- | --- | --- |\n'
               f'| Do fewer violations mean a safer policy? | [VLA safety metrics]({SITE}vla-safety/) | [Compare measurement units]({SITE}#research?topic=exposure) |\n'
@@ -367,13 +378,14 @@ def outputs(data):
               'For offline use, download the HTML file and open it in your browser. Select **+ Compare** on two or three papers to inspect assumptions and experiments side by side. External sources require a connection.',
               '## Daily arXiv discovery',
               f'**[Search recent papers]({SITE}#daily)** · [每日论文]({SITE}#daily?lang=zh) · [How it works](guide/discovery.md)',
-              f'Latest announcement **{latest["date"]}** · {latest["scanned"]:,} items · {latest["eligible"]:,} new or cross-listed first versions · **{len(latest["papers"])} matching papers**. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.',
+              f'Latest announcement **{latest["date"]}** · {latest["scanned"]:,} items · {latest["eligible"]:,} new or cross-listed first versions · **{len(latest["papers"])} matching papers**.{prior} Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.',
+              f'{status} · {h.get("attempt","—")}'+(' · Coverage to verify · '+pending if pending else ''),
               f'[Fork this project]({REPO}/fork) · [Developer guide · Fork 开发指南](FORKING.md) · [Feed JSON](data/discovery.json)',
               'The upstream feed uses local matching rules without a language model or API key. You can build your own integrations in a fork.',
               '## Benchmarks and leaderboards',
               '[Evaluation guide](guide/benchmarks.md) · [评测基准与榜单](guide/benchmarks-zh.md)',
               f'Explore {len(data["benchmarks"])} benchmarks. Start with RoboTwin 2.0 for bimanual task success, RoboRisk for hazardous outcomes or SafeVLA-Bench for safety evaluation. Filter by goal, setting and source in the offline website. Select a benchmark to include its protocol and limitations in your plan.',
-              'Each row shows the first entry for one protocol. See the linked boards for ties and submission conditions. The RoboDojo rows use the [RoboTwin mirror](https://robotwin-platform.github.io/leaderboard#robodojo).',
+              'Each row shows the first entry for one protocol. See the linked boards for ties and submission conditions. RoboDojo uses ranked rows from the [official site](https://robodojo-benchmark.com/leaderboard). Check dates separately from successful fetches.',
               board_summary(data),
               '[Update policy · 榜单更新说明](guide/updates.md) · [Sync workflow](.github/workflows/sync-leaderboards.yml). GitHub Actions checks the snapshots daily when enabled. The browser can also check for newer results.',
               '## Safety evidence matrix and cross-paper analysis',

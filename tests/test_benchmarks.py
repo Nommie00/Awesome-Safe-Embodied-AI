@@ -19,7 +19,7 @@ class BenchmarkTests(unittest.TestCase):
         self.assertEqual(len(self.entries), 12)
         self.assertEqual(sum(b['kind']=='Leaderboard' for b in self.entries), 4)
         tables = [t for b in self.entries for t in b['tables']]
-        self.assertEqual((len(tables),sum(len(t['rows']) for t in tables)), (7,33))
+        self.assertEqual((len(tables),sum(len(t['rows']) for t in tables)), (8,38))
         for zh in (True, False):
             page = directory(self.data, zh)
             for b in self.entries:
