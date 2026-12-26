@@ -14,7 +14,7 @@ Bimanual control on Aloha-AgileX. The board specifies 50 tasks with 100 trials p
 
 **Limit** · Check training track, depth and goal-image inputs. Success under randomization measures robustness, not physical safety.
 
-Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+Attempt 2026-12-26T05:47:49+00:00 · Success 2026-12-26T05:47:49+00:00
 
 ### Co-training · top 5 by mean (%) · Updated 2026-12-02
 
@@ -70,7 +70,7 @@ Check safety constraints on manipulation rollouts. Keep the LIBERO aggregate sep
 
 **Limit** · Check which constraints actually apply. A safe episode may fail the task, and a completed task may violate a rule.
 
-Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+Attempt 2026-12-26T05:47:49+00:00 · Success 2026-12-26T05:47:49+00:00
 
 ### LIBERO · top 5 by safety (%) · Updated 2026-12-17
 
@@ -94,7 +94,7 @@ The multi-task board covers 50 kitchen tasks across three splits.
 
 **Limit** · Compare within one track only. Agentic systems may use additional reasoning or tools. Check transfer to unseen combinations.
 
-Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+Attempt 2026-12-26T05:47:49+00:00 · Success 2026-12-26T05:47:49+00:00
 
 ### Non-agentic · top 5 by overall score · Updated 2026-12-24
 
@@ -130,7 +130,7 @@ Official ranked simulation and hardware entries, with unranked references and th
 
 **Limit** · Keep simulation and hardware results apart. Check which platform and policy inputs were used.
 
-Attempt 2026-12-26T05:42:58+00:00 · Success 2026-12-26T05:42:58+00:00
+Attempt 2026-12-26T05:47:49+00:00 · Success 2026-12-26T05:47:49+00:00
 
 ### Simulation · overall · top 5 by score · Updated 2026-12-21
 
