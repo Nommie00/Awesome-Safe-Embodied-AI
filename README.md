@@ -46,12 +46,12 @@ Each row shows the first entry for one protocol. See the linked boards for ties 
 
 | Board | Track | Leading entry | Metric | Source date | Last check (UTC) |
 | --- | --- | --- | --- | --- | --- |
-| [RoboTwin 2.0](https://robotwin-platform.github.io/leaderboard) | Co-training | Noe-0-Preview | Mean success 90.87% | 2026-12-02 | 2026-12-26 · OK |
-| [SafeVLA-Bench](https://safevla.org/leaderboard.html) | LIBERO | VLA-Adapter | Safety 80.90% | 2026-12-17 | 2026-12-26 · OK |
-| [RoboCasa 365](https://robocasa.ai/leaderboard) | Non-agentic | Xiaomi-Robotics-2 | Overall 69.20 | 2026-12-24 | 2026-12-26 · OK |
-| [RoboCasa 365](https://robocasa.ai/leaderboard) | Agentic | TermiAgent-RSI | Overall 93.20 | 2026-12-24 | 2026-12-26 · OK |
-| [RoboDojo](https://robodojo-benchmark.com/leaderboard) | Sim | PhysBrain-1.5-VLA-3B | Score 50.47 | 2026-12-21 | 2026-12-26 · OK |
-| [RoboDojo](https://robodojo-benchmark.com/leaderboard) | Hardware | SLA-Preview | Score 42.33 | 2026-12-21 | 2026-12-26 · OK |
+| [RoboTwin 2.0](https://robotwin-platform.github.io/leaderboard) | Co-training | Noe-0-Preview | Mean success 90.87% | 2026-12-02 | 2026-12-27 · OK |
+| [SafeVLA-Bench](https://safevla.org/leaderboard.html) | LIBERO | VLA-Adapter | Safety 80.90% | 2026-12-17 | 2026-12-27 · OK |
+| [RoboCasa 365](https://robocasa.ai/leaderboard) | Non-agentic | Xiaomi-Robotics-2 | Overall 69.20 | 2026-12-24 | 2026-12-27 · OK |
+| [RoboCasa 365](https://robocasa.ai/leaderboard) | Agentic | TermiAgent-RSI | Overall 93.20 | 2026-12-24 | 2026-12-27 · OK |
+| [RoboDojo](https://robodojo-benchmark.com/leaderboard) | Sim | PhysBrain-1.5-VLA-3B | Score 50.47 | 2026-12-21 | 2026-12-27 · OK |
+| [RoboDojo](https://robodojo-benchmark.com/leaderboard) | Hardware | SLA-Preview | Score 42.33 | 2026-12-21 | 2026-12-27 · OK |
 
 [Update policy · 榜单更新说明](guide/updates.md) · [Sync workflow](.github/workflows/sync-leaderboards.yml). GitHub Actions checks the snapshots daily when enabled. The browser can also check for newer results.
 
