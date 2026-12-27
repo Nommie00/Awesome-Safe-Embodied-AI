@@ -2,6 +2,12 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-27",
+      "scanned": 0,
+      "eligible": 0,
+      "papers": []
+    },
+    {
       "date": "2026-12-26",
       "scanned": 0,
       "eligible": 0,
@@ -1199,8 +1205,8 @@
     }
   ],
   "health": {
-    "attempt": "2026-12-26T13:38:05+00:00",
-    "success": "2026-12-26T13:38:05+00:00",
+    "attempt": "2026-12-27T13:52:05+00:00",
+    "success": "2026-12-27T13:52:05+00:00",
     "failed": false,
     "issues": []
   }
