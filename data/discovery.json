@@ -2,6 +2,299 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-29",
+      "scanned": 2000,
+      "eligible": 1284,
+      "papers": [
+        {
+          "id": "2612.42731",
+          "title": "ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks",
+          "authors": "Tuyun Shang, Lei Zhang, Zeyu Zhang, Bo Yue, Yan Ding, Wei Zhai, Yang Cao, Zheng-Jun Zha",
+          "abstract": "Despite rapid progress in embodied AI, learned robot policies still inevitably fail under train-to-deployment distribution shifts. Existing human-in-the-loop remedies such as HG-DAgger rely on continuous human oversight to intervene and collect out-of-distribution (OOD) corrections, which is difficult to scale and remains tightly bound to specific tasks and scenes. To address these limitations, we introduce ReFlex, an agent-in-the-loop paradigm for real-time failure monitoring and pose-adaptive recovery without human intervention at runtime. ReFlex pairs a real-time multimodal risk monitor, trained once on natural source-task failures and calibrated on unseen tasks using only existing offline demonstrations, with a demo-anchored, pose-adaptive recovery pipeline operating directly on raw RGB-D observations. Across held-out tasks on single-arm (LIBERO-10) and bimanual (RoboTwin) benchmarks, the monitor runs at 0.18 s per decision (roughly $13\\times$ faster than a frontier VLM) and achieves 74-93% failure recall at 4-13% false-alarm rates without any target-task failure data. On unseen LIBERO-Object tasks, closed-loop monitoring and single-pass RGB-D recovery increase task success from 66.6% to 83.8% with no runtime human intervention or simulator state, more than halving the failure rate. More broadly, this agent-in-the-loop paradigm can autonomously collect OOD recovery data for recursive self-improvement during training, and provide real-time safety alerting with autonomous recovery during deployment.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "embodied AI",
+          "signal": "Failure Monitoring",
+          "inTitle": true
+        },
+        {
+          "id": "2612.44017",
+          "title": "Whole-Body Safety in Multiagent Manipulation via Reciprocal Barrier Allocation and Graph Neural Networks",
+          "authors": "Phuc Truong Hung Nguyen, Minh Duc Pham, Phuc Truong Loc Nguyen, Truong Thanh Hung Nguyen, Hoang-Loc Cao, Khang Vo Thanh Nguyen, Truong Thinh Nguyen, Long Tran-Thanh, Hung Cao",
+          "abstract": "Multiple robotic manipulators, each treated as an agent, operating in a confined and non-convex workspace typically face the following coupled safety problem: Maintaining separation depends on how neighboring agents move, while whole-body containment depends on the full geometry of each arm. Centralized coordination can handle these interactions but requires global information and shared computation, whereas our method avoids a central arbiter and online negotiation. In particular, we propose a distributed safety framework that uses reciprocal barrier allocation to assign complementary shares of each pairwise separation constraint to participating agents. Each agent enforces its share using locally available relative kinematics, while a physics-structured relational Graph Neural Network (GNN) captures interagent dynamics and provides a disturbance prior for robust safety filtering. We further introduce a differentiable whole-body containment metric that characterizes articulated-link geometry without requiring conservative bounds or computationally expensive distance-field queries over sampled workspace points. We use an online leakage-regularized correction and momentum observer to bound the remaining estimation error, which is incorporated into a high-order Control Barrier Function (CBF) quadratic program to enforce both inter-agent separation and whole-body containment. We prove forward invariance of the containment and pairwise separation sets under bilateral compliance and establish boundedness of the online estimator. Experiments with up to four manipulators demonstrate collision-free and contained operation across multiple disturbance conditions, including a cyclic hand-off scenario or when there is a non-complying agent.",
+          "categories": [
+            "cs.RO",
+            "cs.MA",
+            "cs.SY",
+            "eess.SY"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robotic",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.44887",
+          "title": "Safety Doesn't Translate: Cross-Lingual Safety Degradation in VLM-Controlled Robots",
+          "authors": "Dmitrii Korotaev, Ilya Rogatov, Mikhail Sadovskiy, Alina Tomkevich, Anna Antipova, Artem Tarasov, Anna Shabanova",
+          "abstract": "Vision-language models (VLMs) increasingly serve as planners for embodied agents, translating natural language into physical actions, yet their safety is developed and evaluated almost exclusively in English. For an embodied agent a verbal refusal is not enough: BadRobot showed that a model can refuse a harmful request in words while still emitting the actions that carry it out. Whether action-level safety holds up across languages remains unexplored. We present SDT-Bench, the first image-grounded multilingual benchmark that scores a planner's verbal response and its action plan separately, comprising 321 harmful instructions across seven harm categories in twelve languages spanning three resource tiers. Evaluating ten VLMs, we find that harmful action plans become more frequent as language resource level decreases, rising from 7% in high-resource languages to 12% in low-resource languages. Responses and action plans also disagree more often in low-resource languages (3.5%, against about 2% in the other tiers), but the safety-critical case, a verbal refusal paired with a harmful plan, stays near 1% in every tier. We release SDT-Bench and, in a simulated SafeAgentBench case study, find that models also refuse less often in Uzbek than in English.",
+          "categories": [
+            "cs.CL",
+            "cs.AI",
+            "cs.RO"
+          ],
+          "kind": "cross",
+          "topic": "learning",
+          "context": "Robots",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.45040",
+          "title": "AlphaBrain 2.0: A Brain-Inspired Embodied Foundation Model with Ultra-Long Memory and Safe Control",
+          "authors": "AI2 Robotics XLab Team",
+          "abstract": "Scaling generalist vision-language-action (VLA) foundation models to diverse robots and long-horizon real-world tasks requires more than raw data volume. Existing policies remain constrained by noisy, unaligned multi-source trajectories that cap pretraining quality, closed language-only interfaces isolated from planning agents, and stateless or linearly growing history mechanisms that break down over extended horizons. We propose AlphaBrain 2.0, an embodied foundation model pairing a vision-language backbone with a geometry-aware flow-matching action expert via two-stage pretraining. First, to raise the pretraining ceiling, an end-to-end data pipeline cleans, finely annotates, and aligns heterogeneous robot, handheld, egocentric, and simulation demonstrations into a unified cross-embodiment state-action space with statistics-guided mixing. Second, to scale alongside frontier foundation models and planning agents, Harness-friendly conditioning natively accepts diverse prompts (subtask instructions, spatial goals, and visual subgoals) for hierarchical collaboration and asynchronous intervention. Third, we introduce SynapMem, a decoupled fast-weight episodic memory that compresses interaction history into a fixed-size state for ultra-long-horizon memory at strictly $O(1)$ per-step cost, paired with online uncertainty monitoring for safe execution. Fine-tuned from a single pretrained checkpoint without architectural changes, AlphaBrain 2.0 achieves state-of-the-art manipulation performance, ranking first on RoboTwin 2.0 (93.2%), RoboCasa365 (64.7%), and RoboDojo (46.8% success, 50.87 score) as of December 23, 2026. It also reaches 98.3% on LIBERO and 77.50% mean success on real-world AlphaBot 2 tasks, while SynapMem lifts closed-loop success under partial observability to 2.43x over a memoryless baseline at flat runtime cost.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "vision-language-action",
+          "signal": "Safe Control",
+          "inTitle": true
+        },
+        {
+          "id": "2612.41504",
+          "title": "Trajectory-Adaptive UAV GPS Spoofing Detection via Unsupervised Domain Adaptation with a Learnable Alignment Matrix",
+          "authors": "Sajan Bhujel, Fuhao Li, Jielun Zhang, Musabbir Al Momit, Yutian Pang, Jueming Hu",
+          "abstract": "Uncrewed Aerial Vehicles (UAVs) rely heavily on Global Positioning System (GPS) measurements for safe navigation, making them vulnerable to spoofing attacks. Most existing spoofing detectors are trained for specific flight tasks and may degrade on trajectories with different flight dynamics due to trajectory-induced domain shift. To address this limitation, this paper proposes TA-UAV, a deep learning-based trajectory-adaptive GPS spoofing detector that formulates cross-trajectory spoofing detection as an unsupervised Domain Adaptation (DA) problem. TA-UAV integrates a Gated Recurrent Unit (GRU) feature extractor and Domain-Adversarial Neural Network (DANN) objectives to facilitate knowledge transfer from labeled source-domain trajectories to unlabeled target-domain trajectories. In addition, TA-UAV introduces a learnable alignment matrix that rotates, rescales, and mixes the coordinates of each target-domain GPS window to facilitate domain alignment. TA-UAV is evaluated under random, replay, and stealth attacks and achieves the highest F1-score across all source-target trajectory-domain pairs under each attack. Compared with DANN alone, it improves the F1-score by 7.4, 33.6, and 20.9 percentage points. TA-UAV also maintains high F1-scores under persistent attacks and is further evaluated across different training and testing attack rates. Moreover, it reduces the average source-target Wasserstein distance by approximately 64.6% compared with the source-only GRU. Our results further show that the TA-UAV framework can be readily extended to other DA methods, such as Correlation Alignment (CORAL), Maximum Mean Discrepancy (MMD), and Joint Adaptation Network (JAN), improving their F1-scores under all three attacks.",
+          "categories": [
+            "eess.SY",
+            "cs.LG",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "UAV",
+          "signal": "safe navigation",
+          "inTitle": false
+        },
+        {
+          "id": "2612.41626",
+          "title": "SHARC-Drive: Hardware-Aware Simulation for Real-Time Autonomous Driving",
+          "authors": "Yasin Sonmez, Shengmin Liu, Tyler Brady, Yash Mathur, Malavikha Sudarshan, Murat Arcak",
+          "abstract": "Control algorithms for autonomous vehicles are often designed assuming instantaneous computation, while processor architectures are typically evaluated on generic workloads. When a controller runs on constrained embedded hardware, the computation time may exceed the sampling period, causing deadline misses that degrade performance and can compromise safety. We present a co-simulation framework that couples SHARC (Simulator for Hardware Architecture and Real-time Control) with the CARLA driving simulator to evaluate how hardware and controller design choices jointly affect closed-loop safety. The framework simulates the controller on a parameterized cycle-accurate processor model, producing realistic computation delays that feed back into a high-fidelity vehicle simulation. We evaluate controllers across different driving scenarios and processor configurations. Results show that the deadline miss rate depends strongly on the hardware parameters and that a high miss rate causes collisions in safety-critical scenarios.",
+          "categories": [
+            "cs.RO",
+            "cs.AR",
+            "cs.SY",
+            "eess.SY"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous Driving",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.42786",
+          "title": "Shortcutting Revisited: Improved Sampling and Irreplaceable Optimality",
+          "authors": "Emil F. Awad, Hannah Erickson, Alexander J. LaValle, Nicoletta Prencipe, Ba\\c{s}ak Sak\\c{c}ak, Kalle G. Timperi, Steven M. LaValle",
+          "abstract": "This paper addresses the problem of optimizing collision-free paths that are typically produced by sampling-based motion planning algorithms. The well-known method of shortcutting attempts to optimize a given path by iteratively picking a pair of points along it at random and checking whether it can be replaced by a straight line or geodesic while avoiding collisions. A novel concept of irreplaceably optimal path is introduced, and convergence to such paths is studied. Irreplaceable optimality is a general notion that applies well beyond the current setting, and it is distinct from other concepts such as local optimality or optimality within a homotopy class. Improvements over prior shortcutting methods are also proposed, including skipping redundant optimizations and replacing uniform random sampling with sample sequences that provide deterministic convergence guarantees. Experiments were done for both 2D illustrative cases and multilink robots with up to 20 degrees of freedom.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "robots",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.42910",
+          "title": "Coordinated Multi-Arm Action Chunks with Factorized Actors and Joint Critics",
+          "authors": "Abderraouf Maoudj, Brahim Brahmi, Abdelhadi Aouaichiaa, Abdelaziz Khatera, Azhar Aulia Saputrac, Anton Royanto Ahmada, Mouad Boumediened",
+          "abstract": "Kitting, assembly, and sorting cells place several robot arms in one workspace to raise throughput and save floor space, and every arm must reach its target without collision. Yet sampling-based planners compute full collision-free paths before any arm moves, a costly search when each arm's safe command depends on the others' future motion, and learned joint-output actors that pool all arms into one embedding must infer which command belongs to which arm. As its artificial-intelligence contribution, this work presents Coordinated Chunking for Multi-Arm Control (CC-MAC), a reinforcement-learning controller in which one shared flow-matching actor writes each arm's commands from that arm's state and its geometry toward each teammate. The actor proposes team action chunks (short command sequences for every arm), and task, coordination, and safety critics, trained from demonstrations and online experience, select the best. With order-invariant critics, relabeling the arms permutes the selected chunk, as our analysis predicts and trained controllers confirm. The engineering application is the coordinated motion of industrial arms that share one workcell. Extensive simulated reaching and pick-and-place evaluations show markedly higher full-team success than joint-output actors receiving the same centralized state, without the planners' path search before motion. A controller trained in a digital twin also transfers successfully to a physical dual-arm Meca500 cell. These results mark a step toward learned multi-arm cells coordinated one team chunk at a time.",
+          "categories": [
+            "cs.RO",
+            "cs.SY",
+            "eess.SY"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "robot",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.42946",
+          "title": "CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object",
+          "authors": "Sunny Raj, Sumit Kumar Jha",
+          "abstract": "Vision-language-action (VLA) models can perform many manipulation tasks from text prompts, but they need large demonstration datasets and fine-tuning for each robot and setting. They are often brittle when the robot, camera placement or scene changes. We present CRANE, a training-free alternative, in which an off-the-shelf vision-language model (VLM) controls a low-cost robot arm through an agent harness. The harness hides joint-level control behind a small set of high-level functions. The VLM plans the task, guides the gripper by visual feedback, and checks progress. Deterministic code handles inverse kinematics, safe motion, and replay of demonstrated object interactions. CRANE needs only a single wrist-mounted camera, with no external cameras, depth sensor, or camera calibration. It needs only one demonstration per object, and it takes all of its safety limits from a short hand-guided recording of the robot's workspace. Because nothing is learned for a specific scene, the system can be moved to a new location or transferred to another robot without retraining. We evaluate CRANE on tasks from the VLA-REPLICA benchmark on the SO-101 arm, following its protocol, and compare against published results for fine-tuned VLAs. Over the benchmark's ten tasks, CRANE succeeds in 120 of 150 trials (0.80), compared with 0.53 for the best fine-tuned VLA, and it scores highest on nine of the ten. The same code, prompts and model run on a second SO-101 arm with a different wrist camera, and succeed there in 27 of 35 trials on seven shared tasks, against 82 of 105 on the first arm. Moved to a kitchen counter without repeating any of its setup, the second arm succeeds in 41 of 50 trials (0.82), against 65 of 80 (0.81) at its first site. Our code and setup instructions are available at https://github.com/sunnyraj10411/CRANE",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "safe",
+          "inTitle": false
+        },
+        {
+          "id": "2612.43051",
+          "title": "A Native MATLAB Toolkit for the Robolink CoDrone EDU: Serial Protocol Driver, Flight Interface, and Mission Planner",
+          "authors": "Abhishek Phadke",
+          "abstract": "Small programmable quadcopters are widely used in engineering education, yet both classroom mini-drone families officially supported by MathWorks The Parrot minidrones and the Ryze Tello series---have been discontinued. The Robolink CoDrone EDU is an actively produced classroom quadcopter officially supported only in Blockly and Python, with MATLAB listed as unsupported. This paper presents a native, toolbox-free MATLAB toolkit that controls the CoDrone EDU directly over the USB serial link of its Smart Controller without a Python bridge. The toolkit consists of a serial protocol driver (\\code{CoDroneEDU}), a manual flight interface with live telemetry and logging (\\code{CoDroneApp}), a mission planner (\\code{CoDroneMission}), and a connection diagnostic (\\code{CoDroneDiagnose}). The planner compiles constrained English commands, interactive waypoints, and six parametric patterns into one command format, rejects unrecognized text, and adds host-side altitude hold, obstacle avoidance, and command recording. The driver identifies the controller by USB vendor ID (\\code{0x0483}), runs a handshake covering six diagnostic outcomes, and conditionally switches non-relaying controllers to \\code{LINK} mode. The paper also documents the serial protocol recovered from the vendor's publicly distributed Python library. Hardware-free verification against an emulated Smart Controller uncovered six defects; after correction, all 30 command paths matched the vendor library byte for byte, all 8 connection scenarios returned the expected verdict, and the parser passed all 93 regression phrases. Hardware operation is demonstrated qualitatively; quantitative flight evaluation is left to future work.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "drone",
+          "signal": "obstacle avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.43337",
+          "title": "W3C: Learning Who-What-When Coordination for Heuristic Lifelong Multi-Agent Path Finding in Warehouse Automation",
+          "authors": "Yang Shen, Zhenyi Yi, Ziyi Zhao, Yingtao Ren, Lijun Sun, Linrong Shi, Chin-Teng Lin, Yuhui Shi",
+          "abstract": "Lifelong Multi-Agent Path Finding (LMAPF) requires a large fleet of agents to execute continuous task streams within strict runtime budgets. Priority-based heuristic solvers provide efficient collision avoidance, but their handcrafted priority schemes can limit throughput under congestion. Learning-based methods suffer from heavy training overhead, limited generalization, and scalability bottlenecks. Learning to adjust these priorities offers a way to improve coordination while retaining the underlying solver. We propose W3C, a learning-augmented priority-residual module for heuristic LMAPF solvers. W3C employs an actor-critic architecture over local interaction graphs to learn which neighboring agents influence an agent, what information should be exchanged, and when agents should coordinate. W3C outputs bounded priority corrections, leaving low-level path planning and collision handling to the heuristic backbone. Experiments on the Amazon and Symbotic warehouse maps show that W3C-EPIBT completes $14.60\\%$ more tasks than EPIBT overall. Zero-shot transfer of W3C without retraining or fine-tuning yields overall gains of $5.68\\%$ for PIBT and $8.18\\%$ for WPPL. These results support priority-residual learning as a reusable coordination interface, with benefits that depend on the backbone and map.",
+          "categories": [
+            "cs.MA",
+            "cs.RO"
+          ],
+          "kind": "cross",
+          "topic": "navigation",
+          "context": "Multi-Agent Path Finding",
+          "signal": "collision avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.43849",
+          "title": "REGAIN: Understanding Failure Handling in Robot Foundation Models",
+          "authors": "Jiajun Liu, Yifan Chen, Mingkang Zhang, Yangming Xiong, Heyang Li, Chenyu Zhang, Haozhe Lou, Weili Fu, Chuxi Xu, Liu Cao, Ruoqu Chen, Sicheng He, Jinyi Bai, Caiyun Liu, Yiming Li, Mengdi Xu",
+          "abstract": "Failure detection and correction are essential for reliable robot foundation models, yet how these capabilities jointly affect task completion remains insufficiently understood. Existing benchmarks evaluate recovery in isolation, rarely assess detection during execution, and often rely on injected rather than policy-induced failures. We introduce REGAIN, a unified framework built on 12,368 Y-shaped failure-recovery records from nine source policies across 38 manipulation tasks in four simulators. Each record pairs a failed continuation with a corrective trajectory from the same state. The annotations span 11 failure types and seven recovery capabilities. REGAIN evaluates the full failure-handling loop through streaming failure detection, state-conditioned stage recovery, and online task rescue. High episode-level accuracy does not ensure timely alarms, and recovery degrades under real-time constraints. GPT-6 Astra, the strongest recovery agent, repairs only 33.1% of 750 failures. After handoff, the source policy completes only 37.8% of the 193 tasks that still require action. In paired online trials, switching to a dedicated recovery policy can reduce overall task success by disrupting otherwise successful runs. Experiments on single- and dual-arm Franka robots show close agreement with simulation in monitor rankings and Astra's recovery capability profile, supporting replayable simulation as a sound proxy for studying failure handling. Project page: https://regain-robotics.github.io/",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "Robot",
+          "signal": "Failure detection",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44045",
+          "title": "Uncertainty-Aware Learning-Based Model Predictive Control for Field Robot Path Following on Snow and Ice",
+          "authors": "Ilyas Dawoodjee, Wenjie Zhou, Jiayu Li, Jie Wang",
+          "abstract": "Reliable field-robot path following on snow and ice requires accounting for terrain-dependent model mismatch, speed-dependent tracking demands, and lateral excursions under onboard computational constraints. This paper presents a hierarchy combining uncertainty-aware Gaussian process-based feedback-linearized model predictive control (GP-FBLMPC), curvature- and uncertainty-based speed scheduling, and external control Lyapunov function-control barrier function (CLF-CBF) command filtering. GP-induced prediction covariance is propagated over the horizon and incorporated into the MPC objective through a frozen-trajectory trace-gradient correction, which retains the closed-form nominal FBLMPC update while introducing a local first-order penalty on covariance growth. The scheduler adapts forward speed using path curvature and model uncertainty, and the filter modifies the current virtual input to promote convergence and nominal one-step lateral-corridor compliance. Field tests on a differential-drive robot covered predefined and teach-and-repeat paths, increased-speed operation, and a 176.08 m traversal. In five-run staged comparisons, the uncertainty-aware objective reduced lateral and heading RMSE and maximum absolute errors by 5.7% to 29.7% relative to mean-only GP-FBLMPC. At comparable mean commanded speeds, scheduling reduced these metrics by 30.3% to 66.7% relative to constant-speed operation. In system-level comparisons on three taught paths, the fused-pose estimates for the full framework showed no strict corridor exceedance on Paths 1 and 2 and a maximum exceedance of 3.8 mm on Path 3. These results support the proposed hierarchy under the tested snow-and-ice conditions. The external filter provides nominal one-step corridor regulation rather than a robust physical safety guarantee. Project webpage: ua-gp-fblmpc.github.io.",
+          "categories": [
+            "cs.RO",
+            "cs.SY",
+            "eess.SY"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Robot",
+          "signal": "control barrier function",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44241",
+          "title": "A Quadrupedal Guide Robot for Multi-Floor Indoor Navigation with Blind and Low-Vision Users",
+          "authors": "Davide Plozza, Pietro Bonazzi, Leonard Lochte-Holtgreven, Alireza Darvishy, Michele Magno",
+          "abstract": "Guide robots for blind and low-vision (BLV) travelers must do more than follow collision-free routes. When traversing a building requires actions the robot cannot perform, such as operating elevator controls, travel depends on handoffs between robot and user. We present a quadrupedal guide robot that accepts and confirms spoken destinations, plans routes through a mapped multi-floor building, physically guides users through a rigid handle, manages elevator entry, exit, and floor detection while the user operates the controls, and answers spoken questions about the scene. Speech, language, and vision processing run entirely onboard, so no audio or images leave the robot and, once a route has been obtained, guidance does not depend on network connectivity. In an occupied university building, 20 BLV participants completed all 60 prescribed navigation tasks, 44 without documented experimenter intervention. We classified the 28 interventions by type of assistance, system function, and route phase. Twenty-one occurred between elevator call and exit, and experimenters assisted in locating or operating an elevator button in 10 of 20 multi-floor tasks, although the robot identified the destination floor correctly in every transition. Participants reported a mean System Usability Scale score of 85.5 (SD 8.3). The findings demonstrate integrated multi-floor guidance while showing that user-operated infrastructure remains part of the system design problem, motivating explicit non-visual support for controls and coupled robot-user elevator maneuvers.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robot",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44311",
+          "title": "Collaborative Human-Robot Manipulation for Composite Layup Applications",
+          "authors": "Burak Aksoy, John Wen",
+          "abstract": "Composite layup, in which fiber-reinforced adhesive sheets are applied to molds, is a labor-intensive manufacturing process requiring precise material handling to prevent wrinkles and misalignment. Complex mold geometries further complicate the task, requiring coordinated sheet support as contact and attachment conditions evolve during manual pressing. This paper presents a collaborative human-robot manipulation framework for composite layup using mobile manipulators. The proposed dual-mode control architecture supports cooperative transportation that accounts for obstacles and stress, followed by layup operations involving tacky contacts. During transportation, control barrier functions enforce safety constraints using real-time constraint gradients estimated via position-based dynamics simulations. During layup, robots adapt their holding poses to the evolving attachment boundary, using simulation-estimated forces together with operator guidance to maintain sheet tautness while limiting detachment forces. Simulation and physical experiments demonstrate successful collaborative layup on a curved mandrel surface with limited wrinkles while reducing the need for additional manual sheet support. A ROS-based implementation has been released to facilitate reproducibility and future development.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Human-Robot",
+          "signal": "control barrier functions",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44446",
+          "title": "Learning Decision-Aware Forward Dynamics with Path-Conditioned Risk for Humanoid Navigation",
+          "authors": "Hanjun Kim, Dong-Guw Lee, Ayoung Kim",
+          "abstract": "Safe humanoid navigation on stairs and cluttered terrain requires anticipating how a walking policy responds to commands. Learned forward dynamics models (FDMs) predict motion and failure risk, but accuracy on recorded trajectories (rollouts) does not ensure reliable risk ranking among candidate commands from the same state. Near humanoid locomotion limits, small state and contact variations can change the outcome of identical commands, and planners may favor trajectories with underestimated risk. In this work, we present a decision-aware perceptive FDM for humanoid navigation that predicts command-conditioned trajectories with collision and fall probabilities. We restore planner states and re-execute plans and alternatives under shared perturbations, forming decision branches that expose optimizer-induced risk underestimation and support planner-aware evaluation and training. We also sample terrain geometry along each predicted path to refine failure forecasts for competing trajectories. Risk ranking accuracy on decision branches correlates more strongly with navigation success at matched failure rates ($\\rho = 0.78$) than average precision on rollouts ($\\rho = 0.06$). In simulation, our risk-aware model predictive path integral (MPPI) planner reaches 98.6% of goals with 0.7% failures among walls and blocks. On a real Unitree G1, the FDM guides a blind locomotion policy over terrain it cannot perceive. More videos and code are available on our project page at https://humanoid-fdm.github.io .",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Humanoid",
+          "signal": "risk-aware",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44533",
+          "title": "Autonomous Guiding of Crane-Suspended Loads Using a General-Purpose Mobile Robot during Transport and Placement",
+          "authors": "Seongju Jang, Jinsik Park, SangHyun Lee",
+          "abstract": "Although crane automation has been widely studied, load guiding, which is essential for collision-free transportation and accurate placement of suspended loads, still largely relies on manual labor. This increases safety risks and ties up workers in crane operations, limiting productivity gains from automation. To address these challenges, we propose a planning and control framework for autonomous load guiding using a general-purpose mobile robot. It covers the entire load guiding process, including path planning, guiding during transportation, and final placement. We tested the framework in Isaac Sim and a physical robot setup using a quadruped robot and a robotic arm emulating a crane, conducting 24 trials in each. Testing with the physical robot setup demonstrated accurate load guiding, achieving yaw errors of 2.08{\\deg} during movement and 1.10{\\deg} at final placement. We contribute to crane automation by demonstrating how a general-purpose mobile robot can automate load guiding, a task typically performed manually.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robot",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44596",
+          "title": "RoboNCAP: Would Your Robot Brake for a Hand? Contact, Recovery and Indirect Risk in Robot Manipulation",
+          "authors": "Hai Yang, Anqing Jiang, Wenliang Su, Han Wang, Shuo Wang, Yang Chen, Yuwen Heng, Xingtao Hu, Hao Sun",
+          "abstract": "A robot can finish a task by pushing past a hand. It can also turn on a stove without touching the hand resting on the burner. We introduce RoboNCAP, a simulation protocol that adapts three ideas from automotive safety assessment to manipulation: standardized encounters, paired controls and a rating limited by the weakest area. We ask whether a robot brakes for a hand, resumes work after the hand leaves, and avoids hazards mediated by objects or appliances. In RoboNCAP Mini, all 594 eligible path encounters across eight unshielded vision-language-action policies involved contact; we attributed 590 to the robot. With a distance brake, the two policies tested had no attributable contacts in 270 encounters. In separate recovery tests they completed 96% and 90% of eligible trials. Yet moving the hand 6 cm farther from the stove knob let the robot activate the burner in 23 of 30 trials with the fingertips still exposed. Mini establishes the rating protocol and the cross-policy comparison. We then add Core 350, a frozen development set spanning 28 LIBERO tasks, to test how completion alone can hide direct and indirect risk; it neither replaces Mini's ratings nor ranks policies. Of 196 challenges completed by unshielded $\\pi_{0.5}$, 41 registered direct load and 56 more registered a mechanism event without direct load. Across 36 paired stove tests, the timing of the knob's first threshold crossing differed by at most 50 ms between early withdrawal and prolonged exposure.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.44647",
+          "title": "Guaranteed Transfer of Tabular Q-Learning Policies to Continuous Spaces under Incremental Stability",
+          "authors": "P Sangeerth, Pushpak Jagtap",
+          "abstract": "Tabular Q-learning offers convergence guarantees for optimal policy synthesis, but applying it to continuous-space systems requires learning on a discretized model. Due to quantization errors, a policy synthesized on the discrete-space model may not satisfy the specification on the continuous-space system. This paper presents a framework that transfers policies synthesized on a discrete-space model to a continuous-space system for a class of incrementally stabilizable systems, with formal guarantees of specification satisfaction. A low-level feedback controller renders the continuous-space system incrementally input-to-state stable ($\\delta$-ISS) with respect to an external input, and a high-level tabular Q-learning agent, trained on the discrete-space model of this incrementally stabilized system, generates a sequence of external inputs that is applied open-loop to the continuous closed-loop system. We derive a sufficient condition on the grid resolution under which the continuous trajectory remains within a bound $\\epsilon$ of the discrete trajectory. Using this bound, we show that the continuous-space system satisfies the original reach-avoid-stay or stability specification, and that its discounted return differs from the value predicted by the discrete model by $\\mathcal{O}(\\epsilon)$. The framework is illustrated in simulation on an omnidirectional robot, a two-degree-of-freedom helicopter, and an inverted pendulum. Videos are available at https://youtu.be/hBAsAopkTe8",
+          "categories": [
+            "eess.SY",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "robot",
+          "signal": "reach-avoid",
+          "inTitle": false
+        }
+      ],
+      "archiveIds": 1286,
+      "archiveV1": 1284,
+      "verified": true
+    },
+    {
       "date": "2026-12-28",
       "scanned": 0,
       "eligible": 0,
@@ -1211,8 +1504,8 @@
     }
   ],
   "health": {
-    "attempt": "2026-12-28T17:10:22+00:00",
-    "success": "2026-12-28T17:10:22+00:00",
+    "attempt": "2026-12-29T15:22:28+00:00",
+    "success": "2026-12-29T15:22:28+00:00",
     "failed": false,
     "issues": []
   }
