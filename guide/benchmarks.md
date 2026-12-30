@@ -14,7 +14,7 @@ Bimanual control on Aloha-AgileX. The board specifies 50 tasks with 100 trials p
 
 **Limit** · Check training track, depth and goal-image inputs. Success under randomization measures robustness, not physical safety.
 
-Attempt 2026-12-29T08:27:53+00:00 · Success 2026-12-29T08:27:53+00:00
+Attempt 2026-12-30T08:02:08+00:00 · Success 2026-12-30T08:02:08+00:00
 
 ### Co-training · top 5 by mean (%) · Updated 2026-12-02
 
@@ -70,7 +70,7 @@ Check safety constraints on manipulation rollouts. Keep the LIBERO aggregate sep
 
 **Limit** · Check which constraints actually apply. A safe episode may fail the task, and a completed task may violate a rule.
 
-Attempt 2026-12-29T08:27:53+00:00 · Success 2026-12-29T08:27:53+00:00
+Attempt 2026-12-30T08:02:08+00:00 · Success 2026-12-30T08:02:08+00:00
 
 ### LIBERO · top 5 by safety (%) · Updated 2026-12-17
 
@@ -94,7 +94,7 @@ The multi-task board covers 50 kitchen tasks across three splits.
 
 **Limit** · Compare within one track only. Agentic systems may use additional reasoning or tools. Check transfer to unseen combinations.
 
-Attempt 2026-12-29T08:27:53+00:00 · Success 2026-12-29T08:27:53+00:00
+Attempt 2026-12-30T08:02:08+00:00 · Success 2026-12-30T08:02:08+00:00
 
 ### Non-agentic · top 5 by overall score · Updated 2026-12-24
 
@@ -130,21 +130,21 @@ Official ranked simulation and hardware entries, with unranked references and th
 
 **Limit** · Keep simulation and hardware results apart. Check which platform and policy inputs were used.
 
-Attempt 2026-12-29T08:27:53+00:00 · Success 2026-12-29T08:27:53+00:00
+Attempt 2026-12-30T08:02:08+00:00 · Success 2026-12-30T08:02:08+00:00
 
-### Simulation · overall · top 5 by score · Updated 2026-12-28
+### Simulation · overall · top 5 by score · Updated 2026-12-29
 
 | Method | Score ↑ | SR % ↑ |
 | --- | ---: | ---: |
+| WALL-OSS-1.0-lite | 52.15 | 45.57 |
 | PhysBrain-1.5-VLA-3B | 50.47 | 45.78 |
+| XIAOYU-AtomWAM | 50.28 | 43.62 |
+| HWM-0 | 48.15 | 41.29 |
 | EffectWAM-Preview | 47.45 | 41.97 |
-| GigaBrain-0.8-WAM-Preview | 45.38 | 39.43 |
-| WALL-WM-2.0-Preview | 44.80 | 38.51 |
-| Era0 | 43.80 | 38.58 |
 
 Official table snapshot. Follow the leaderboard for newer submissions.
 
-### Hardware · overall · top 5 by score · Updated 2026-12-28
+### Hardware · overall · top 5 by score · Updated 2026-12-29
 
 | Method | Score ↑ | SR % ↑ |
 | --- | ---: | ---: |
