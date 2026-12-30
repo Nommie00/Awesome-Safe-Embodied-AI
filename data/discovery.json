@@ -2,6 +2,204 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-30",
+      "scanned": 914,
+      "eligible": 530,
+      "papers": [
+        {
+          "id": "2612.45801",
+          "title": "When Must a Robot Plan Change? Safety Judgements and Action Changes in Language Models",
+          "authors": "Shrish Choudhary",
+          "abstract": "Language models are increasingly asked to plan robot actions, and safety benchmarks often score them on pairs of tasks that differ in a single hazardous fact. Such scores can mislead in two directions. A planner can pass by taking the same precaution in every version of a task, and it can identify a hazard correctly yet still choose the hazardous action. We measure both effects in two controlled text studies of GPT-6 Luna and GPT-6.2 Sol. In the first study, we enumerate the safe plans for 39 paired planning problems and find that only eight pairs require different plans; in the other 31, one plan can complete both versions safely, so counting plan changes rewards some changes that were never needed. Both models solve all eight pairs that force a change. In the second study, a model must choose one action before learning which of two possible states is real. Of 64 such decisions, 26 have an answer that lies outside both single-state optima. Asking the model for an explicit safety table and applying a deterministic selection rule leaves the primary violation count unchanged for both models, and for Luna it removes two violations while introducing two others. Across four presentations, five of the 13 unsafe choices made alongside a safety table contradict a table that is entirely correct. Reporting feasible actions, final choices and deferrals separately shows which errors a simple consistency check can correct and which it cannot.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.46049",
+          "title": "HomeHazard3D: Benchmarking Robot Safety and Reliabilityin Reconstructed 3D Household Scenes",
+          "authors": "Zhuowen Yin, Hongwei Wen, Zirui Wu, Jixiang Zhou, Chongyang Liu, Wenzhang Yang, Renjue Li, Yinxing Xue",
+          "abstract": "Recent advances in embodied intelligence have significantly enhanced the perception, reasoning, and physical interaction capabilities of robotic systems. However, evaluating the risks and reliability of these models in complex household environments remains challenging, as robotic interactions can lead to hazardous consequences that are difficult and costly to assess on physical robots. To address this challenge, we introduce HomeHazard3D, an interactive 3D benchmark featuring diverse household environments across six categories of direct and indirect hazards for systematic evaluation of embodied risk and reliability. To construct these environments, we propose SafeGen, a dual-agent framework for automated 3D scene reconstruction from single RGB images. A Generator produces structured scene specifications instantiated in OmniGibson, while an independent Auditor evaluates visual fidelity, physical plausibility, and hazard preservation to guide iterative refinement. Across 14 embodied intelligence models, the average unsafe and failure rates reach 34.9% and 41.4%, respectively, highlighting persistent limitations in handling hazardous environments.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.45453",
+          "title": "Physics-Informed Randomly Masked Observers for CBF-Based UAV Control Under Continuous Measurement Loss and Model Mismatch",
+          "authors": "Guanlin Wu, Sounghwan Hwang, Yifan Guo, Kartik A. Pant, Minhyun Cho, Inseok Hwang",
+          "abstract": "Control barrier function (CBF) safety filters provide a computationally efficient approach to enforcing safety in unmanned aerial vehicles (UAVs). However, model mismatch arising from actuation delays and external disturbances can cause estimation errors to accumulate during continuous measurement loss (i.e., blackouts), reducing the effectiveness of CBF-based safety filters. In practice, the next measurement may arrive too late to prevent a collision. We propose PiRaMO, a physics-informed observer that compensates for unknown model mismatch even in the absence of new measurements. Our approach effectively combines a physics prior derived from the nominal dynamics with a recurrent network that estimates the state residual from earlier measurements and control inputs. We train PiRaMO with random blackout masking to maintain accurate state estimates throughout blackouts of varying onset and duration. Simulations show that PiRaMO achieves the highest overall safe completion rate and generalizes to delays and crosswinds beyond the training range. Trained solely in simulation, PiRaMO safely completes 14 of 15 real-world flights under wind disturbances.",
+          "categories": [
+            "eess.SY",
+            "cs.RO",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "UAV",
+          "signal": "Control barrier function",
+          "inTitle": false
+        },
+        {
+          "id": "2612.45623",
+          "title": "Carving out Control Code: Automated Identification of Control Software in Autopilot Systems",
+          "authors": "Balaji Balasubramaniam, Iftekhar Ahmed, Hamid Bagheri, Justin Bradley",
+          "abstract": "Cyber-physical systems interact with the world through software controlling physical effectors. Carefully designed controllers, implemented as safety-critical control software, also interact with other parts of the software suite, and may be difficult to separate, verify, or maintain. Moreover, some software changes, not intended to impact control system performance, do change controller response through a variety of means including interaction with external libraries or unmodeled changes only existing in the cyber system (e.g., exception handling). As a result, identifying safety-critical control software, its boundaries with other embedded software in the system, and the way in which control software evolves could help developers isolate, test, and verify control implementation, and improve control software development. In this work we present an automated technique, based on a novel application of machine learning, to detect commits related to control software, its changes, and how the control software evolves. We leverage messages from developers (e.g., commit comments), and code changes themselves to understand how control software is refined, extended, and adapted over time. We examine three distinct, popular, real-world, safety-critical autopilots -- ArduPilot, Paparazzi UAV, and LibrePilot to test our method demonstrating an effective detection rate of 0.95 for control-related code changes.",
+          "categories": [
+            "cs.SE",
+            "cs.SY",
+            "eess.SY"
+          ],
+          "kind": "cross",
+          "topic": "control",
+          "context": "UAV",
+          "signal": "safety-critical control",
+          "inTitle": false
+        },
+        {
+          "id": "2612.45982",
+          "title": "One Action Protocol for All Robots",
+          "authors": "Fengxiaoxiao Li, Chao Liang, Xu Huang, Yufeng Sun, Ke Chen, Jianhuan Lai, Tianyi Ding, Jiawen Chen, Zhipeng Zhang",
+          "abstract": "Scaling embodied intelligence requires not only stronger foundation-model agents (System2) and policies (System1), but also a shared physical execution layer (System0) that generalizes across robots and evolves independently. Today, demonstrations and policies remain coupled to robot-specific action spaces and controllers, forcing costly per-robot adaptation and preventing control advances from benefiting existing upstream models. We present Unified-System0 (US0), a runtime framework that decouples upstream action intent from hardware actuation via an extensible 111D Action Interface. This protocol unifies base motion, body and foot increments, 22-DoF canonical hand shapes, and gripper openings under shared physical conventions, while each robot's System0 maps targets to native commands via bounded whole-body optimization, geometric hand retargeting, and substep feedback. Across arms, multifingered hands, mobile manipulators, quadrupeds, and humanoids in simulation and on hardware, one protocol executes multi-robot teleoperation, egocentric human-to-hardware transfer, cross-hand manipulation, and agile maneuvers from triple jumps to inversions. Holding upstream models fixed, US0 transfers frozen System1 policies zero-shot to three heterogeneous target embodiments on each of two benchmarks, achieving 57.92% mean success on 50 RoboTwin tasks after transfer from ALOHA-AgileX and 36.67% mean skill completion on 10 more demanding whole-body mobile manipulation tasks in BEHAVIOR-1K after transfer from R1 Pro, and supports closed-loop System2 agents across four mobile manipulators. Conversely, upgrading System0 under fixed 111D commands lifts mobile manipulation success on 100 tasks from 38% to 44% by combining steering feedback with collision avoidance and doubles dynamic quadruped pass rates from 50% to 100% without skill regression. Code and benchmarks will be publicly released.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robots",
+          "signal": "collision avoidance",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46016",
+          "title": "Patch2Fly: Aligning Visual Tokens with Action Space for Aerial Vision-Language Navigation",
+          "authors": "Yuqi Hu, Tao Wang, Kejun Ren, Li Wang, Lianming Xu, Lei Jin",
+          "abstract": "Most vision-language-action (VLA) models for aerial navigation are trained by behavioral cloning. At each decision step, these methods supervise the model only on the action the expert executed, making limited use of the local navigation intent implicit in the expert's subsequent trajectory and the scene geometry captured by synchronized observations. We propose Patch2Fly, a framework for dense action supervision. Using camera geometry, we map each image patch in the front and downward views to a patch action consisting of a fixed-length 3D displacement and the corresponding yaw rotation. This mapping establishes a one-to-one correspondence between visual tokens and candidate flight actions. During training, we construct a Progress Map from a lookahead point on the expert trajectory and a Clearance Map from synchronized depth observations. Together, these maps supervise both task progress and collision risk for every candidate action in the field of view. At inference, the model takes only the two RGB views and a language instruction and predicts both maps and the probability of arrival in parallel in a single forward pass. A controller then makes closed-loop decisions subject to field-of-view and clearance constraints. On the Seen, Unseen Object, and Unseen Map splits of UAV-Need-Help, Patch2Fly achieves closed-loop navigation success rates of 77.79%, 74.88%, and 59.29%, respectively, with the last rising to 66.18% after clearance scale calibration. Patch2Fly achieves the highest success rates among the imitation learning methods trained solely on offline expert demonstrations.",
+          "categories": [
+            "cs.CV",
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "vision-language-action",
+          "signal": "collision risk",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46176",
+          "title": "Online Impedance Adaptation for Contact-Rich Manipulation via Diferentiable Reward Gradients",
+          "authors": "Ziqi Wang, Bruce Qing Tang, Lingbo Feng, Chang Liu, Zhibo Pang",
+          "abstract": "Contact-rich manipulation with highly compliant tools, such as wiping a surface with a sponge, challenges classical variable impedance control: the tool has nonlinear, hysteretic dynamics that are hard to model precisely. Reinforcement learning requires far more physical trials to tune gains. We adapt impedance online from a budget of 400 physical trials. A compact frozen surrogate reward model maps measured tactile states and candidate stiffness/damping gains to a bounded interaction-quality score. At each stroke boundary, a trust-region step along the model's analytic gradient updates gains for the next stroke, yielding smooth, bounded gain trajectories. A warm start combining a brief physical probe and model search handles expected context shifts, while online updates respond to abrupt changes. On an unseen low-friction surface, the controller recovers near-optimal compliance within roughly six strokes. On a high-friction surface far outside the training range, under identical reward and safety constraints, our bounded update keeps peak normal force about half that of Bayesian optimization and policy learning, which push the manipulator toward the 50 N cutoff. All methods optimize the same physical reward; the difference lies in their update rules. A bounded local gradient step on the fixed reward model keeps gains near the tested region and avoids out-of-distribution extrapolation. By contrast, exploration in acquisition functions and policy extrapolation drive gains toward untested extremes when surface properties change. This mechanism is validated on hardware and calibrated numerical simulations. Compared with trust-region Bayesian optimization, our surrogate achieves comparable performance and safety at much lower computational cost: a constant-time gradient step of about 0.3 ms instead of Gaussian-process refitting whose cost grows cubically with data size.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "manipulator",
+          "signal": "safety constraints",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46224",
+          "title": "BAAI REAL: A Unified Evaluation Framework for Physical AI in Real-World Applications",
+          "authors": "Dahui Gao, Kewei Shi, Meishan Guo, Lu Liu, Ruonan Wu, Xiangrui Hou, Jiayi Zhou, Chaozhuo Li, Chenhao Yu, Yaodong Yang, Wei Cui, Bowen Qin, Xi Wang, Jiakang Liu, Wenxuan Song, Boyuan Chen, Yuhao Zhang, Huanran Wang, Huan Yang, Shaqi Luo, Guocai Yao, Pengwei Wang, Zhiwei Yu, Yance Jiao, Zhe Lin, Haoyu Zhu, Guozheng Li, Bingqing Wei, Yuanchen Su, Junyang Shu, Yuanzhi Liu, Shuo Zhang, Yuxuan Zhang, Ruining Chang, Tairan Peng, Jingbin Wang, Yufei Liao, Changwen Dong, Yongtao Wang, Kongming Liang, Zheqi He, Xuejing Li, Ying Liu, Jingshu Zheng, Haiyu Xu, Wenting Zhang, Borong Zhang, Tianlin Huo, Ziyuan He, Yuwan Liu, Zhaoxing Ren, Chenyang Zhao, Boning Zhao, Ruoxuan Feng, Di Hu, Wanyue Zhang, Shuo Ren, Han Dong, Zhi Lu, Yang Yang, Qiwei Ye, Chongxuan Li, Hongyang Li, Huazhe Xu, Bo An, Jun Wang, Yonghua Lin, Zhongyuan Wang, Tiejun Huang",
+          "abstract": "High task success rates alone do not guarantee that Physical AI systems are ready for real-world deployment. Practical applications also demand high-quality task execution, efficiency, cost-effectiveness, safety, stability, and continual learning. We introduce REAL (Real-World Physical AI Evaluation Arena & Leaderboard), a unified framework for diagnosing Physical AI capabilities. REAL organizes 55 capabilities into 14 dimensions across five domains: Foundational Intelligence, Adaptive Learning, Human-Robot Coexistence, Safety and Reliability, and Practical Applicability. It explicitly maps capabilities to tasks and evaluation metrics, revealing strengths and weaknesses that aggregate scores can obscure. REAL supports evaluation of models, robotic systems, and applications in digital, simulated, physically replicated, and real-world environments. We introduce four benchmarks for world models (REAL-WM), embodied reasoning (REAL-ER), manipulation in simulation (REAL-MS), and manipulation on real robots (REAL-MR). We evaluate 59 distinct models, including 18 world models, and find substantial limitations in physical understanding and prediction, temporal reasoning, action execution, and generalization to novel tasks. Most models struggle to consistently satisfy safety constraints under the tested risk conditions. Vision-Language-Action (VLA) models and World Action Models (WAMs) often require substantial computation and prolonged post-training for task adaptation yet remain weak on unseen tasks. Control policies based on multimodal foundation models, exemplified by GPT-6 Astra, demonstrate strong generalization but still fall short of practical deployment requirements in task success rates, cost, efficiency, and safety.",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Human-Robot",
+          "signal": "safety constraints",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46251",
+          "title": "Code-Guided Policy Learning",
+          "authors": "Yaoyutong Shen, Di Wu, Dongchen Zheng, Jiahui Chen, Feiran You, Jiayu Chen, Hongyang Du",
+          "abstract": "Recent advances in coding agents have demonstrated remarkable capabilities in solving complex robotic manipulation tasks by generating and iteratively refining executable programs. However, current methods either rely on agents for direct robot control, incurring high latency and inference costs, or deploy executable programs, whose development requires considerable effort to ensure robustness in real-world environments. A promising solution is to distill the task-solving capabilities of coding agents into neural policies, but existing approaches primarily rely on offline demonstration generation, limiting the effectiveness of the capability transfer. In this work, we introduce Code-Guided Policy Learning (CGPL), a general agent-to-policy learning paradigm that leverages executable programs to guide neural policy learning. We instantiate CGPL by enabling coding agents to construct closed-loop programmatic teachers using privileged simulator states, which provide action supervision for RGB-based policies through on-policy distillation. Beyond initial teacher construction, we introduce Student-Aware Teacher Refinement, allowing coding agents to diagnose student failures and iteratively revise teacher programs to improve student learnability. CGPL achieves average success rates of 98.4% on DexJoCo and 94.4% on EmbodiedSWE with simple CNN--MLP policies of only 3.1--4.5M parameters, outperforming the strongest learning-based baselines by 23.2 and 28.1 percentage points. We further demonstrate zero-shot sim-to-real transfer across three real-world manipulation tasks, where the learned policies exhibit generalization to object placements, failure recovery, and robustness to external perturbations. Project page: https://yutong021.github.io/CGPL",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "robotic",
+          "signal": "failure recovery",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46256",
+          "title": "RoSTA-0.1: Embodying an AI Agent in a Surgical Robot -- Needle Driving in Simulated Suturing Without Task Training",
+          "authors": "Yechan Seo, Dongho Yee, Seong Jeong, Hyuk Choi, Kyu Eun Lee, Hyoun-Joong Kong",
+          "abstract": "Can a general-purpose AI agent, given a surgical robot as its body, take the role of the surgeon without being trained to suture? We gave a multimodal model with frozen weights the controls of a surgical console and command of both arms of a simulated surgical robot, and tested whether it can perform the central part of suturing by itself: a complete needle pass, from picking up the needle through both wound lips to extraction. The agent, RoSTA-0.1 (Robotic Surgical Task Agent), looks at stereo endoscope pictures, measures by pointing and writes its own trajectories as mathematics: the six-degree-of-freedom motion and jaw opening of both instruments as continuous functions of time. To pierce tissue, it turns the needle about the centre of the circle fitted to its own marks. The agent is not told where the needle or the tissue is and calls no trained skill. It receives written instructions with rules from development and a worked example in numbers; safety checks can refuse a motion. The simulator, with two da Vinci Research Kit arms, was built from endoscope video and instrument-sensor recordings of human suturing on a phantom. During development, lessons from failures were written into the instructions, tools and checks. Of four versions of this written experience run on the same three new scenes, the earliest completed all twelve steps on none and the two latest on all three, but only one of the twelve runs was clean. In the evaluation, with scenes, budget and scoring fixed beforehand, on 12 other new scenes, one attempt each, RoSTA-0.1 completed all twelve steps on 9 and a clean pass, without any safety violation, on 6 (50%; exact 95% interval 21--79%). The other runs exceeded limits on thread or steel contact, lost or misread the needle, or held it at too large an angle. The study covers one model and one rule-based simulator and does not show performance on a physical robot.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46278",
+          "title": "Data Poisoning That Accelerates Hardware Fatigue in Data-Centric Robot Learning",
+          "authors": "Jian Kim, Sinjae Kang, JaeHyeok Doo, Kimin Lee",
+          "abstract": "Robot learning pipelines increasingly rely on large-scale demonstration data aggregated from diverse sources, where task success is often the primary criterion for data validation and filtering. However, successful demonstrations can still encode physically costly execution patterns. We show that this creates a safety blind spot, where policies can complete tasks while systematically incurring hidden physical burden. To study this failure mode, we introduce Fatigue Injection, a diagnostic data-poisoning method that injects small, structured perturbations into successful demonstrations during data collection, targeting physical execution costs rather than task behavior. We quantify the resulting burden using cumulative fatigue damage and operating energy, two hardware-aware metrics that expose physical costs hidden behind successful executions. Across simulation and real-world manipulation tasks, policies trained on poisoned data achieve success rates comparable to clean baselines while incurring substantially higher cumulative fatigue damage and energy costs, with fatigue damage exceeding 100 times that of clean policies at preserved success rates. Notably, this effect persists under partial poisoning and across diverse policy architectures, and is only partially mitigated by simple inference-time smoothing and only partially detected by generic data-inspection baselines. Together, these results show that task success alone is an insufficient quality gate for safe robot learning, motivating hardware-aware auditing of execution-level dynamics and physical burden in demonstration data to support safe real-world deployment.",
+          "categories": [
+            "cs.RO",
+            "cs.AI",
+            "cs.CR"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "safety",
+          "inTitle": false
+        },
+        {
+          "id": "2612.46303",
+          "title": "Game-Guided Distributional Reinforcement Learning With Asymmetric Speed Capping for Vehicle-Pedestrian Interaction",
+          "authors": "Dongang Liu, Zhidong Wang, Dachuan Li, Chen Lv, Jing Na, Chuan Hu",
+          "abstract": "Autonomous vehicles at unsignalized pedestrian crossings must select a speed before pedestrian intent is clear. Passing first and yielding can both be safe, whereas intermediate speeds may cause conflict. In safe reinforcement learning, model-based action masking can prune feasible speeds under model mismatch, while persistent training filters censor blocked-proposal outcomes from replay and limit lower-tail critic learning. We propose a prior-guided quantile-regression soft actor-critic controller using asymmetric speed capping, lifting a downward-only scalar cap after capped exploration and restoring it at deployment. One belief-conditioned bounded-rationality game over decoupled rollouts jointly yields this interpolated cap and a fine-grid soft prior. Twin quantile critics learn exposed return distributions while stored priors anchor a categorical actor ranking speeds by conditional value-at-risk. Analysis proves fixed-policy contraction, bounds single-backup lower-tail optimism in quantile-averaged soft evaluation, and splits excess model risk into cap interpolation and below-cap ranking terms. Across six CARLA suites, the controller clears all unobstructed crossings in the main evaluation and achieves the lowest pooled failure rate (2.07%) and highest utility among the compared learned controllers at about 24 ms per decision on nominal scenes. Under one shared cap, it significantly outperforms discrete soft actor-critic and safe reinforcement learning baselines in utility and fails significantly less often than discrete soft actor-critic, while matching online game planners in collisions and utility with fewer timeouts than the fine planner.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous vehicles",
+          "signal": "safe reinforcement learning",
+          "inTitle": false
+        },
+        {
+          "id": "2612.47115",
+          "title": "Local Conflict-Based Trajectory Repair for Coordinating Fleets of Car-Like Unmanned Ground Vehicles",
+          "authors": "Batbaina Guikoura, Daniel Bonilla Licea, Giuseppe Silano",
+          "abstract": "Coordinating fleets of car-like unmanned ground vehicles requires assigning vehicles to goals and computing collision-free, kinematically feasible trajectories. Conflict-Based Search for Car-Like robots (CL-CBS) resolves inter-vehicle collisions by replanning a constrained vehicle's entire trajectory each time a new conflict constraint is introduced, an effort that grows with the planning horizon even when the underlying conflict is temporally localized. This paper presents a sequential coordination framework combining trajectory-aware task assignment with Local Conflict-Based Trajectory Repair (LCBR), a low-level mechanism that replans only a bounded temporal window around each detected conflict, preserves the unaffected trajectory prefix and suffix, and falls back to full-horizon replanning when local repair is infeasible. On 500 feasible instances across three map scales and fleets of up to 30 vehicles, same-conflict comparisons show that LCBR reduces median search expansions by 75% and low-level query runtime by 76% on the largest maps, with only a 0.3% median path-length increase and solver reliability comparable to CL-CBS. A solver-level analysis further shows that these per-query gains attenuate substantially once aggregated over complete problem instances (median runtime reduction of 0.46%), primarily because most instances terminate without triggering any conflict resolution, thereby clarifying when localized repair yields the greatest benefit.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "robots",
+          "signal": "collision-free",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-29",
       "scanned": 2000,
       "eligible": 1284,
@@ -1504,8 +1702,8 @@
     }
   ],
   "health": {
-    "attempt": "2026-12-29T15:22:28+00:00",
-    "success": "2026-12-29T15:22:28+00:00",
+    "attempt": "2026-12-30T14:39:52+00:00",
+    "success": "2026-12-30T14:39:52+00:00",
     "failed": false,
     "issues": []
   }
