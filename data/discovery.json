@@ -2,6 +2,130 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2026-12-31",
+      "scanned": 903,
+      "eligible": 560,
+      "papers": [
+        {
+          "id": "2612.47764",
+          "title": "Fine-grained Safety-Critical Event Generation via a Vision-as-Inverse Graphics pipeline with Verifiable Feedback",
+          "authors": "Raahim Arbaz, Walid Khalid, Muhammad Ibrahim Khalid, Daneyal Rafique, Irtaza Khalid",
+          "abstract": "Deployment of physical AI in settings like autonomous driving, warehouse automation and surgical robotics, face safety-critical scenarios that manifest in the long-tail and are rarely encountered, yet incredibly costly when they occur. Synthesizing such rare, out-of-distribution data is one way to mitigate failure modes that arise when models meet them. Towards that end, we present a novel rare-event synthesis technique that preserves fine-grained features via a novel 2D-to-3D video generation pipeline, reconstructing scene geometry and key features in a domain-agnostic manner. Further, building on recent advances in fine-grained segmentation and Vision-as-Inverse-Graphics (VIG) via coding agents with verifiable feedback as code and physics engine simulations, we construct realistic, controllable rare events that match or outperform state-of-the-art baselines including zero-shot/fine-tuned text-to video diffusion and vanilla VIG approaches at qualitative macro (e.g. FVD) and micro-level (e.g. DINOv3 patch-MMD) visual metrics whilst retaining realism in terms of physics constraint violations and outperforming downstream classifiers trained on these synthetic data.",
+          "categories": [
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "autonomous driving",
+          "signal": "Safety-Critical",
+          "inTitle": true
+        },
+        {
+          "id": "2612.47924",
+          "title": "Beyond Redundancy: A Learned Rigid-Body Motion Prior as a Safety Net for Odometry",
+          "authors": "Wei Chen, Sheng Liu, Erwei Yin",
+          "abstract": "Robust trajectory estimation is crucial for autonomous robot localization under aggressive motion and unreliable sensing. Existing odometry systems often drift in dynamic environments, such as under illumination variations, in low-texture settings, or during aggressive maneuvers. Classical redundancy-based methods struggle with unmodeled dynamic disturbances and transient total outages. In contrast, learning-based remedies often incur prohibitive latency and negative transfer that corrupts otherwise healthy front-ends. To address these challenges, we present MotionShield, a plug-and-play framework that learns the physics knowledge of rigid-body motion from healthy trajectories, requiring no sensor-specific retraining. At the core of MotionShield are: 1) a learning module that captures kinematics from prior motion; 2) a statistical consistency gate, which operates in two modes: under nominal conditions, it shields the estimator from inaccurate learned priors, and during sensor outages, it couples the prior with current estimation to make the trajectory estimation more robust. Extensive experiments on aerial, wheeled, and legged robots, wearable devices, and multi-modal front-ends across diverse environments demonstrate the effectiveness of MotionShield. Our method suggests that the most reliable prior is not a specific modality, but the motion itself (the code will be released soon).",
+          "categories": [
+            "cs.RO",
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "robot",
+          "signal": "Safety",
+          "inTitle": true
+        },
+        {
+          "id": "2612.48141",
+          "title": "Minimum-Displacement Safe Admission to Open Formations Under Fixed Deadlines",
+          "authors": "Heng Shi, Tianyu Gao, Longjie Gao, Minchi Kuang, Jihong Zhu",
+          "abstract": "When a newcomer joins a formation, can every incumbent yield as little as possible and still return by its original deadline? We answer this question for an ordered chain of double integrators. The incumbents start at rest, acceleration limits are identical, speed limits are sufficiently high, and the target lies no farther left than either the newcomer's full-braking stop or the nearest admissible slot. Each incumbent's minimum peak displacement equals the positive part of the braking distance left uncovered by the front clearance and intervening spacing slack. We derive necessary and sufficient deadline conditions and construct one maneuver that attains all these minima simultaneously. For agents already in motion, we give necessary tests based on terminal states and separation along paths, and plan piecewise-constant controls in fixed corridors. On 18 initial admissions constructed from NTU VIRAL data, minimizing peak displacement reduced the episode peak by a median of 75.0% relative to minimizing control effort. On 21 recovery tasks with shared histories, all episode peaks tied. Post-event peaks fell on 11 tasks and tied on ten, while mean control effort rose from 4.32 to 7.11 $\\mathrm{m}^2/\\mathrm{s}^3$. In six offline simulations with seven quadrotors, both planners met the prescribed tolerances, but all peaks preceded the first arrival.",
+          "categories": [
+            "eess.SY",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "quadrotors",
+          "signal": "Safe",
+          "inTitle": true
+        },
+        {
+          "id": "2612.48217",
+          "title": "Adversarially Robust Failure Monitoring for Vision--Language--Action Policies",
+          "authors": "Amirmohammad Farzaneh, Osvaldo Simeone",
+          "abstract": "Vision-language-action (VLA) policies map camera images and natural-language instructions to robot actions, enabling a single model to perform a wide range of manipulation tasks. Runtime failure monitors are needed to promptly detect executions that are likely to be unsuccessful without repeatedly interrupting successful ones. Existing monitors, such as SAFE, control the probability of a false alarm via conformal calibration, assuming that successful calibration and test rollouts are exchangeable. However, this guarantee may not hold under inference-time adversarial attacks to the VLA, which indirectly modify the inputs of the failure detector. Furthermore, conformal calibration requires a sufficiently large number of successful calibration rollouts, which may be costly to collect for robotic rollouts. We introduce two complementary monitoring schemes. ARMOR calibrates the alarm threshold on certified upper bounds of the rollout scores, guaranteeing false-alarm control for all perturbations within a declared budget, which can be calibrated from data so as to cover the direct effect of attacks on the VLA with high probability. AVERSE accumulates likelihood-ratio evidence against a family of models. Unlike ARMOR, AVERSE controls the probability of false alarm without requiring exchangeable calibration data, as long as the true distribution of successful scores under the given attack belongs to the assumed family. Experiments on the LIBERO simulator with OpenVLA under the known, non-adaptive patch attacks of Wang et al. (2025) demonstrate that the empirical false-alarm rate of SAFE exceeds its nominal level on five of the six attacks, while ARMOR and AVERSE keep it below the nominal level on all of them. Furthermore, AVERSE is shown to detect failures without requiring held-out calibration data, in a regime in which conformal thresholds of SAFE and ARMOR are infinite.",
+          "categories": [
+            "stat.ML",
+            "cs.LG"
+          ],
+          "kind": "cross",
+          "topic": "monitoring",
+          "context": "Vision-language-action",
+          "signal": "Failure Monitoring",
+          "inTitle": true
+        },
+        {
+          "id": "2612.47823",
+          "title": "DRK-Flow: Physics-Guided Online Multimodal Motion Planning for Rod-Driven Bioprinting Continuum Robots",
+          "authors": "Xinyu Li, Qian Tang, Fengyang Lan, Hongliang Ren, Cesare Stefanini, Jian S. Dai, Ying Zhang, Ke Wu",
+          "abstract": "Rod-driven bioprinting continuum robots (BCRs) offer a promising approach to minimally invasive repair of knee cartilage defects. During defect-to-defect transitions, moving surgical instruments can disrupt the BCR's motion, potentially compromising procedural continuity and safety. A multimodal rectified flow planner guided by dual-reduction kinetostatics (DRK-Flow) is proposed for online multimodal motion planning. A dual-reduction kinetostatic (DRK) method provides real-time equilibrium predictions. For geometric reduction, inter-rod constraints yield equivalent Cosserat rods with fewer independent strain fields. For computational reduction, strain-field parameterization and analytical-derivative-based residual-stabilized explicit propagation avoid per-step iterative solves while suppressing numerical drift. Offline, a physics-constrained multimodal expert data generation policy uses DRK predictions to enforce clearance constraints. Weight-diversified optimization yields actions with distinct avoidance preferences from identical BCR and obstacle states. Trained on expert data, a mode-aligned and physics-supervised conditional rectified flow generator produces multimodal candidate actions online without repeated nonlinear optimization. Gaussian latent-space partitioning covers distinct avoidance modes with few candidates, while DRK-based kinetostatic regularization promotes physical consistency. A state-dependent safety layer selects the lowest-cost feasible action using DRK predictions. Simulations and physical experiments showed that although the arthroscope remained stationary during expert data generation, DRK-Flow generalized to dynamic scenarios, adapting the BCR's trajectory online for collision-free defect-to-defect transitions.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Robots",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.47935",
+          "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+          "authors": "Weifeng Lin, Xuecheng Wu, Ruiqi Yan, Chaojun Ni, Haotian Hou, Ganlong Zhao, Yuning Zhang, Yufei Liu, Hao Li, Huangxuan Lin, Xuanyao Tian, Yitao Huang, Siyuan Huang, Jianbo Liu, Xiaogang Wang, Hongsheng Li",
+          "abstract": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1) promises lower runtime and cost, yet existing hierarchical RUAs still face instruction mismatch, frequent and costly VLM verification, and poor failure recovery in novel scenes. To address these issues, we present Reflex-RUA, an efficient hierarchical RUA built on three core designs. First, a fast-slow mixture-of-policies routes routine manipulation to ReflexWAM, a world-action model trained on 1.56M fine-grained subtasks, and switches to a slow VLM-driven 3D-grounded branch for error recovery, stalls, and precision-critical steps. Second, a learnable wrapper of two lightweight VLMs reduces VLM overhead during execution: an advisor supplies in-distribution subtask phrasing to prevent costly retries, while a fast judge monitors execution on the fly and wakes System 2 only when needed. Third, offline recursive co-evolution improves the system iteratively: an external agent diagnoses failures to refine harness strategies and its own diagnosis process, while data flywheels retrain both wrapper models from closed-loop rollouts. Our framework offers two modes: in Reflex-RUA-Turbo, System 2 decides when to use each branch for peak accuracy, whereas Reflex-RUA-Flash defaults to the fast branch and turns to the slow branch only upon execution errors, failures, or stalls. On RoboDojo, Reflex-RUA-Turbo achieves 80.1% success and an 83.5 progress score across all five dimensions, cutting API cost by 86.9% over RoboProbe and by 31.9% over HexaShell. Reflex-RUA-Flash reaches 71.5% success and a 77.6 progress score while cutting API cost by 69.7% and runtime by 31.6% compared to HexaShell.",
+          "categories": [
+            "cs.RO",
+            "cs.CV"
+          ],
+          "kind": "new",
+          "topic": "monitoring",
+          "context": "Robot",
+          "signal": "failure recovery",
+          "inTitle": false
+        },
+        {
+          "id": "2612.48132",
+          "title": "ESD: Beyond Data and Model Scaling for Embodied Self-Driving",
+          "authors": "Zixiang Ren, Dongxin Fu, Zhengzhi Yu, Xiaolei Chen, Haifeng Shi, Xucheng Guo, Jinhao Chai, Runxi Zhang, Yongbin Huang, Wenlong Liao, Hui Xue",
+          "abstract": "Scaling end-to-end (E2E) autonomous driving typically relies on expanding dataset volume or online model capacity. Under standard trajectory imitation, however, each logged scene is supervised primarily by a single executed ego trajectory, leaving spatial context, short-horizon traffic dynamics, and multi-objective behavioral constraints under-exploited. We formulate supervision efficiency--maximizing decision-relevant learning signals extracted per recorded frame under a fixed dataset, perception interface, and onboard budget--and instantiate it in ESD (Embodied Self-Driving), a compact BEV-to-trajectory planner built around a 64-token scene bottleneck. ESD couples three offline-concentrated mechanisms: (i) an asymmetric Global + Navigation Query bottleneck (32G+32N) separating route-agnostic global context from route-anchored corridor retrieval; (ii) a lightweight, training-only residual world model that trains global queries to predict short-horizon dynamic-foreground evolution atop detached current geometry at zero runtime cost; and (iii) DriveOptimizer, a post-training gradient coordinator that decomposes auxiliary kinematic, safety, and comfort objectives around the primary imitation anchor to prevent trajectory drift. Trained on 7.31M planning frames and evaluated on a clip-disjoint 7,510-frame benchmark, ESD reduces five-second displacement errors ($\\mathrm{ADE}_5$/$\\mathrm{FDE}_5$) by 21.85%/23.47% and raises the collision-free rate (NC) by 5.62 percentage points (to 96.74%) over a homogeneous 64-token baseline, within 10.21M active parameters and 18.23 ms FP32 latency on a single A100 GPU. Structured spatial, temporal, and gradient-level supervision thus markedly improves E2E planning accuracy and safety under a fixed corpus and nearly unchanged online footprint.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "navigation",
+          "context": "Self-Driving",
+          "signal": "collision-free",
+          "inTitle": false
+        },
+        {
+          "id": "2612.49009",
+          "title": "Cross-Layer Cooperative Intelligence in Assistive and Rehabilitative Robots- A Futuristic Perspective",
+          "authors": "Sheikh Waqas Akhtar",
+          "abstract": "Assistive and rehabilitative robots are evolving from executing pre-programmed motions toward becoming cooperative partners that share physical space, physical load, and decision authority with humans. However, their architectures remain compartmentalized, with perception, planning, control, safety, and learning modules operating largely independently. We argue that this fragmentation is a fundamental barrier to safe, adaptive, and trustworthy cooperation. We propose Cross-Layer Cooperative Intelligence (CLCI), a knowledge-centred architecture in which heterogeneous knowledge continuously flows across the control hierarchy, connecting high-level reasoning about human intent and task semantics with cooperative planning, physical actuation, and feedback. We identify eleven cooperative capabilities, six categories of knowledge, and a lifecycle encompassing knowledge acquisition, representation, fusion, reasoning, verification, updating, and sharing. We further introduce a three-state mathematical formulation in which physical, knowledge, and cooperation states jointly govern control actions. The framework also considers the rehabilitation autonomy continuum, ethical and regulatory requirements, and long-term deployment of continuously adapting robotic systems. Finally, we outline a ten-year research roadmap and grand challenges, positioning cross-layer knowledge flow as a fundamental design principle for the next generation of assistive and rehabilitative robots.",
+          "categories": [
+            "cs.RO",
+            "cs.LG"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robots",
+          "signal": "safety",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-30",
       "scanned": 914,
       "eligible": 530,
@@ -1702,8 +1826,8 @@
     }
   ],
   "health": {
-    "attempt": "2026-12-30T14:39:52+00:00",
-    "success": "2026-12-30T14:39:52+00:00",
+    "attempt": "2026-12-31T14:50:41+00:00",
+    "success": "2026-12-31T14:50:41+00:00",
     "failed": false,
     "issues": []
   }
