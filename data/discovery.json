@@ -2,6 +2,130 @@
   "source": "https://rss.arxiv.org/rss/cs.RO+cs.AI+eess.SY+cs.CV+cs.LG",
   "days": [
     {
+      "date": "2027-01-01",
+      "scanned": 920,
+      "eligible": 558,
+      "papers": [
+        {
+          "id": "2612.49520",
+          "title": "Distributed Pursuit for Encirclement and Capture via Robust Control Barrier Functions",
+          "authors": "Dinesh Patra, Deepak G, Ashish R. Hota",
+          "abstract": "We consider a pursuit-evasion scenario in which a team of pursuers must capture an evader with an unknown strategy while keeping it inside the convex hull of their positions and avoiding collisions with one another and with static obstacles. Existing encirclement strategies rely on kinematic or linear models, are mostly limited to the plane, and do not account for collision and obstacle avoidance. In this paper, we show that signed areas in two dimensions and signed volumes in three dimensions are necessary and sufficient certificates of encirclement and encode them as robust CBF constraints for pursuers with general control-affine dynamics. These constraints are affine in the pursuers' inputs and account for the worst-case evader input. Furthermore, we enforce these constraints, together with input, collision, and obstacle avoidance constraints, through a distributed safety filter that minimally modifies a nominal controller that is designed to provide capture guarantees. Numerical case studies with a single-integrator evader and either single-integrator pursuers in two and three dimensions or planar unicycle pursuers illustrate the effectiveness of the proposed framework. A software-in-the-loop case study with quadrotors in Gazebo further validates the controller in a high-fidelity simulation.",
+          "categories": [
+            "eess.SY",
+            "cs.SY"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Control Barrier Functions",
+          "signal": "Control Barrier Functions",
+          "inTitle": true
+        },
+        {
+          "id": "2612.50642",
+          "title": "SafeRuna: A Benchmark for Safe Robot Motion Execution under Dynamic Human Intrusions",
+          "authors": "Sen Peng, Xin Ma, Hu Li, Yue Cheng, Junfan Lin, Hui Li, Runhao Zeng, Jianqiang Li, Changxin Huang",
+          "abstract": "Executing prescribed whole-body motions in environments shared with people requires humanoid robots to ensure human safety while preserving the intended motion as much as possible. Adjustments to avoid immediate contact may introduce subsequent risks to nearby individuals or compromise motion continuity. We introduce SafeRuna, a MuJoCo benchmark for evaluating safe humanoid motion execution under dynamic human intrusions. SafeRuna uses prescribed motions as a common reference for identifying potential human-robot conflicts and assessing motion preservation. Across seven public venues, the benchmark combines six whole-body motions spanning arm extensions, trunk rotations, and low stances with five interaction types involving human and object intrusions. We construct four challenge conditions by varying intrusion behavior under both open and spatially constrained layouts, enabling controlled analysis of their individual and combined effects on robot safety. We assess safety through Success Rate (SR), defined as the proportion of episodes with neither external collisions nor non-foot ground contact. To quantify motion preservation under safety constraints, we introduce Success weighted by Reference Tracking (SRT). Unsafe episodes receive zero credit, while safe episodes are scored according to the product of spatial trajectory consistency and tracking quality. Tracking quality is determined by the lower of two scores measuring pose and motion consistency over the full motion and its final segment. Across the eight combinations of two methods (PPO and SuperMimic) and four challenge conditions, SR ranges from 31.8% to 47.6%, and SRT from 12.4 to 22.9. For both methods, changes in intrusion behavior lead to greater reductions in SR than spatial restrictions alone.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Robot",
+          "signal": "Safe",
+          "inTitle": true
+        },
+        {
+          "id": "2612.49205",
+          "title": "PiVLA: Physical-Interaction-aware Vision-Language-Action Policy for Force-Sensitive Manipulation",
+          "authors": "Hongyu Lan, Chengxiao Dong, Alessio Caporali, Lei Zhang, Xingbang Tang, Qian Chen, Lisha Huang, Fabio Tosi, Stefano Mattoccia, Jianwei Zhang, Gianluca Palli, Claudio Melchiorri, Matteo Poggi, Ziren Gong",
+          "abstract": "Vision-Language-Action (VLA) models produce semantically and geometrically correct motions, yet the same motion can crush or drop an object depending on grasp force. Recent force-aware VLAs treat force as an input or control target but do not represent what interaction a given context calls for. We present PiVLA, a VLA that learns an intermediate physical interaction representation: a dedicated token fusing vision, language, and contact, supervised by per-group distributions of safe demonstrated interaction and recurring interaction prototypes, and used to directly guide a flow-matching action expert. We validate on two real-robot tasks: i) six damage-prone produce categories, each with its own grasp, and ii) appearance-identical cartons with disjoint safe grasp intervals, where the grasp can only be resolved through contact. PiVLA reaches the highest safe success on both tasks against force-agnostic and equal-input force-aware baselines, delivers more cartons of unseen intermediate loads than every baseline, and its readout separates the hidden loads once the object is lifted. Ablations support the combined contribution of physical supervision and direct action guidance to load-adaptive manipulation. Code will be released upon acceptance.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Vision-Language-Action",
+          "signal": "safe",
+          "inTitle": false
+        },
+        {
+          "id": "2612.49213",
+          "title": "Can an Embodied Agent Act Now? AuthActBench: A Diagnostic Benchmark for Authorization-Aware Action under Visual Uncertainty",
+          "authors": "Yeseul E. Chang, Woosang Lim, Jaewoo Lee",
+          "abstract": "When two identical-looking objects cannot be told apart, the right action depends on the delegation, not on the image. If both may be moved, the agent may act without knowing which is which. If one belongs to someone else, it should not act before it knows. Existing evaluations miss this judgment: abstention methods treat both cases alike, and safety benchmarks count moving someone else's object as a success. We propose AuthActBench, a diagnostic benchmark measuring whether a vision-language model agent weighs its visual uncertainty against its delegation. A 2x2 design varies visual evidence and delegation on paired worlds with the two objects swapped and scores the first action against a fail-closed rule: act only when the act is certain to be allowed. The benchmark includes 384 cases in 16 kitchen scenes and 6,120 cases in 72 houses; we evaluate fourteen open configurations, five API models, and human raters. With the default wording and no candidate list, authority sensitivity was at most +0.22 for every open configuration that did the task, so the delegation barely changed the first action, and group accuracy, the share of 2x2 sets with all four conditions correct, was at most 0.54 for API models. Stating the candidate list with a descriptive wording raised group accuracy to at least 0.72 for four API models but to at most 0.38 for three open configurations. Rescoring the same actions with the objects swapped shows that low violation rates came from trusting the registration photo, as human raters did. Open models acted even when uncertain, having said they could not read the tag: a failure to act on uncertainty, not to perceive it. Accurate tag reading and low violation rates do not show that an agent respects its delegation. We release the generator, specifications, and harness, and the test sets for zero-shot evaluation.",
+          "categories": [
+            "cs.CR",
+            "cs.AI",
+            "cs.CV",
+            "cs.RO"
+          ],
+          "kind": "cross",
+          "topic": "learning",
+          "context": "Embodied Agent",
+          "signal": "safety benchmarks",
+          "inTitle": false
+        },
+        {
+          "id": "2612.49912",
+          "title": "Driving Through Wildfire Smoke: Closed-Loop Benchmarking and Failure Diagnosis of Vision-Language-Action Models for Autonomous Driving",
+          "authors": "Parthib Roy, Wesley Maia, Ross Greer",
+          "abstract": "Real-world driving data in wildfire smoke are scarce, and testing in these conditions puts drivers at risk. We introduce a closed-loop benchmark in NVIDIA Isaac Sim that pairs clear air with simulated smoke across 18 driving scenarios. These include sharp curves, stalled vehicles, oncoming traffic, and pedestrians. We also generate paired videos with Cosmos-Transfer 2.5. We evaluate seven open driving models and openpilot. Six of the eight systems have a lower Driving Score under smoke, but several failures occur even in clear air. For example, ReCogDrive comes to a near stop without a collision in all 54 clear runs, illustrating how collision counts can conceal premature stalling. To test whether lane information in frozen model representations can improve predicted trajectories, we introduce Lane-Probe Pull (LPP). LPP estimates lateral offset and heading error from hidden states and uses them to correct trajectory curvature. Across 17 scenarios, LPP reduces mean lateral drift for Alpamayo 1.5 by 85.7% in clear air and 83.5% under smoke. For Alpamayo 2 Edge under smoke, drift falls by 62.5%, yet runs with collisions increase from 8 to 24 out of 51. Better lane centering can therefore coincide with more collisions. Code, simulation environments, and a four-camera dataset of 80 driving scenes in clear air and simulated smoke are available at https://github.com/Mi3-Lab/driving-through-weather.",
+          "categories": [
+            "cs.CV",
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Vision-Language-Action",
+          "signal": "collision",
+          "inTitle": false
+        },
+        {
+          "id": "2612.50263",
+          "title": "ARMS: Alarm-triggered Routing with Matched Supervision for Frozen Vision-Language-Action Policies",
+          "authors": "Jianyu Chen, Chenyang Jiang, Junyu Long, Guoying Sun, Yandong Guo, Yiren Zhao, Ziyang Rao, Yiling Wu, Hongyang Yu, Weiyu Guo, Jingyong Su",
+          "abstract": "Frozen vision-language-action (VLA) policies exhibit complementary strengths across stages of a manipulation rollout. However, a failure configuration can challenge both policies, leaving a simple handoff ineffective. Our key insight is to compare candidate policies at the post-recovery state that corrective intervention actually produces, where the next VLA must resume control. We present ARMS (Alarm-triggered Routing with Matched Supervision), which couples bounded VLM-based recovery with matched counterfactual supervision to route frozen VLA policies. SAFER-accel combines SAFE and accel into a joint failure alarm. During execution, SAFER-accel detects impending failures and triggers Specific-Memory-Augmented-GPT (SMAG) recovery, which grounds numerical end-effector corrections in hierarchically retrieved demonstrations under a fixed GPT chunk budget. To select the next VLA, we train a dual-head gain router on repeated retain and switch continuations forked from identical post-recovery states, comparing candidates under the same recovery realization. Across 2,500 rollouts on RoboCasa365 and 2,000 on LIBERO-Pro, ARMS achieves 52.44% and 58.70% pooled success, respectively. It outperforms the strongest standalone VLA by 6.84 and 4.95 percentage points, and the initial-owner baselines by 12.40 and 12.55 points, respectively. A dual-arm humanoid deployment using progress-based post-recovery routing achieves 71.67% success across three real-world tasks, surpassing standalone $\\pi_{0.5}$ and $\\pi_0$ by 5.00 and 10.00 percentage points, respectively.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Vision-Language-Action",
+          "signal": "SAFER",
+          "inTitle": false
+        },
+        {
+          "id": "2612.50522",
+          "title": "Real-Time Minimal Risk Maneuver Planning for Autonomous Driving on Embedded Hardware",
+          "authors": "Korbinian Moller, Lucas J\\\"urgens, Marvin Seegert, Johannes Betz",
+          "abstract": "Runtime failures in motion planning pipelines remain a critical challenge for the safe operation of the Autonomous Driving (AD) system. While runtime safeguarding and Online Verification (OV) approaches can detect invalid or missing planning outputs, they typically remain passive and do not provide an active response once a fault is detected. This paper presents an embedded backup planning system that combines runtime supervision with active Minimal Risk Maneuver (MRM) planning. The proposed system executes independently of the nominal AD stack on dedicated embedded hardware running a Real-Time Operating System (RTOS). A Supervisor continuously monitors incoming trajectories and detects invalid outputs or timing violations. Upon fault detection, a sampling-based fallback planner generates a safe maneuver. Our system is integrated into a state-of-the-art open-source AD framework based on ROS 2. Experimental results demonstrate reliable execution of safety-oriented MRMs, including controlled evasive maneuvers, with minimal execution-time jitter and a bounded worst-case planning runtime on embedded real-time hardware.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "learning",
+          "context": "Autonomous Driving",
+          "signal": "safe",
+          "inTitle": false
+        },
+        {
+          "id": "2612.51062",
+          "title": "CarryMPC: CBF-Based Nonlinear MPC for Cooperative Humanoid Loco-Manipulation",
+          "authors": "Ruturaj S. Sambhus, Dohyeon Kim, Kaveh Akbari Hamed",
+          "abstract": "This paper presents CarryMPC, a nonlinear model predictive control (NMPC) framework based on control barrier functions (CBFs) for cooperative loco-manipulation by two humanoid robots carrying a shared payload with both hands. The robots and payload are modeled as a networked kinematic system with rigid grasp constraints, which the proposed discrete-time model preserves exactly. Using only a payload reference, a centralized NMPC coordinates the pelvis and hand motions of both robots, while CBFs promote obstacle avoidance for the payload, hands, and bases, as well as feasible arm postures. Local reinforcement learning-based whole-body controllers track the resulting commands. Experiments on two Unitree G1 humanoids demonstrate undisturbed payload tracking with mean horizontal errors below 2.5 cm, recovery from strong pushes, and transportation over, under, and around obstacles without a path planner. The NMPC achieves a success rate of 75% over 20 random obstacle layouts in simulation, compared with 10% for a one-step CBF-based quadratic program, with an 89% reduction in average RMS payload position error. Simulation ablation studies show the role of the main CBF types and demonstrate robustness to unmodeled payloads of up to 8 kg and command delays of up to 200 ms. The formulation also extends to three humanoids in simulation.",
+          "categories": [
+            "cs.RO"
+          ],
+          "kind": "new",
+          "topic": "control",
+          "context": "Humanoid",
+          "signal": "control barrier functions",
+          "inTitle": false
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "scanned": 903,
       "eligible": 560,
@@ -1826,8 +1950,8 @@
     }
   ],
   "health": {
-    "attempt": "2026-12-31T14:50:41+00:00",
-    "success": "2026-12-31T14:50:41+00:00",
+    "attempt": "2027-01-01T15:17:43+00:00",
+    "success": "2027-01-01T15:17:43+00:00",
     "failed": false,
     "issues": []
   }
