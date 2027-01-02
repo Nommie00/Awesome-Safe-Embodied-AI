@@ -28,9 +28,9 @@ For offline use, download the HTML file and open it in your browser. Select **+ 
 
 **[Search recent papers](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily)** · [每日论文](https://nommie00.github.io/Awesome-Safe-Embodied-AI/#daily?lang=zh) · [How it works](guide/discovery.md)
 
-Latest announcement **2027-01-01** · 920 items · 558 new or cross-listed first versions · **8 matching papers**. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.
+Latest announcement **2027-01-02** · 0 items · 0 new or cross-listed first versions · **0 matching papers**. Last matching batch **2027-01-01** · 8 papers. Search across the last 30 days of saved announcements. This feed updates automatically and is counted separately from the curated library.
 
-Last successful check · 2027-01-01T15:17:43+00:00
+Last successful check · 2027-01-02T13:59:22+00:00
 
 [Fork this project](https://github.com/Nommie00/Awesome-Safe-Embodied-AI/fork) · [Developer guide · Fork 开发指南](FORKING.md) · [Feed JSON](data/discovery.json)
 
